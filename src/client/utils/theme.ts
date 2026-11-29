@@ -63,10 +63,6 @@ const readStoredTheme = (): Theme => {
 
 let currentTheme: Theme = readStoredTheme();
 
-/**
- * Applies the palette with inline styles too. Reddit's iframe sometimes
- * ignores the generated dark CSS, so relying only on classes is not enough.
- */
 const applyInlinePalette = (theme: Theme): void => {
   const dark = theme === 'dark';
   const pageBg = dark ? '#0b1220' : '';

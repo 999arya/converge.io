@@ -1,8 +1,3 @@
-/**
- * Converge Splash - Inline Feed View
- * Light Mode Only - Minecraft Boxy Aesthetic Entry Screen for Reddit Feed
- */
-
 import './index.css';
 
 import { StrictMode, Suspense, lazy, useEffect, useState, type MouseEvent } from 'react';
@@ -71,7 +66,6 @@ export const Splash = () => {
   const handleStart = (e: MouseEvent<HTMLButtonElement>) => {
     sounds.prepareBackgroundSound();
     sounds.playSelect();
-    // Expand this same web view so the music element is never destroyed.
     // @ts-expect-error The runtime supports omitting `entry`; the published type does not.
     requestExpandedMode(e.nativeEvent);
   };
@@ -84,7 +78,6 @@ export const Splash = () => {
         color: theme === 'dark' ? '#e2e8f0' : '#090d16',
       }}
     >
-      {/* Top Boxy Brand Bar */}
       <div className="mc-card bg-emerald-700 text-white p-3 flex items-center justify-between mb-2.5">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 bg-amber-400 text-zinc-950 border-2 border-zinc-950 shadow-[2px_2px_0_#090d16] flex items-center justify-center font-pixel text-xs font-black">
@@ -111,7 +104,6 @@ export const Splash = () => {
         dark={theme === 'dark'}
       />
 
-      {/* Player Stats HUD */}
       <div className="grid grid-cols-4 gap-1.5 mb-2.5 text-center">
         <div className="mc-card bg-white p-1.5">
           <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
@@ -135,10 +127,8 @@ export const Splash = () => {
         </div>
       </div>
 
-      {/* Puzzle content only appears after entering the game. */}
       <div className="flex-1" aria-hidden="true" />
 
-      {/* Action Bar */}
       <div className="mt-auto shrink-0 pt-3">
         <button
           type="button"
@@ -151,7 +141,6 @@ export const Splash = () => {
         </button>
       </div>
 
-      {/* Footer Navigation */}
       <footer className="mt-2 shrink-0 pb-1 flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
         <button
           type="button"

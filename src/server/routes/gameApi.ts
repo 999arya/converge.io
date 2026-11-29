@@ -1,7 +1,3 @@
-/**
- * Game API Routes - Hono endpoints for Converge's 2-stage game.
- */
-
 import { Hono } from 'hono';
 import { context } from '@devvit/web/server';
 import type {

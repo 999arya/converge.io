@@ -1,8 +1,3 @@
-/**
- * PostCard Component - Light Mode Minecraft Boxy Reddit Post Tile
- * Displays a candidate post with tactile selection and preview.
- */
-
 import { useState, type MouseEvent } from 'react';
 import { navigateTo } from '@devvit/web/client';
 import type { PublicPuzzlePost, PuzzlePost } from '../../shared/gameTypes';
@@ -66,7 +61,6 @@ export const PostCard = ({
         }
       }}
     >
-      {/* Top Media Slot / Thumbnail Frame */}
       {showThumbnail ? (
         <div className="mc-slot w-full aspect-video max-h-44 overflow-hidden relative group bg-zinc-900">
           <img
@@ -90,10 +84,8 @@ export const PostCard = ({
         <div className="h-2.5 w-full bg-gradient-to-r from-amber-400 via-emerald-500 to-sky-500 border-b-2 border-zinc-950" />
       )}
 
-      {/* Card Body */}
       <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between">
         <div>
-          {/* Metadata Bar */}
           <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-zinc-900 dark:text-slate-100 mb-2">
             <div className="flex items-center gap-1.5">
               {isPostRevealed ? (
@@ -113,12 +105,10 @@ export const PostCard = ({
             </span>
           </div>
 
-          {/* Title */}
           <h3 className="font-bold text-xs sm:text-sm text-zinc-950 dark:text-slate-100 leading-snug line-clamp-2">
             {post.title}
           </h3>
 
-          {/* Content snippet */}
           {post.content && (
             <p
               className={`mt-1.5 text-[11px] sm:text-xs text-zinc-800 dark:text-slate-200 leading-relaxed font-body transition-all duration-200 ${
@@ -144,7 +134,6 @@ export const PostCard = ({
           )}
         </div>
 
-        {/* Footer Actions */}
         <div className="mt-3 pt-2.5 border-t border-zinc-200 flex items-center justify-between">
           <button
             type="button"
@@ -161,7 +150,6 @@ export const PostCard = ({
         </div>
       </div>
 
-      {/* Selected Voxel Slot Badge */}
       {selected && (
         <div className="absolute top-2 right-2 mc-badge bg-emerald-600 text-white text-[10px] px-2 py-1 font-pixel animate-star-pop shadow-[2px_2px_0_#090d16]">
           ✓ #{selectionNumber ?? '1'}

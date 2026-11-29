@@ -1,8 +1,3 @@
-/**
- * Converge Game - Expanded View Entry Point
- * Light Mode Only - Minecraft Boxy Aesthetic
- */
-
 import './index.css';
 
 import { StrictMode } from 'react';

@@ -1,7 +1,3 @@
-/**
- * useGame Hook - Client state for Converge's 2-stage game.
- */
-
 import { useCallback, useEffect, useState } from 'react';
 import type {
   ErrorResponse,

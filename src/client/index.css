@@ -49,9 +49,7 @@ html, body {
   overflow: hidden;
 }
 
-/* =========================================================
-   Light Mode Only - Minecraft & GoaBuilds Boxy UI System
-   ========================================================= */
+/* Minecraft & GoaBuilds Boxy UI System */
 
 /* 3D Extruded Buttons */
 .mc-btn {
@@ -536,9 +534,7 @@ html.dark body {
   animation: hotbar-slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* =========================================================
-   Pixel Art Palm Trees & Animated Flying Birds System
-   ========================================================= */
+/* Pixel Art Palm Trees & Animated Flying Birds System */
 
 /* Stepped wing flapping: 2-frame Minecraft sprite effect */
 @keyframes bird-wing-up-step {
@@ -746,11 +742,7 @@ html.dark body {
   }
 }
 
-/* =========================================================
-   Dark theme fallback for embedded Reddit webviews.
-   Uses data-theme instead of Tailwind's :where() dark variant,
-   so the toggle still applies if the iframe ignores that selector.
-   ========================================================= */
+/* Dark theme fallback for embedded Reddit webviews */
 html[data-theme='dark'] body,
 html[data-theme='dark'] #root,
 html[data-theme='dark'] #root > div {

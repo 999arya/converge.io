@@ -1,12 +1,3 @@
-/**
- * GameBoard Component - Light Mode Minecraft Boxy 2-Stage Gameplay
- * Features:
- * - Stage 1: 5-post selection, simple submit control, Hint scroll, unlimited attempts.
- * - Stage 2: Editable subreddit choices; answers can be changed until the final reveal.
- * - Results: 3D animated star score, connection reveal, community codex, share to clipboard.
- * - Optimized for full scrollability and light-theme contrast.
- */
-
 import { useEffect, useState } from 'react';
 import { navigateTo } from '@devvit/web/client';
 import { DEV_REPLAY_ENABLED } from '../../shared/gameConfig';
@@ -29,7 +20,6 @@ function isFullPuzzle(value: PublicPuzzle | Puzzle): value is Puzzle {
   return Boolean(value.connection.theme && value.connection.theme !== '???');
 }
 
-/** GoaBuilds-inspired arcade boot screen shown before the daily quest. */
 const ArcadeLoader = () => (
   <div className="arcade-loader fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#071426] text-white">
     <PixelLoadingScenery />
@@ -81,17 +71,14 @@ export const GameBoard = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Keep the background bed alive through loader, stages, and results.
   useEffect(() => {
     sounds.startBackgroundSound();
   }, [session?.stage, score]);
 
-  // Arcade-style boot sequence before the daily game appears.
   if (booting || loading || (!puzzle && !error)) {
     return <ArcadeLoader />;
   }
 
-  // Error Screen
   if (error || !puzzle) {
     return (
       <div className="flex items-center justify-center min-h-[420px] p-4">
@@ -118,7 +105,6 @@ export const GameBoard = () => {
     );
   }
 
-  // Final Results Screen
   if (score && session) {
     return (
       <ResultsScreen
@@ -130,7 +116,6 @@ export const GameBoard = () => {
     );
   }
 
-  // Stage 2: Identify Subreddits (answers stay editable until the final reveal)
   if (session?.stage1Correct) {
     return (
       <StageTwo
@@ -151,7 +136,6 @@ export const GameBoard = () => {
     );
   }
 
-  // Stage 1: Find Connection
   const attemptsUsed = session?.stage1Attempts ?? 0;
 
   const handleSubmit = async () => {
@@ -167,7 +151,6 @@ export const GameBoard = () => {
 
   return (
     <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 pb-28 flex flex-col">
-      {/* Header Stage Banner */}
       <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -186,7 +169,6 @@ export const GameBoard = () => {
           </p>
         </div>
 
-        {/* Hint Scroll Button */}
         {puzzle.connection.hint && (
           <button
             type="button"
@@ -205,7 +187,6 @@ export const GameBoard = () => {
         dark={theme === 'dark'}
       />
 
-      {/* Clue Scroll Drawer / Modal */}
       {hintOpen && puzzle.connection.hint && (
         <div className="mc-card bg-amber-100 border-amber-600 p-3.5 mb-4 animate-drawer-drop">
           <div className="flex items-center gap-2 mb-1 text-amber-900 dark:text-amber-100">
@@ -220,7 +201,6 @@ export const GameBoard = () => {
         </div>
       )}
 
-      {/* Feedback Alert Banner */}
       {stage1Feedback && (
         <div className="mc-card bg-amber-100 text-amber-900 dark:text-amber-100 border-amber-600 p-3.5 mb-4 text-xs font-mono font-bold flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
           <span className="text-base">⚡</span>
@@ -244,7 +224,6 @@ export const GameBoard = () => {
         </div>
       )}
 
-      {/* 5-Post Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
         {puzzle.posts.map((post) => {
           const selectionIndex = selectedPostIds.indexOf(post.id);
@@ -263,7 +242,6 @@ export const GameBoard = () => {
         })}
       </div>
 
-      {/* Simple submit control - no cream footer block */}
       <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center p-3 sm:p-4">
         <button
           type="button"
@@ -284,11 +262,6 @@ export const GameBoard = () => {
   );
 };
 
-/* =========================================================
-   STAGE 2: IDENTIFY SUBREDDIT BIOMES (LIGHT THEME)
-   ========================================================= */
-
-/** Artifact preview with the real Reddit thumbnail to help identify the biome. */
 const StageTwoArtifact = ({
   post,
   index,
@@ -356,7 +329,6 @@ const StageTwo = ({
 
   return (
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-24 flex flex-col">
-      {/* Stage Header */}
       <div className="mc-card bg-sky-700 text-white p-3.5 sm:p-4 mb-4">
         <div className="flex items-center justify-between mb-1">
           <span className="mc-badge bg-amber-400 text-zinc-950 text-[9px] px-1.5 py-0.5 font-bold uppercase">
@@ -374,7 +346,6 @@ const StageTwo = ({
           Pick a home community for each post. You can change any answer until you reveal results.
         </p>
 
-        {/* XP Progress Bar */}
         <div className="mt-3 mc-xp-container">
           <div className="mc-xp-fill" style={{ width: `${progressPercent}%` }} />
         </div>
@@ -398,7 +369,6 @@ const StageTwo = ({
 
           return (
             <div key={question.postId} className="mc-card bg-white p-4 sm:p-6">
-              {/* Artifact Tag */}
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="mc-badge bg-zinc-900 text-amber-300 text-[9px] px-2 py-0.5 uppercase">
                   Artifact #{index + 1}
@@ -410,14 +380,12 @@ const StageTwo = ({
                 )}
               </div>
 
-              {/* Artifact Content Card with Reddit thumbnail */}
               <StageTwoArtifact post={post} index={index} />
 
               <p className="font-pixel text-[11px] sm:text-xs text-zinc-950 dark:text-slate-100 uppercase mb-3 text-center">
                 Which subreddit biome did this post originate from?
               </p>
 
-              {/* 3 Subreddit Choices */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {question.options.map((option) => {
                   const isSelected = answer?.selectedSubreddit === option;
@@ -450,7 +418,6 @@ const StageTwo = ({
         })}
       </div>
 
-      {/* Final Reveal Action */}
       <div className="mc-card bg-emerald-50 border-emerald-600 p-5 text-center mt-5">
         <h3 className="font-pixel text-xs text-emerald-800 dark:text-emerald-300 uppercase mb-2">
           {allAnswered ? 'All Biomes Explored!' : 'Finish Your Expedition'}
@@ -472,10 +439,6 @@ const StageTwo = ({
     </div>
   );
 };
-
-/* =========================================================
-   STAGE 3: RESULTS & COMMUNITY REVEAL (LIGHT THEME)
-   ========================================================= */
 
 type ResultsScreenProps = {
   puzzle: PublicPuzzle | Puzzle;
@@ -501,7 +464,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
     puzzle.connection.connectedPostIds.includes(post.id)
   );
 
-  // Generate shareable results summary
   const handleShare = async () => {
     sounds.playSelect();
     const starEmoji = '⭐'.repeat(score.starsEarned) + '☆'.repeat(3 - score.starsEarned);
@@ -529,9 +491,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
 
   return (
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-24 flex flex-col">
-      {/* Triumphant Voxel Star Rating Banner */}
       <div className="mc-card bg-amber-400 text-zinc-950 p-6 text-center mb-4">
-        {/* Animated Voxel Stars */}
         <div className="flex items-center justify-center gap-3 my-3">
           {[0, 1, 2].map((starIdx) => {
             const isEarned = starIdx < score.starsEarned;
@@ -561,7 +521,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
             : `Connection missed, but your daily streak has been preserved!`}
         </p>
 
-        {/* Share Button with Toast */}
         <div className="mt-4 flex items-center justify-center gap-2">
           <button
             type="button"
@@ -579,7 +538,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
         dark={theme === 'dark'}
       />
 
-      {/* Player Stats HUD */}
       <div className="grid grid-cols-4 gap-2 mb-4 text-center">
         <div className="mc-card bg-white p-2.5">
           <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
@@ -603,7 +561,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
         </div>
       </div>
 
-      {/* Tab Navigation: Reveal Lore vs Community Codex */}
       <div className="flex gap-2 mb-4">
         <button
           type="button"
@@ -633,7 +590,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
 
       {activeTab === 'reveal' ? (
         <div className="space-y-4">
-          {/* Revealed Connection Box */}
           <div className="mc-card bg-amber-50 border-amber-600 p-4">
             <span className="mc-badge bg-amber-500 text-zinc-950 text-[9px] px-2 py-0.5 uppercase mb-2">
               THE HIDDEN THEME
@@ -646,7 +602,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
             </p>
           </div>
 
-          {/* Post-by-Post Subreddit Breakdown */}
           <div className="space-y-3">
             <h4 className="font-pixel text-xs text-zinc-900 dark:text-slate-100 uppercase">
               Post & Community Breakdown
@@ -674,7 +629,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                     </p>
                   </div>
 
-                  {/* Subreddit Comparison */}
                   <div className="mc-slot p-3 bg-zinc-50 text-xs font-mono space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="text-zinc-900">Correct Subreddit:</span>
@@ -701,7 +655,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                     )}
                   </div>
 
-                  {/* Links */}
                   <div className="flex items-center justify-between pt-1 text-[11px] font-mono">
                     <button
                       type="button"
@@ -733,7 +686,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
           </div>
         </div>
       ) : (
-        /* Discovery Collection (Codex) */
         <div className="space-y-3">
           <div className="mc-card bg-white p-4">
             <h4 className="font-pixel text-xs text-amber-800 dark:text-amber-300 uppercase mb-1">
@@ -781,7 +733,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
         </div>
       )}
 
-      {/* Return Action */}
       <div className="mt-6 text-center">
         <button
           type="button"

@@ -1,8 +1,3 @@
-/**
- * Shared API Types
- * Used by both client and server for typed request/response shapes.
- */
-
 import type {
   GameScore,
   PublicGameSession,

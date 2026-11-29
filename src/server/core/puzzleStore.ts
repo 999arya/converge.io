@@ -1,8 +1,3 @@
-/**
- * Puzzle Store - KV operations for Converge
- * Puzzles are seeded automatically on first access.
- */
-
 import { reddit, redis, type Post } from '@devvit/web/server';
 import { STAGE1_ATTEMPT_CAP } from '../../shared/gameConfig';
 import {
@@ -462,7 +457,6 @@ function normalizeStage(value: unknown): GameState {
   }
   if (value === 'STAGE_1_SECOND_CHANCE') return 'STAGE_1_SECOND_CHANCE';
   if (value === 'STAGE_1_SUCCESS') return 'STAGE_1_SUCCESS';
-  // Legacy two-attempt sessions are reopened so players can keep trying.
   if (value === 'STAGE_1_FAILED') return 'STAGE_1_READY';
   if (value === 'STAGE_2' || value === 'STAGE_2_READY') return 'STAGE_2_READY';
   if (value === 'STAGE_2_QUESTION_2') return 'STAGE_2_QUESTION_2';
@@ -613,7 +607,6 @@ export async function getSession(
   return { session, isNew: true };
 }
 
-/** Development-only: clears the current puzzle attempt so it can be replayed. */
 export async function resetSession(userId: string, puzzleId: string): Promise<GameSession> {
   const session: GameSession = {
     puzzleId,
@@ -672,7 +665,6 @@ export async function submitStage1(
     };
   }
 
-  // Future production rule: set STAGE1_ATTEMPT_CAP to 3 to stop after 3 tries.
   if (STAGE1_ATTEMPT_CAP !== null && session.stage1Attempts >= STAGE1_ATTEMPT_CAP) {
     return {
       success: false,
@@ -689,7 +681,6 @@ export async function submitStage1(
     };
   }
 
-  // Development mode: unlimited attempts.
   session.selectedPostIds = selectedPostIds;
   session.stage1Attempts += 1;
 
@@ -709,7 +700,6 @@ export async function submitStage1(
     };
   }
 
-  // Always allow retry – never mark as FAILED
   session.stage = 'STAGE_1_SECOND_CHANCE';
   await saveSession(userId, session);
   return {
@@ -750,7 +740,6 @@ export async function submitStage2(
   if (!question) throw new Error('Invalid post for this puzzle');
   if (!question.options.includes(selectedSubreddit)) throw new Error('Invalid option');
 
-  // Unlimited attempts: replace any previous answer instead of locking it.
   const answer: Stage2Answer = {
     postId,
     selectedSubreddit,

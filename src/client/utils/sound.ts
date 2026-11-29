@@ -1,10 +1,3 @@
-/**
- * Retro 8-bit Web Audio Sound Synthesizer
- * Plays crunchy Minecraft/retro arcade sound effects with 0 external asset loading.
- * The looping background music uses a real audio element so it can auto-start with
- * the game view and keep playing for the whole session.
- */
-
 class SoundEffects {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
@@ -18,7 +11,7 @@ class SoundEffects {
       try {
         this.isMuted = localStorage.getItem('converge_sound_muted') === 'true';
       } catch {
-        // Storage can be blocked inside an embedded webview.
+        // Storage access fallback
       }
     }
   }
@@ -33,14 +26,11 @@ class SoundEffects {
       }
 
       if (this.ctx.state === 'suspended') {
-        void this.ctx.resume().catch(() => {
-          // Autoplay can be blocked until the next user gesture.
-        });
+        void this.ctx.resume().catch(() => {});
       }
 
       return this.ctx;
     } catch {
-      // AudioContext can be blocked inside embedded webviews; effects are optional.
       return null;
     }
   }
@@ -72,7 +62,6 @@ class SoundEffects {
     return this.ambientAudio;
   }
 
-  /** Starts the background music. Safe to call on mount or from a user gesture. */
   public startBackgroundSound(): void {
     const audio = this.getAmbientAudio();
     if (!audio || this.isMuted || !audio.paused) return;
@@ -80,20 +69,13 @@ class SoundEffects {
     try {
       const playPromise = audio.play();
       if (playPromise) {
-        void playPromise.catch(() => {
-          // Autoplay may still be blocked; the retries below handle that.
-        });
+        void playPromise.catch(() => {});
       }
     } catch {
-      // Audio is optional if the embedded browser blocks playback.
+      // Audio autoplay handled gracefully
     }
   }
 
-  /**
-   * Arms the background music for the full play session. The HTML audio element
-   * starts via autoplay when permitted; otherwise the first tap starts it, and
-   * the keep-alive loop restarts it if Reddit suspends the iframe.
-   */
   public prepareBackgroundSound(): void {
     this.startBackgroundSound();
 
@@ -137,7 +119,7 @@ class SoundEffects {
       try {
         localStorage.setItem('converge_sound_muted', this.isMuted.toString());
       } catch {
-        // The mute state still applies for this session if storage is blocked.
+        // Fallback if localStorage unavailable
       }
     }
 
@@ -180,7 +162,7 @@ class SoundEffects {
       osc.start();
       osc.stop(ctx.currentTime + 0.05);
     } catch {
-      // Audio autoplay or restriction handled gracefully
+      // Audio restriction handled
     }
   }
 
@@ -237,7 +219,7 @@ class SoundEffects {
     if (!ctx) return;
 
     try {
-      const notes = [392, 523.25, 659.25, 783.99]; // G4, C5, E5, G5
+      const notes = [392, 523.25, 659.25, 783.99];
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();

@@ -1,9 +1,4 @@
-﻿/**
- * Converge Game Types - 5-Post, 2-Stage Specification
- * Core type definitions shared by client and server.
- */
-
-export type PuzzlePost = {
+﻿export type PuzzlePost = {
   id: string;
   title: string;
   author: string;
@@ -102,12 +97,10 @@ export type GameSession = {
   streak?: number;
 };
 
-/** Answers sent to the client never include correctness before the final reveal. */
 export type PublicStage2Answer = Omit<Stage2Answer, 'isCorrect'> & {
   isCorrect?: undefined;
 };
 
-/** Client-facing session. Correctness is derived only from the revealed puzzle. */
 export type PublicGameSession = Omit<GameSession, 'stage2Answers'> & {
   stage2Answers: PublicStage2Answer[];
 };

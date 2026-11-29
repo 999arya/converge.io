@@ -1,9 +1,3 @@
-/**
- * Shared shell for the expanded game view.
- * Used by the dedicated game entrypoint and by the splash entrypoint when it is
- * expanded in place, so the same audio element survives the mode change.
- */
-
 import { useEffect } from 'react';
 import { GameBoard } from './GameBoard';
 import { Header } from './Header';
