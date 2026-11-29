@@ -148,6 +148,13 @@ body {
   background-color: #e2e8f0;
 }
 
+/* Keeps descriptive text readable on saturated green, blue, and amber panels. */
+.mc-readable-on-color {
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 70%);
+}
+
 .mc-btn-red {
   background-color: #dc2626;
   color: #ffffff;

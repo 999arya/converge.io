@@ -196,6 +196,433 @@ const DEFAULT_PUZZLES: Puzzle[] = [
   },
 ];
 
+type ThemeSeedPost = {
+  title: string;
+  author: string;
+  subreddit: string;
+  score: number;
+  content: string;
+  description?: string;
+};
+
+type ThemeSeed = {
+  slug: string;
+  theme: string;
+  explanation: string;
+  hint: string;
+  connected: ThemeSeedPost[];
+  distractors: ThemeSeedPost[];
+};
+
+const EXTRA_THEME_SEEDS: ThemeSeed[] = [
+  {
+    slug: 'miniature-worlds',
+    theme: 'Miniature Worlds in Macro',
+    explanation:
+      'Tiny handcrafted scenes and extreme close-ups make ordinary objects feel like entire miniature worlds.',
+    hint: 'Look for tiny crafted scenes, scale models, and extreme close-up photography.',
+    connected: [
+      {
+        title: 'Macro shot of a tiny rainy street diorama',
+        author: 'MiniSceneMaker',
+        subreddit: 'miniature',
+        score: 4200,
+        content:
+          'Built a wet alley at 1:24 scale with a tiny streetlamp and reflections made from clear resin.',
+        description: 'Builders sharing scale miniatures, dioramas, and tiny handmade scenery.',
+      },
+      {
+        title: 'Handbuilt 1:12 scale miniature room with working lights',
+        author: 'TinyRooms',
+        subreddit: 'Dollhouse',
+        score: 3100,
+        content:
+          'Finished a miniature study with working lamps, tiny books, and a tiny rug woven from thread.',
+        description: 'Dollhouse hobbyists detailing rooms at miniature scale.',
+      },
+      {
+        title: 'Extreme close-up makes a miniature garden look full size',
+        author: 'MacroLens',
+        subreddit: 'macroPhotography',
+        score: 2600,
+        content:
+          'Using a 5x magnification lens, a pocket-sized moss garden looks like a full forest floor.',
+        description: 'Photographers capturing tiny subjects at extreme magnification.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'My first 35mm film roll developed at home',
+        author: 'FilmDevNewbie',
+        subreddit: 'analog',
+        score: 1800,
+        content: 'Developer temp, agitation timing, and my first ever negatives.',
+      },
+      {
+        title: 'Large scale model railway layout in the attic',
+        author: ' atticRail ',
+        subreddit: 'modeltrains',
+        score: 2300,
+        content: 'A full attic layout with multiple loops and a tiny station.',
+      },
+    ],
+  },
+  {
+    slug: 'camera-revival',
+    theme: 'Bringing Vintage Cameras Back',
+    explanation:
+      'Old cameras are brought back to life through seals, lens cleaning, and careful mechanical restoration.',
+    hint: 'Think about repairing classic cameras, old lenses, and analog photography gear.',
+    connected: [
+      {
+        title: 'Restored a 1960s rangefinder with new light seals',
+        author: 'ShutterFix',
+        subreddit: 'AnalogPhotography',
+        score: 5200,
+        content:
+          'Replaced the light seals, cleaned the viewfinder, and ran a test roll through the rangefinder.',
+        description: 'Analog photographers keeping film cameras and darkroom habits alive.',
+      },
+      {
+        title: 'Cleaning fungus from an old 50mm lens',
+        author: 'OpticsBench',
+        subreddit: 'CameraRepair',
+        score: 2900,
+        content:
+          'Carefully opened a vintage 50mm lens and removed fungal growth from the front element.',
+        description: 'Camera technicians repairing shutters, lenses, and meter circuits.',
+      },
+      {
+        title: 'My grandfather’s folding camera finally takes exposures',
+        author: 'FamilyFilm',
+        subreddit: 'vintage',
+        score: 4100,
+        content:
+          'A 1930s folding camera now advances film and fires reliably after a full cleanup.',
+        description: 'Collectors and restorers of vintage cameras and equipment.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'Building a custom mechanical keyboard from scratch',
+        author: 'KeyBuilder',
+        subreddit: 'MechanicalKeyboards',
+        score: 3500,
+        content: 'A full custom build with lubed switches and a brass plate.',
+      },
+      {
+        title: 'Darkroom print from a modern digital negative',
+        author: 'PrintMaker',
+        subreddit: 'Darkroom',
+        score: 1600,
+        content: 'Making an enlarged negative and printing it on fiber paper.',
+      },
+    ],
+  },
+  {
+    slug: 'neon-city-nights',
+    theme: 'Neon Nights After Dark',
+    explanation:
+      'Rain, neon signs, and long exposures transform city streets into glowing nighttime scenes.',
+    hint: 'Focus on bright signs, wet streets, and photography after sunset.',
+    connected: [
+      {
+        title: 'Rain-soaked neon alley long exposure',
+        author: 'NightWalker',
+        subreddit: 'nightphotography',
+        score: 6100,
+        content:
+          'A slow exposure turned wet pavement into a mirror for the red and blue signs above.',
+        description: 'Photographers chasing light, motion, and color after dark.',
+      },
+      {
+        title: 'Restoring a vintage motel neon sign',
+        author: 'GlowRepair',
+        subreddit: 'neon',
+        score: 2800,
+        content:
+          'Rebuilt the transformer and replaced broken tubes to bring the old sign back to life.',
+        description: 'Neon benders and sign restorers working with glowing glass tubes.',
+      },
+      {
+        title: 'Tokyo street signs glowing after midnight',
+        author: 'NeonDrifter',
+        subreddit: 'JapanPics',
+        score: 4700,
+        content:
+          'A quiet crossing packed with layered signs, vending machines, and reflections.',
+        description: 'Photos and stories from Japanese streets, alleys, and nightlife.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'Sunrise over a mountain ridge',
+        author: 'TrailDawn',
+        subreddit: 'EarthPorn',
+        score: 7200,
+        content: 'Golden light spilling over the ridge before the crowds arrived.',
+      },
+      {
+        title: 'Street photography in bright noon light',
+        author: 'MiddayShooter',
+        subreddit: 'StreetPhotography',
+        score: 2100,
+        content: 'Hard shadows and candid moments in a busy downtown square.',
+      },
+    ],
+  },
+  {
+    slug: 'backyard-bird-engineering',
+    theme: 'Backyard Bird Engineering',
+    explanation:
+      'Feeders, nesting boxes, and window cameras are designed to attract and observe backyard birds.',
+    hint: 'Look for bird feeders, nest boxes, and backyard birdwatching setups.',
+    connected: [
+      {
+        title: 'Squirrel-proof bird feeder design that finally works',
+        author: 'FeederTinker',
+        subreddit: 'birdwatching',
+        score: 3300,
+        content:
+          'A weighted perch and baffle keep squirrels out while chickadees feed freely.',
+        description: 'Birders identifying, feeding, and observing wild birds up close.',
+      },
+      {
+        title: 'Building a wren nesting box from scrap cedar',
+        author: 'CedarNest',
+        subreddit: 'birdhouses',
+        score: 1900,
+        content:
+          'Cut the entrance hole to spec and added a predator guard under the roof.',
+        description: 'Makers designing safe nesting boxes for different bird species.',
+      },
+      {
+        title: 'Window bird feeder cam catches a parade of chickadees',
+        author: 'WindowBirder',
+        subreddit: 'birds',
+        score: 4400,
+        content:
+          'A suction-cup feeder and small camera turned the kitchen window into a bird hide.',
+        description: 'A community for sharing bird sightings and backyard bird behavior.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'Designing a rainwater barrel for the garden',
+        author: 'RainCatcher',
+        subreddit: 'Gardening',
+        score: 1400,
+        content: 'A first-flush diverter and mesh lid keep the barrel clean.',
+      },
+      {
+        title: 'Hand-built bat house mounted on a pole',
+        author: 'NightFlyers',
+        subreddit: 'Wildlife',
+        score: 1200,
+        content: 'A four-chamber bat house with a warm black roof.',
+      },
+    ],
+  },
+  {
+    slug: 'analog-sound-rituals',
+    theme: 'Analog Sound Rituals',
+    explanation:
+      'Cassette decks, vinyl lathes, and reel-to-reel machines turn playback into a hands-on ritual.',
+    hint: 'Think about tape, vinyl, and mechanical sound formats.',
+    connected: [
+      {
+        title: 'Cleaning and demagnetizing a cassette deck',
+        author: 'TapeKeeper',
+        subreddit: 'cassettes',
+        score: 2400,
+        content:
+          'Fresh pads and a careful demagnetize made old mixtapes sound surprisingly clear.',
+        description: 'Cassette collectors trading tapes and maintaining decks.',
+      },
+      {
+        title: 'First lathe cut record from a bedroom studio',
+        author: 'LatheNoob',
+        subreddit: 'vinyl',
+        score: 3900,
+        content:
+          'Cut a one-sided acetate record and learned quickly how unforgiving the lathe is.',
+        description: 'Vinyl collectors, pressing nerds, and lathe-cut experimenters.',
+      },
+      {
+        title: 'Reel-to-reel tape alignment by ear',
+        author: 'Rewound',
+        subreddit: 'ReelToReel',
+        score: 2100,
+        content: 'Adjusted azimuth until the high hats snapped back into focus.',
+        description: 'Open-reel recordists aligning machines and preserving analog tape.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'Building a portable Bluetooth speaker',
+        author: 'SpeakerBox',
+        subreddit: 'electronics',
+        score: 1700,
+        content: 'A compact 3D-printed enclosure with a surprising amount of bass.',
+      },
+      {
+        title: 'MIDI controller layout for live sets',
+        author: 'LiveRig',
+        subreddit: 'synthesizers',
+        score: 2600,
+        content: 'Mapping faders and pads for a fast live performance workflow.',
+      },
+    ],
+  },
+  {
+    slug: 'volcanic-geology',
+    theme: 'Volcanic Landscapes',
+    explanation:
+      'Lava flows, basalt columns, obsidian, and pumice reveal how volcanoes reshape the ground.',
+    hint: 'Look for cooled lava, volcanic rock, and landscapes built by eruptions.',
+    connected: [
+      {
+        title: 'Basalt columns formed by ancient lava flows',
+        author: 'RockReader',
+        subreddit: 'geology',
+        score: 5600,
+        content:
+          'The hexagonal joints are a cooling pattern preserved in the old lava flow.',
+        description: 'Geologists and enthusiasts decoding landscapes and rock formations.',
+      },
+      {
+        title: 'Hiking across a still-warm lava field',
+        author: 'VolcanoTrail',
+        subreddit: 'volcanology',
+        score: 3400,
+        content: 'Steam vents and fresh black rock made the route feel active underfoot.',
+        description: 'People following eruptions, volcanoes, and volcanic hazards.',
+      },
+      {
+        title: 'Obsidian and pumice found near an old eruption',
+        author: 'PumicePocket',
+        subreddit: 'rocks',
+        score: 1800,
+        content:
+          'Light pumice and glassy obsidian collected from the same eruption layer.',
+        description: 'Rock collectors identifying minerals, fossils, and geological finds.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'Glacier retreat measured over ten years',
+        author: 'IceWatch',
+        subreddit: 'climate',
+        score: 2200,
+        content: 'Repeat photographs show the terminus moving far up the valley.',
+      },
+      {
+        title: 'Sandstone arches after a flash flood',
+        author: 'DesertWalker',
+        subreddit: 'hiking',
+        score: 2900,
+        content: 'Fresh scour marks and standing water under the natural arches.',
+      },
+    ],
+  },
+  {
+    slug: 'compact-living',
+    theme: 'Tiny Spaces, Clever Living',
+    explanation:
+      'Small homes, vans, and compact storage turn limited square footage into practical living space.',
+    hint: 'Focus on small homes, vans, and storage that makes every inch count.',
+    connected: [
+      {
+        title: 'Converted cargo van with a fold-out kitchen',
+        author: 'VanBuilder',
+        subreddit: 'vanlife',
+        score: 5100,
+        content: 'A fold-out galley, removable bed, and roof vent made the van livable.',
+        description: 'People building and living in converted vans and campers.',
+      },
+      {
+        title: 'A 190-square-foot tiny house with a loft bed',
+        author: 'SmallFootprint',
+        subreddit: 'TinyHouses',
+        score: 3800,
+        content: 'A ladder, loft bed, and compact stairs keep the main room open.',
+        description: 'Designers and owners of small, efficient tiny homes.',
+      },
+      {
+        title: 'Minimalist apartment proves less furniture works',
+        author: 'LessStuff',
+        subreddit: 'minimalism',
+        score: 2600,
+        content: 'One multi-use table and hidden storage replaced half the old furniture.',
+        description: 'People simplifying possessions and designing calmer small spaces.',
+      },
+    ],
+    distractors: [
+      {
+        title: 'Full-size workshop organization system',
+        author: 'ShopTidy',
+        subreddit: 'Woodworking',
+        score: 3100,
+        content: 'French cleat walls and rolling cabinets for a large garage shop.',
+      },
+      {
+        title: 'Backyard shed turned into a studio',
+        author: 'ShedStudio',
+        subreddit: 'DIY',
+        score: 1900,
+        content: 'Insulation, a small heater, and a new door made the shed usable in winter.',
+      },
+    ],
+  },
+];
+
+const createSeedPost = (item: ThemeSeedPost, id: string): PuzzlePost => ({
+  id,
+  title: item.title,
+  author: item.author.trim(),
+  subreddit: item.subreddit,
+  score: item.score,
+  content: item.content,
+  permalink: `/r/${item.subreddit}`,
+});
+
+const createPuzzleFromSeed = (seed: ThemeSeed): Puzzle => {
+  const connectedPosts = seed.connected.map((item, index) =>
+    createSeedPost(item, `p${index + 1}`)
+  );
+  const distractorPosts = seed.distractors.map((item, index) =>
+    createSeedPost(item, `p${index + 4}`)
+  );
+  const posts = [...connectedPosts, ...distractorPosts];
+
+  return {
+    id: seed.slug,
+    date: seed.slug,
+    posts,
+    connection: {
+      theme: seed.theme,
+      explanation: seed.explanation,
+      hint: seed.hint,
+      connectedPostIds: connectedPosts.map((post) => post.id),
+      distractorPostIds: distractorPosts.map((post) => post.id),
+    },
+    subredditQuestions: connectedPosts.map((post, index) => ({
+      postId: post.id,
+      correctSubreddit: `r/${post.subreddit}`,
+      options: buildSubredditOptions(
+        `r/${post.subreddit}`,
+        posts.map((candidate) => candidate.subreddit)
+      ),
+      description: seed.connected[index]?.description,
+    })),
+  };
+};
+
+const PUZZLE_BANK: Puzzle[] = [
+  ...DEFAULT_PUZZLES,
+  ...EXTRA_THEME_SEEDS.map((seed) => createPuzzleFromSeed(seed)),
+];
+
 const POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
   '2026-11-24': {
     p1: 'sourdough starter',
@@ -570,19 +997,23 @@ export async function getPuzzle(puzzleId?: string): Promise<Puzzle | null> {
   const data = await redis.get(`${KEYS.PUZZLE}${requestedId}`);
   if (data) return parsePuzzle(data);
 
-  if (DEFAULT_PUZZLES.length > 0) {
-    const puzzleIdx = getDailyPuzzleIndex(requestedId, DEFAULT_PUZZLES.length);
-    const template = DEFAULT_PUZZLES[puzzleIdx] ?? DEFAULT_PUZZLES[0];
-    if (template) {
-      return {
-        ...template,
-        id: requestedId,
-        date: requestedId,
-      };
-    }
-  }
+  const template = PUZZLE_BANK[getDailyPuzzleIndex(requestedId, PUZZLE_BANK.length)];
+  if (!template) return null;
 
-  return DEFAULT_PUZZLES[0] ?? null;
+  const dailyPuzzle: Puzzle = {
+    ...template,
+    id: requestedId,
+    date: requestedId,
+  };
+
+  try {
+    const enrichedPuzzle = await enrichPuzzleWithRealPosts(dailyPuzzle);
+    await redis.set(`${KEYS.PUZZLE}${requestedId}`, JSON.stringify(enrichedPuzzle));
+    return enrichedPuzzle;
+  } catch (error) {
+    console.warn(`Could not enrich puzzle ${requestedId}:`, error);
+    return dailyPuzzle;
+  }
 }
 
 export async function getSession(

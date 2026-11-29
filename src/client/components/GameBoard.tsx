@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { navigateTo } from '@devvit/web/client';
+import { navigateTo, showToast } from '@devvit/web/client';
 import { DEV_REPLAY_ENABLED } from '../../shared/gameConfig';
 import { formatSubreddit } from '../../shared/gameTypes';
 import type {
@@ -20,6 +20,55 @@ function isFullPuzzle(value: PublicPuzzle | Puzzle): value is Puzzle {
   return Boolean(value.connection.theme && value.connection.theme !== '???');
 }
 
+const padTime = (value: number): string => value.toString().padStart(2, '0');
+
+const getNextQuestIn = (): string => {
+  const now = new Date();
+  const nextUtcMidnight = new Date(now);
+  nextUtcMidnight.setUTCHours(24, 0, 0, 0);
+
+  const seconds = Math.max(0, Math.floor((nextUtcMidnight.getTime() - now.getTime()) / 1000));
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+
+  return `${padTime(hours)}:${padTime(minutes)}:${padTime(seconds % 60)}`;
+};
+
+const QuestSteps = ({ current }: { current: 1 | 2 | 3 }) => {
+  const steps = ['Find connection', 'Name communities', 'Results'];
+
+  return (
+    <div
+      className="mc-card mb-3 flex items-center justify-center gap-1.5 p-2 text-center text-[9px] font-mono font-bold uppercase text-zinc-900 dark:text-slate-100 sm:text-[10px]"
+      aria-label="Quest progress"
+    >
+      {steps.map((label, index) => {
+        const step = index + 1;
+        const active = step === current;
+        const done = step < current;
+
+        return (
+          <span key={label} className="flex items-center gap-1.5">
+            <span
+              className={`mc-badge px-1.5 py-0.5 ${
+                active
+                  ? 'bg-amber-400 text-zinc-950'
+                  : done
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-zinc-200 text-zinc-700 dark:bg-slate-700 dark:text-slate-200'
+              }`}
+            >
+              {done ? '✓' : step}
+            </span>
+            <span className={active ? 'text-amber-800 dark:text-amber-300' : ''}>{label}</span>
+            {index < steps.length - 1 && <span className="text-zinc-400">➔</span>}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
 const ArcadeLoader = () => (
   <div className="arcade-loader fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#071426] text-white">
     <PixelLoadingScenery />
@@ -31,13 +80,13 @@ const ArcadeLoader = () => (
       <p className="font-pixel text-lg tracking-[0.35em] text-[#FFC247] uppercase drop-shadow-[2px_2px_0_#050505]">
         Converge
       </p>
-      <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-white">
+      <p className="mc-readable-on-color mt-1 font-mono text-[10px] uppercase tracking-[0.3em]">
         Loading today&apos;s quest
       </p>
       <div className="arcade-loader-track mt-6">
         <div className="arcade-loader-fill" />
       </div>
-      <p className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+      <p className="mc-readable-on-color mt-3 font-mono text-[10px] uppercase tracking-[0.2em]">
         Generating Reddit world...
       </p>
     </div>
@@ -151,6 +200,8 @@ export const GameBoard = () => {
 
   return (
     <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-36 flex flex-col touch-pan-y">
+      <QuestSteps current={1} />
+
       <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -164,7 +215,7 @@ export const GameBoard = () => {
           <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
             FIND THE CONNECTION
           </h2>
-          <p className="text-xs text-white font-mono font-semibold mt-0.5 drop-shadow-[1px_1px_0_#064e3b]">
+          <p className="mc-readable-on-color text-xs font-mono mt-0.5">
             Select the 3 connected posts sharing a secret theme. 2 posts are distractors.
           </p>
         </div>
@@ -205,8 +256,9 @@ export const GameBoard = () => {
         <div className="mc-card bg-amber-100 text-amber-900 dark:text-amber-100 border-amber-600 p-3.5 mb-4 text-xs font-mono font-bold flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
           <span className="text-base">⚡</span>
           <p className="flex-1">
-            Not quite: {stage1Feedback.correctCount} of 3 selected posts are connected. Change
-            your selection and try again - unlimited attempts!
+            {stage1Feedback.correctCount === 2
+              ? 'So close — 2 of 3 posts are connected. Swap out the odd post and try again.'
+              : `Not quite: ${stage1Feedback.correctCount} of 3 selected posts are connected. Change your selection and try again — unlimited attempts!`}
           </p>
           {DEV_REPLAY_ENABLED && (
             <button
@@ -330,12 +382,14 @@ const StageTwo = ({
 
   return (
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-36 flex flex-col touch-pan-y">
+      <QuestSteps current={2} />
+
       <div className="mc-card bg-sky-700 text-white p-3.5 sm:p-4 mb-4">
         <div className="flex items-center justify-between mb-1">
           <span className="mc-badge bg-amber-400 text-zinc-950 text-[9px] px-1.5 py-0.5 font-bold uppercase">
             STAGE 2 OF 2
           </span>
-          <span className="font-pixel text-[9px] text-white font-semibold uppercase drop-shadow-[1px_1px_0_#075985]">
+          <span className="mc-readable-on-color font-pixel text-[9px] uppercase">
             Biomes answered: {answeredCount}/{questions.length}
           </span>
         </div>
@@ -343,7 +397,7 @@ const StageTwo = ({
         <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
           NAME THE SUBREDDIT
         </h2>
-        <p className="text-xs text-white font-mono font-semibold mt-0.5 drop-shadow-[1px_1px_0_#075985]">
+        <p className="mc-readable-on-color text-xs font-mono mt-0.5">
           Pick a home community for each post. You can change any answer until you reveal results.
         </p>
 
@@ -452,6 +506,12 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
   const theme = useTheme();
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<'reveal' | 'codex'>('reveal');
+  const [nextQuestIn, setNextQuestIn] = useState(getNextQuestIn);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNextQuestIn(getNextQuestIn()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   if (!isFullPuzzle(puzzle)) {
     return (
@@ -483,15 +543,20 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(shareText);
         setCopied(true);
+        showToast('Result copied — paste it in a comment!');
         setTimeout(() => setCopied(false), 2500);
+      } else {
+        showToast('Clipboard is unavailable in this client.');
       }
     } catch {
-      // Fallback
+      showToast('Could not copy the result. Try again.');
     }
   };
 
   return (
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-24 flex flex-col">
+      <QuestSteps current={3} />
+
       <div className="mc-card bg-amber-400 text-zinc-950 p-6 text-center mb-4">
         <div className="flex items-center justify-center gap-3 my-3">
           {[0, 1, 2].map((starIdx) => {
@@ -561,6 +626,11 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
           </p>
         </div>
       </div>
+
+      <p className="mb-4 text-center text-[11px] font-mono font-bold text-zinc-900 dark:text-slate-100">
+        Next daily quest in{' '}
+        <span className="text-amber-800 dark:text-amber-300">{nextQuestIn}</span>
+      </p>
 
       <div className="flex gap-2 mb-4">
         <button

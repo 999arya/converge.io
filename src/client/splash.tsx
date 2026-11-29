@@ -67,6 +67,7 @@ export const Splash = ({ onStart }: SplashProps) => {
   const handleStart = (e: MouseEvent<HTMLButtonElement>) => {
     try {
       sounds.prepareBackgroundSound();
+      sounds.startBackgroundSound();
       sounds.playSelect();
     } catch {
       // Audio playback restrictions on mobile must never block game launch
@@ -109,7 +110,7 @@ export const Splash = ({ onStart }: SplashProps) => {
               <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
                 CONVERGE
               </h1>
-              <p className="text-[9px] font-mono text-white font-semibold drop-shadow-[1px_1px_0_#065f46]">
+              <p className="mc-readable-on-color text-[9px] font-mono uppercase">
                 DAILY REDDIT DISCOVERY QUEST
               </p>
             </div>

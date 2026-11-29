@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from '../hooks/useGame';
 import { sounds } from '../utils/sound';
 import { ThemeToggle } from './ThemeToggle';
@@ -7,6 +7,24 @@ export const Header = () => {
   const { streak, totalCompleted, flairTier } = useGame();
   const [muted, setMuted] = useState(() => sounds.getMuted());
   const [instructionsOpen, setInstructionsOpen] = useState(false);
+  const instructionsTriggerRef = useRef<HTMLButtonElement>(null);
+  const instructionsCloseRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!instructionsOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setInstructionsOpen(false);
+      instructionsTriggerRef.current?.focus();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    instructionsCloseRef.current?.focus();
+
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [instructionsOpen]);
 
   const closeInstructions = () => {
     sounds.playClick();
@@ -68,6 +86,7 @@ export const Header = () => {
 
         <div className="flex items-center gap-2">
           <button
+            ref={instructionsTriggerRef}
             type="button"
             onClick={() => {
               sounds.playClick();
@@ -111,14 +130,21 @@ export const Header = () => {
           onClick={closeInstructions}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="converge-how-to-play-title"
             className="mc-card w-full max-w-md bg-white dark:bg-[#16233a] p-4 sm:p-5 text-zinc-900 dark:text-slate-100"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 mb-3">
-              <h2 className="font-pixel text-xs sm:text-sm uppercase tracking-wide">
+              <h2
+                id="converge-how-to-play-title"
+                className="font-pixel text-xs sm:text-sm uppercase tracking-wide"
+              >
                 How to Play
               </h2>
               <button
+                ref={instructionsCloseRef}
                 type="button"
                 onClick={closeInstructions}
                 className="mc-btn mc-btn-slate w-7 h-7 text-xs p-0"

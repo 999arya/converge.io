@@ -26,14 +26,30 @@ menu.post('/post-create', async (c) => {
   }
 });
 
-menu.post('/example-form', async (c) => {
+menu.post('/suggest-theme', async (c) => {
   return c.json<UiResponse>(
     {
       showForm: {
-        name: 'exampleForm',
+        name: 'suggestThemeForm',
         form: {
-          title: 'Example form',
-          fields: [{ name: 'message', label: 'Message', type: 'string' }],
+          title: 'Suggest a Converge Theme',
+          fields: [
+            {
+              name: 'theme',
+              label: 'Hidden theme',
+              type: 'string',
+            },
+            {
+              name: 'communities',
+              label: 'Three related subreddits (comma separated)',
+              type: 'string',
+            },
+            {
+              name: 'why',
+              label: 'Why does this fit the community?',
+              type: 'string',
+            },
+          ],
         },
       },
     },

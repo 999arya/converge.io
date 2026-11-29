@@ -3,6 +3,7 @@ class SoundEffects {
   private isMuted: boolean = false;
   private ambientAudio: HTMLAudioElement | null = null;
   private gestureListenersAttached = false;
+  private hasUserGesture = false;
   private keepAliveTimer: number | null = null;
   private readonly ambientVolume = 0.3;
 
@@ -62,7 +63,7 @@ class SoundEffects {
     return this.ambientAudio;
   }
 
-  public startBackgroundSound(): void {
+  private tryStartAmbient(): void {
     const audio = this.getAmbientAudio();
     if (!audio || this.isMuted || !audio.paused) return;
 
@@ -72,19 +73,23 @@ class SoundEffects {
         void playPromise.catch(() => {});
       }
     } catch {
-      // Audio autoplay handled gracefully
+      // Playback will resume on the next trusted gesture.
     }
   }
 
-  public prepareBackgroundSound(): void {
-    this.startBackgroundSound();
+  public startBackgroundSound(): void {
+    this.hasUserGesture = true;
+    this.tryStartAmbient();
+  }
 
+  public prepareBackgroundSound(): void {
     if (typeof window === 'undefined' || this.gestureListenersAttached) return;
     this.gestureListenersAttached = true;
 
     const resume = () => {
       if (this.isMuted || document.hidden) return;
-      this.startBackgroundSound();
+      this.hasUserGesture = true;
+      this.tryStartAmbient();
     };
 
     const handleVisibility = () => {
@@ -96,7 +101,9 @@ class SoundEffects {
         return;
       }
 
-      this.startBackgroundSound();
+      if (this.hasUserGesture) {
+        this.tryStartAmbient();
+      }
     };
 
     window.addEventListener('pointerdown', resume, { passive: true });
@@ -106,8 +113,8 @@ class SoundEffects {
 
     if (this.keepAliveTimer === null) {
       this.keepAliveTimer = window.setInterval(() => {
-        if (!this.isMuted && !document.hidden) {
-          this.startBackgroundSound();
+        if (this.hasUserGesture && !this.isMuted && !document.hidden) {
+          this.tryStartAmbient();
         }
       }, 1000);
     }
@@ -132,7 +139,8 @@ class SoundEffects {
     }
 
     if (!this.isMuted) {
-      this.startBackgroundSound();
+      this.hasUserGesture = true;
+      this.tryStartAmbient();
     }
 
     return this.isMuted;

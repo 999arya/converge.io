@@ -25,22 +25,22 @@
     "items": [
       {
         "label": "Create a new post",
-        "description": "converge-io",
+        "description": "Start a fresh Converge quest in this community",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
       },
       {
-        "label": "Example form",
-        "description": "Show a simple form",
+        "label": "Suggest a theme",
+        "description": "Pitch the next community puzzle idea",
         "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
+        "forUserType": "user",
+        "endpoint": "/internal/menu/suggest-theme"
       }
     ]
   },
   "forms": {
-    "exampleForm": "/internal/form/example-submit"
+    "suggestThemeForm": "/internal/form/suggest-theme-submit"
   },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
