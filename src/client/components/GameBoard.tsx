@@ -20,7 +20,7 @@ import type {
   PuzzlePost,
 } from '../../shared/gameTypes';
 import { useGame } from '../hooks/useGame';
-import { PixelPalmBanner } from './PixelArt';
+import { PixelLoadingScenery, PixelPalmBanner } from './PixelArt';
 import { PostCard } from './PostCard';
 import { sounds } from '../utils/sound';
 import { useTheme } from '../utils/theme';
@@ -32,12 +32,9 @@ function isFullPuzzle(value: PublicPuzzle | Puzzle): value is Puzzle {
 /** GoaBuilds-inspired arcade boot screen shown before the daily quest. */
 const ArcadeLoader = () => (
   <div className="arcade-loader fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#071426] text-white">
+    <PixelLoadingScenery />
     <div className="arcade-loader-tiles" aria-hidden="true" />
-    <PixelPalmBanner
-      className="absolute inset-x-0 bottom-0 z-0 aspect-[200/48] max-h-24 w-full opacity-90"
-      dark
-    />
-    <div className="relative z-10 flex flex-col items-center px-6 text-center">
+    <div className="relative z-10 flex flex-col items-center border-2 border-[#FFC247]/40 bg-[#050b16]/70 px-6 py-6 text-center shadow-[6px_6px_0_#050505] sm:px-10">
       <div className="arcade-loader-logo mb-6 flex h-24 w-24 items-center justify-center border-4 border-[#FFC247] bg-[#050505] font-pixel text-4xl font-black text-[#FFC247] shadow-[8px_8px_0_#FF4B18]">
         C
       </div>

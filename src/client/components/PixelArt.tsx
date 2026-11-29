@@ -4,6 +4,8 @@
  * game keeps its crunchy arcade Minecraft look without downloading external image assets.
  */
 
+import { useId } from 'react';
+
 /* =========================================================
    TYPE ALIASES
    ========================================================= */
@@ -66,6 +68,19 @@ export type PixelPalmBannerProps = {
 export type PixelCloudProps = {
   className?: string | undefined;
   dark?: boolean | undefined;
+};
+
+export type PixelCrescentMoonProps = {
+  className?: string | undefined;
+  starField?: boolean | undefined;
+  x?: number | undefined;
+  y?: number | undefined;
+  width?: number | undefined;
+  height?: number | undefined;
+};
+
+export type PixelLoadingSceneryProps = {
+  className?: string | undefined;
 };
 
 /* =========================================================
@@ -252,31 +267,103 @@ export const PixelCloud = ({ className, dark = false }: PixelCloudProps) => (
 );
 
 /* =========================================================
-   NIGHT SKY MOON SPRITE
+   NIGHT SKY CRESCENT MOON SPRITE
    ========================================================= */
 
-const PixelMoon = () => (
-  <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-90 pointer-events-none">
-    <svg viewBox="0 0 28 28" shapeRendering="crispEdges" className="w-12 h-12 sm:w-16 sm:h-16">
-      {/* Pixel stars scattered around the moon. */}
-      <rect x="2" y="5" width="2" height="2" fill="#e2e8f0" />
-      <rect x="23" y="8" width="2" height="2" fill="#fef3c7" />
-      <rect x="4" y="20" width="2" height="2" fill="#fef3c7" />
-      <rect x="20" y="23" width="2" height="2" fill="#e2e8f0" />
+const CRESCENT_OUTER_ROWS = [
+  { x: 8, y: 4, width: 12, height: 3 },
+  { x: 5, y: 7, width: 18, height: 3 },
+  { x: 4, y: 10, width: 20, height: 8 },
+  { x: 5, y: 18, width: 18, height: 3 },
+  { x: 8, y: 21, width: 12, height: 3 },
+];
 
-      {/* Round pixel moon body. */}
-      <rect x="8" y="4" width="12" height="3" fill="#fde68a" />
-      <rect x="5" y="7" width="18" height="3" fill="#fde68a" />
-      <rect x="4" y="10" width="20" height="8" fill="#fde68a" />
-      <rect x="5" y="18" width="18" height="3" fill="#fde68a" />
-      <rect x="8" y="21" width="12" height="3" fill="#fde68a" />
+const CRESCENT_CUTOUT_ROWS = [
+  { x: 13, y: 6, width: 12, height: 3 },
+  { x: 10, y: 9, width: 18, height: 3 },
+  { x: 9, y: 12, width: 20, height: 8 },
+  { x: 10, y: 20, width: 18, height: 3 },
+  { x: 13, y: 23, width: 12, height: 3 },
+];
 
-      {/* Bright rim and craters keep it crisp and pixelated. */}
-      <rect x="9" y="6" width="6" height="2" fill="#fffbeb" />
-      <rect x="7" y="11" width="5" height="4" fill="#fbbf24" />
-      <rect x="16" y="13" width="5" height="3" fill="#f59e0b" />
-      <rect x="11" y="18" width="6" height="2" fill="#fbbf24" />
+/** Crisp crescent moon cut out with a mask, so it works over any sky. */
+export const PixelCrescentMoon = ({
+  className,
+  starField = false,
+  x,
+  y,
+  width,
+  height,
+}: PixelCrescentMoonProps) => {
+  const rawId = useId();
+  const maskId = `crescent-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      shapeRendering="crispEdges"
+      className={className}
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+    >
+      <defs>
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+          <rect x="0" y="0" width="28" height="28" fill="#000000" />
+          {CRESCENT_OUTER_ROWS.map((row) => (
+            <rect
+              key={`outer-${row.y}`}
+              x={row.x}
+              y={row.y}
+              width={row.width}
+              height={row.height}
+              fill="#ffffff"
+            />
+          ))}
+          {CRESCENT_CUTOUT_ROWS.map((row) => (
+            <rect
+              key={`cutout-${row.y}`}
+              x={row.x}
+              y={row.y}
+              width={row.width}
+              height={row.height}
+              fill="#000000"
+            />
+          ))}
+        </mask>
+      </defs>
+
+      {starField && (
+        <g fill="#fef3c7">
+          <rect x="1" y="4" width="2" height="2" />
+          <rect x="24" y="7" width="2" height="2" />
+          <rect x="3" y="21" width="2" height="2" />
+          <rect x="21" y="24" width="2" height="2" />
+        </g>
+      )}
+
+      <g mask={`url(#${maskId})`}>
+        {CRESCENT_OUTER_ROWS.map((row) => (
+          <rect
+            key={`moon-${row.y}`}
+            x={row.x}
+            y={row.y}
+            width={row.width}
+            height={row.height}
+            fill="#fde68a"
+          />
+        ))}
+        <rect x="7" y="10" width="4" height="5" fill="#fffbeb" />
+        <rect x="6" y="16" width="3" height="3" fill="#fbbf24" />
+      </g>
     </svg>
+  );
+};
+
+const PixelMoon = () => (
+  <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-90 pointer-events-none celestial-float">
+    <PixelCrescentMoon starField className="w-12 h-12 sm:w-16 sm:h-16" />
   </div>
 );
 
@@ -597,22 +684,25 @@ export const PixelPalmBanner = ({
         {/* Sky Background */}
         <rect x="0" y="0" width="200" height="48" fill={sky} />
 
-        {/* Pixel sun by day, pixel moon and stars at night. */}
+        {/* Pixel crescent moon at night, floating pixel sun by day. */}
         {dark ? (
           <>
             <rect x="172" y="5" width="2" height="2" fill="#e2e8f0" />
             <rect x="196" y="10" width="2" height="2" fill="#fef3c7" />
             <rect x="178" y="15" width="2" height="2" fill="#e2e8f0" />
-            <rect x="180" y="4" width="10" height="10" fill="#fde68a" />
-            <rect x="182" y="6" width="6" height="6" fill="#fffbeb" />
-            <rect x="184" y="8" width="3" height="3" fill="#fbbf24" />
-            <rect x="187" y="11" width="2" height="2" fill="#f59e0b" />
+            <PixelCrescentMoon
+              x={178}
+              y={2}
+              width={16}
+              height={16}
+              className="celestial-float-banner"
+            />
           </>
         ) : (
-          <>
+          <g className="celestial-float-banner">
             <rect x="180" y="4" width="10" height="10" fill="#f59e0b" />
             <rect x="182" y="6" width="6" height="6" fill="#fef08a" />
-          </>
+          </g>
         )}
 
         {/* Layered Pixel Clouds */}
@@ -692,6 +782,84 @@ export const PixelPalmBanner = ({
 };
 
 /* =========================================================
+   FULL-SCREEN LOADING SCENERY (NIGHT BEACH)
+   ========================================================= */
+
+/** Immersive night beach used behind the arcade loader instead of a flat banner. */
+export const PixelLoadingScenery = ({ className }: PixelLoadingSceneryProps) => (
+  <div
+    aria-hidden="true"
+    className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${className ?? ''}`}
+  >
+    <div className="absolute inset-0 bg-gradient-to-b from-[#020617] via-[#071426] to-[#0f2138]" />
+
+    <svg
+      viewBox="0 0 200 120"
+      preserveAspectRatio="xMidYMid slice"
+      shapeRendering="crispEdges"
+      className="absolute inset-0 h-full w-full"
+    >
+      <g fill="#e2e8f0">
+        <rect x="12" y="10" width="2" height="2" />
+        <rect x="42" y="7" width="2" height="2" />
+        <rect x="64" y="18" width="2" height="2" />
+        <rect x="104" y="9" width="2" height="2" />
+        <rect x="124" y="20" width="2" height="2" />
+        <rect x="150" y="12" width="2" height="2" />
+        <rect x="188" y="18" width="2" height="2" />
+      </g>
+
+      <PixelCrescentMoon
+        x={164}
+        y={7}
+        width={24}
+        height={24}
+        className="celestial-float-banner"
+      />
+
+      <PixelCloudGlyph x={10} y={14} scale={0.9} dark />
+      <PixelCloudGlyph x={84} y={24} scale={0.72} dark />
+      <PixelCloudGlyph x={136} y={8} scale={0.6} dark />
+
+      {/* Ocean band with crisp wave highlights. */}
+      <rect x="0" y="76" width="200" height="24" fill="#0c4a6e" />
+      <rect x="0" y="76" width="200" height="3" fill="#38bdf8" opacity="0.65" />
+      <rect x="0" y="86" width="200" height="2" fill="#0369a1" />
+      <rect x="0" y="94" width="200" height="6" fill="#082f49" />
+      <g className="loading-waves" fill="#7dd3fc" opacity="0.7">
+        <rect x="8" y="81" width="18" height="2" />
+        <rect x="48" y="84" width="14" height="2" />
+        <rect x="88" y="80" width="20" height="2" />
+        <rect x="130" y="85" width="16" height="2" />
+        <rect x="168" y="82" width="22" height="2" />
+        <rect x="26" y="91" width="12" height="2" />
+        <rect x="108" y="91" width="18" height="2" />
+      </g>
+
+      {/* Beach sand bands. */}
+      <rect x="0" y="100" width="200" height="20" fill="#78350f" />
+      <rect x="0" y="100" width="200" height="4" fill="#fbbf24" />
+      <rect x="0" y="104" width="200" height="3" fill="#d97706" />
+      <rect x="0" y="110" width="200" height="2" fill="#451a03" />
+
+      {/* Palm trees framing the whole scene. */}
+      <g transform="translate(0 54) scale(0.48)">
+        <PixelPalmTreeShape />
+      </g>
+      <g transform="translate(164 52) scale(0.48)">
+        <PixelPalmTreeShape flip />
+      </g>
+      <g transform="translate(40 64) scale(0.3)">
+        <PixelPalmTreeShape flip />
+      </g>
+      <g transform="translate(132 66) scale(0.28)">
+        <PixelPalmTreeShape />
+      </g>
+    </svg>
+  </div>
+);
+
+/* =========================================================
    FULL-PAGE GAME BACKGROUND SCENERY (PALM TREES & MOVING BIRDS)
    ========================================================= */
 
@@ -725,7 +893,7 @@ export const PixelGameBackground = ({
       {dark ? (
         <PixelMoon />
       ) : (
-        <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-80 pointer-events-none">
+        <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-80 pointer-events-none celestial-float">
           <svg viewBox="0 0 28 28" shapeRendering="crispEdges" className="w-12 h-12 sm:w-16 sm:h-16">
             {/* Outer Sun Rays */}
             <rect x="11" y="0" width="6" height="3" fill="#f59e0b" />

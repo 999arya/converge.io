@@ -449,6 +449,49 @@ html.dark body {
   animation: block-float 2.5s ease-in-out infinite;
 }
 
+/* Sun and moon drift slowly in the sky. */
+@keyframes celestial-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.celestial-float {
+  animation: celestial-float 7s ease-in-out infinite;
+}
+
+/* Smaller drift distance for art drawn inside SVG viewBoxes. */
+@keyframes celestial-float-banner {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.celestial-float-banner {
+  animation: celestial-float-banner 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes loading-waves {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.loading-waves {
+  animation: loading-waves 3.2s ease-in-out infinite;
+}
+
 @keyframes pulse-gold {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
