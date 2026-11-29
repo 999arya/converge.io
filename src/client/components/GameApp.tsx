@@ -14,7 +14,7 @@ export const GameApp = () => {
 
   return (
     <div
-      className="relative flex flex-col min-h-screen bg-[#faf8f5] text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 overflow-x-hidden selection:bg-amber-300 selection:text-zinc-950"
+      className="relative flex flex-col min-h-full w-full bg-[#faf8f5] text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 selection:bg-amber-300 selection:text-zinc-950 touch-pan-y"
       style={{
         backgroundColor: theme === 'dark' ? '#0b1220' : '#faf8f5',
         color: theme === 'dark' ? '#e2e8f0' : '#090d16',
@@ -22,7 +22,7 @@ export const GameApp = () => {
     >
       <PixelGameBackground dark={theme === 'dark'} />
 
-      <div className="relative z-10 flex flex-col min-h-screen">
+      <div className="relative z-10 flex flex-col min-h-full w-full">
         <Header />
         <main className="flex-1 w-full">
           <GameBoard />

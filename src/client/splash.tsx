@@ -115,13 +115,6 @@ export const Splash = ({ onStart }: SplashProps) => {
           </div>
         </div>
 
-        <p
-          className="min-w-0 truncate px-0.5 text-[10px] font-semibold text-zinc-900 dark:text-slate-100"
-          title={getWelcomeMessage(username)}
-        >
-          {getWelcomeMessage(username)}
-        </p>
-
         <button
           type="button"
           onClick={handleStart}
@@ -158,7 +151,14 @@ export const Splash = ({ onStart }: SplashProps) => {
         </div>
       </div>
 
-      <div className="shrink-0 pt-2 pb-0">
+      <div className="shrink-0 pt-1.5 pb-0 flex flex-col gap-1.5">
+        <p
+          className="min-w-0 text-center truncate px-1 text-[10px] sm:text-[11px] font-semibold text-zinc-800 dark:text-slate-200 font-mono tracking-wide"
+          title={getWelcomeMessage(username)}
+        >
+          {getWelcomeMessage(username)}
+        </p>
+
         <button
           type="button"
           onClick={handleStart}

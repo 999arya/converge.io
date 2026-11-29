@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="light h-full">
+<html lang="en" class="light h-full overflow-y-auto overflow-x-hidden">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -14,7 +14,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="m-0 p-0 h-full bg-[#faf8f5] text-zinc-900 overflow-x-hidden overflow-y-auto antialiased">
+  <body class="m-0 p-0 min-h-full bg-[#faf8f5] text-zinc-900 overflow-x-hidden antialiased">
     <audio
       id="converge-ambient-audio"
       src="/ambience.wav"
@@ -23,7 +23,7 @@
       playsinline
       preload="auto"
     ></audio>
-    <div id="root" class="h-full flex flex-col"></div>
+    <div id="root" class="min-h-full flex flex-col"></div>
     <script type="module" src="splash.tsx"></script>
   </body>
 </html>

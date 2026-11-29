@@ -150,7 +150,7 @@ export const GameBoard = () => {
   };
 
   return (
-    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-28 flex flex-col">
+    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-36 flex flex-col touch-pan-y">
       <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -251,7 +251,7 @@ export const GameBoard = () => {
             type="button"
             disabled={selectedPostIds.length !== 3 || submitting}
             onClick={handleSubmit}
-            className={`mc-btn py-2.5 sm:py-3 px-5 sm:px-8 text-xs uppercase font-black tracking-wide ${
+            className={`mc-btn py-2.5 sm:py-3 px-5 sm:px-8 text-xs uppercase font-black tracking-wide select-none touch-manipulation active:scale-[0.98] ${
               selectedPostIds.length === 3 ? 'mc-btn-gold animate-pulse-gold' : 'mc-btn-slate'
             }`}
           >
@@ -278,23 +278,24 @@ const StageTwoArtifact = ({
   const showImage = Boolean(post?.thumbnailUrl) && !imageFailed;
 
   return (
-    <div className="mc-card bg-amber-50/50 p-3 sm:p-4 mb-5 border-2 border-zinc-950 flex flex-col sm:flex-row gap-3">
-      <div className="mc-slot relative h-28 w-full shrink-0 overflow-hidden bg-zinc-900 sm:w-40">
+    <div className="mc-card bg-amber-50/50 p-3 sm:p-4 mb-5 border-2 border-zinc-950 flex flex-col sm:flex-row gap-3 select-none touch-pan-y">
+      <div className="mc-slot relative h-28 w-full shrink-0 overflow-hidden bg-zinc-900 sm:w-40 select-none">
         {showImage ? (
           <img
             src={post?.thumbnailUrl}
             alt=""
-            className="h-full w-full object-cover"
+            draggable={false}
+            className="h-full w-full object-cover select-none pointer-events-none"
             loading="lazy"
             onError={() => setImageFailed(true)}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center font-pixel text-[10px] text-amber-300 uppercase">
+          <div className="flex h-full w-full items-center justify-center font-pixel text-[10px] text-amber-300 uppercase select-none">
             No preview
           </div>
         )}
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 select-none">
         <h3 className="font-bold text-sm sm:text-base leading-snug text-zinc-950 dark:text-slate-100">
           {post?.title ?? `Artifact #${index + 1}`}
         </h3>
@@ -333,7 +334,7 @@ const StageTwo = ({
   const allAnswered = answeredCount === questions.length;
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-24 flex flex-col">
+    <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-36 flex flex-col touch-pan-y">
       <div className="mc-card bg-sky-700 text-white p-3.5 sm:p-4 mb-4">
         <div className="flex items-center justify-between mb-1">
           <span className="mc-badge bg-amber-400 text-zinc-950 text-[9px] px-1.5 py-0.5 font-bold uppercase">
@@ -373,7 +374,7 @@ const StageTwo = ({
           const answer = answers.find((item) => item.postId === question.postId);
 
           return (
-            <div key={question.postId} className="mc-card bg-white p-4 sm:p-6">
+            <div key={question.postId} className="mc-card bg-white p-4 sm:p-6 touch-pan-y">
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="mc-badge bg-zinc-900 text-amber-300 text-[9px] px-2 py-0.5 uppercase">
                   Artifact #{index + 1}
@@ -387,7 +388,7 @@ const StageTwo = ({
 
               <StageTwoArtifact post={post} index={index} />
 
-              <p className="font-pixel text-[11px] sm:text-xs text-zinc-950 dark:text-slate-100 uppercase mb-3 text-center">
+              <p className="font-pixel text-[11px] sm:text-xs text-zinc-950 dark:text-slate-100 uppercase mb-3 text-center select-none">
                 Which subreddit biome did this post originate from?
               </p>
 
@@ -401,7 +402,7 @@ const StageTwo = ({
                       disabled={submitting}
                       aria-pressed={isSelected}
                       onClick={() => void onSubmit(question.postId, option)}
-                      className={`mc-btn py-3.5 px-3 text-center text-xs font-pixel uppercase tracking-wide transition-colors ${
+                      className={`mc-btn py-3.5 px-3 text-center text-xs font-pixel uppercase tracking-wide transition-colors select-none touch-manipulation active:scale-[0.98] ${
                         isSelected
                           ? 'mc-btn-gold'
                           : 'mc-btn-slate hover:bg-amber-400 hover:text-zinc-950'
@@ -414,7 +415,7 @@ const StageTwo = ({
               </div>
 
               {answer && (
-                <p className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 mt-3 text-center font-bold">
+                <p className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 mt-3 text-center font-bold select-none">
                   Saved: {formatSubreddit(answer.selectedSubreddit)} - tap another option to change
                 </p>
               )}
@@ -423,7 +424,7 @@ const StageTwo = ({
         })}
       </div>
 
-      <div className="mc-card bg-emerald-50 border-emerald-600 p-5 text-center mt-5">
+      <div className="mc-card bg-emerald-50 border-emerald-600 p-5 text-center mt-5 mb-8">
         <h3 className="font-pixel text-xs text-emerald-800 dark:text-emerald-300 uppercase mb-2">
           {allAnswered ? 'All Biomes Explored!' : 'Finish Your Expedition'}
         </h3>
@@ -436,7 +437,7 @@ const StageTwo = ({
           type="button"
           onClick={onFinalize}
           disabled={!allAnswered || submitting}
-          className="mc-btn mc-btn-gold py-3 px-8 text-xs uppercase font-bold"
+          className="mc-btn mc-btn-gold py-3 px-8 text-xs uppercase font-bold select-none touch-manipulation active:scale-[0.98]"
         >
           Reveal Final Stars & Lore ➔
         </button>

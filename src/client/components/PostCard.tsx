@@ -48,7 +48,7 @@ export const PostCard = ({
   return (
     <div
       onClick={handleCardClick}
-      className={`mc-card relative bg-white flex flex-col justify-between overflow-hidden transition-all duration-150 ${
+      className={`mc-card relative bg-white flex flex-col justify-between overflow-hidden transition-all duration-150 select-none touch-pan-y ${
         selected ? 'mc-card-selected' : 'mc-card-hover'
       } ${disabled ? 'opacity-65 cursor-not-allowed' : 'cursor-pointer'}`}
       role="checkbox"
@@ -62,11 +62,12 @@ export const PostCard = ({
       }}
     >
       {showThumbnail ? (
-        <div className="mc-slot w-full aspect-video max-h-44 overflow-hidden relative group bg-zinc-900">
+        <div className="mc-slot w-full aspect-video max-h-44 overflow-hidden relative group bg-zinc-900 select-none">
           <img
             src={post.thumbnailUrl}
             alt=""
-            className={`w-full h-full object-cover transition-all duration-300 ease-out group-hover:scale-105 ${
+            draggable={false}
+            className={`w-full h-full object-cover transition-all duration-300 ease-out group-hover:scale-105 select-none pointer-events-none ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
             loading="lazy"
