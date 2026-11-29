@@ -702,3 +702,135 @@ html.dark body {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   Dark theme fallback for embedded Reddit webviews.
+   Uses data-theme instead of Tailwind's :where() dark variant,
+   so the toggle still applies if the iframe ignores that selector.
+   ========================================================= */
+html[data-theme='dark'] body,
+html[data-theme='dark'] #root,
+html[data-theme='dark'] #root > div {
+  background-color: #0b1220 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .bg-pixel-grid {
+  background-color: #0b1220 !important;
+  background-image: radial-gradient(#1e293b 1.2px, transparent 1.2px) !important;
+}
+
+html[data-theme='dark'] .mc-card,
+html[data-theme='dark'] .mc-badge,
+html[data-theme='dark'] .mc-banner,
+html[data-theme='dark'] .mc-btn {
+  border-color: #020617 !important;
+}
+
+html[data-theme='dark'] .mc-card,
+html[data-theme='dark'] .mc-btn,
+html[data-theme='dark'] #root [class*="bg-white"],
+html[data-theme='dark'] #root [class*="bg-zinc-100"],
+html[data-theme='dark'] #root [class*="bg-[#faf8f5]"] {
+  background-color: #16233a !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .mc-card {
+  box-shadow: 4px 4px 0 #020617 !important;
+}
+
+html[data-theme='dark'] .mc-btn-slate {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+}
+html[data-theme='dark'] .mc-btn-green {
+  background-color: #15803d !important;
+  color: #f8fafc !important;
+}
+html[data-theme='dark'] .mc-btn-dark {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme='dark'] .mc-btn-red {
+  background-color: #b91c1c !important;
+}
+html[data-theme='dark'] .mc-btn-blue {
+  background-color: #0369a1 !important;
+}
+
+html[data-theme='dark'] .mc-slot {
+  background-color: #0f172a !important;
+  border-top-color: #334155 !important;
+  border-left-color: #334155 !important;
+  border-bottom-color: #1e293b !important;
+  border-right-color: #1e293b !important;
+}
+html[data-theme='dark'] .mc-slot-empty {
+  background-color: #111c30 !important;
+  border-top-color: #475569 !important;
+  border-left-color: #475569 !important;
+  border-bottom-color: #334155 !important;
+  border-right-color: #334155 !important;
+}
+html[data-theme='dark'] .mc-slot-filled {
+  background-color: #15803d !important;
+  border-top-color: #166534 !important;
+  border-left-color: #166534 !important;
+  border-bottom-color: #4ade80 !important;
+  border-right-color: #4ade80 !important;
+}
+html[data-theme='dark'] .mc-xp-container {
+  background-color: #1e293b !important;
+  border-color: #020617 !important;
+}
+
+html[data-theme='dark'] [class*="bg-amber-100"] {
+  background-color: #422006 !important;
+}
+html[data-theme='dark'] [class*="bg-amber-300"] {
+  background-color: #a16207 !important;
+}
+html[data-theme='dark'] [class*="bg-amber-400"] {
+  background-color: #b45309 !important;
+}
+html[data-theme='dark'] [class*="bg-emerald-50"] {
+  background-color: #052e16 !important;
+}
+html[data-theme='dark'] [class*="bg-emerald-100"] {
+  background-color: #064e3b !important;
+}
+html[data-theme='dark'] [class*="bg-zinc-200"] {
+  background-color: #334155 !important;
+}
+html[data-theme='dark'] [class*="bg-zinc-800"] {
+  background-color: #0f172a !important;
+}
+
+html[data-theme='dark'] [class*="border-zinc-200"] {
+  border-color: #334155 !important;
+}
+html[data-theme='dark'] [class*="border-emerald-600"] {
+  border-color: #16a34a !important;
+}
+html[data-theme='dark'] [class*="border-amber-600"] {
+  border-color: #d97706 !important;
+}
+
+html[data-theme='dark'] [class*="text-zinc-700"],
+html[data-theme='dark'] [class*="text-zinc-800"],
+html[data-theme='dark'] [class*="text-zinc-900"],
+html[data-theme='dark'] [class*="text-zinc-950"],
+html[data-theme='dark'] [class*="text-amber-700"],
+html[data-theme='dark'] [class*="text-amber-800"],
+html[data-theme='dark'] [class*="text-amber-900"],
+html[data-theme='dark'] [class*="text-emerald-700"],
+html[data-theme='dark'] [class*="text-emerald-800"],
+html[data-theme='dark'] [class*="text-purple-700"],
+html[data-theme='dark'] [class*="text-red-600"] {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .night-scenery {
+  filter: brightness(0.5) saturate(0.65) !important;
+}
