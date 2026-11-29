@@ -6,10 +6,10 @@
     "entrypoints": {
       "default": {
         "inline": true,
-        "entry": "splash.html"
+        "entry": "splash-final.html"
       },
       "game": {
-        "entry": "game.html"
+        "entry": "game-final.html"
       }
     }
   },
