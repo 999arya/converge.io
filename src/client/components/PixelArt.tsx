@@ -751,6 +751,44 @@ export const PixelPalmBanner = ({
           </g>
         )}
 
+        <g opacity={dark ? 0.22 : 0.4}>
+          <g>
+            <PixelCloudGlyph x={0} y={1} scale={0.55} dark={dark} />
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="-70 0"
+              to={`${viewWidth + 70} 0`}
+              dur="24s"
+              repeatCount="indefinite"
+            />
+          </g>
+          <g>
+            <PixelCloudGlyph x={0} y={7} scale={0.42} dark={dark} />
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="-50 0"
+              to={`${viewWidth + 50} 0`}
+              dur="34s"
+              begin="-11s"
+              repeatCount="indefinite"
+            />
+          </g>
+          <g>
+            <PixelCloudGlyph x={0} y={3} scale={0.34} dark={dark} />
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="-40 0"
+              to={`${viewWidth + 40} 0`}
+              dur="41s"
+              begin="-24s"
+              repeatCount="indefinite"
+            />
+          </g>
+        </g>
+
         <PixelCloudGlyph x={firstCloudX} y={2} scale={0.72} dark={dark} />
         <PixelCloudGlyph x={secondCloudX} y={4} scale={0.6} dark={dark} />
 
