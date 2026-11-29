@@ -14,8 +14,13 @@ export const ThemeToggle = ({ className }: ThemeToggleProps) => {
     <button
       type="button"
       onClick={() => {
-        sounds.playClick();
-        setTheme(isDark ? 'light' : 'dark');
+        const nextTheme = isDark ? 'light' : 'dark';
+        setTheme(nextTheme);
+        try {
+          sounds.playClick();
+        } catch {
+          // Audio is optional; never let a blocked AudioContext stop the theme toggle.
+        }
       }}
       className={`mc-btn mc-btn-slate w-8 h-8 text-xs p-0 flex items-center justify-center ${className ?? ''}`}
       title={label}

@@ -597,9 +597,23 @@ export const PixelPalmBanner = ({
         {/* Sky Background */}
         <rect x="0" y="0" width="200" height="48" fill={sky} />
 
-        {/* Pixel Sun in Corner */}
-        <rect x="180" y="4" width="10" height="10" fill="#f59e0b" />
-        <rect x="182" y="6" width="6" height="6" fill="#fef08a" />
+        {/* Pixel sun by day, pixel moon and stars at night. */}
+        {dark ? (
+          <>
+            <rect x="172" y="5" width="2" height="2" fill="#e2e8f0" />
+            <rect x="196" y="10" width="2" height="2" fill="#fef3c7" />
+            <rect x="178" y="15" width="2" height="2" fill="#e2e8f0" />
+            <rect x="180" y="4" width="10" height="10" fill="#fde68a" />
+            <rect x="182" y="6" width="6" height="6" fill="#fffbeb" />
+            <rect x="184" y="8" width="3" height="3" fill="#fbbf24" />
+            <rect x="187" y="11" width="2" height="2" fill="#f59e0b" />
+          </>
+        ) : (
+          <>
+            <rect x="180" y="4" width="10" height="10" fill="#f59e0b" />
+            <rect x="182" y="6" width="6" height="6" fill="#fef08a" />
+          </>
+        )}
 
         {/* Layered Pixel Clouds */}
         <PixelCloudGlyph x={12} y={2} scale={0.72} dark={dark} />
@@ -610,64 +624,69 @@ export const PixelPalmBanner = ({
         <rect x="0" y="38" width="200" height="4" fill={ground} />
         <rect x="0" y="42" width="200" height="2" fill={grass} />
 
-        {/* Small Palm Tree 1 */}
-        <g transform="translate(6, 4) scale(0.42)">
-          <PixelPalmTreeShape />
-        </g>
+        <g className={dark ? 'night-scenery' : undefined}>
+          {/* Small Palm Tree 1 */}
+          <g transform="translate(6, 4) scale(0.42)">
+            <PixelPalmTreeShape />
+          </g>
 
-        {/* Medium Palm Tree 2 */}
-        <g transform="translate(38, 2) scale(0.46)">
-          <PixelPalmTreeShape flip />
-        </g>
+          {/* Medium Palm Tree 2 */}
+          <g transform="translate(38, 2) scale(0.46)">
+            <PixelPalmTreeShape flip />
+          </g>
 
-        {/* Center-Right Palm Tree 3 */}
-        <g transform="translate(136, 1) scale(0.48)">
-          <PixelPalmTreeShape />
-        </g>
+          {/* Center-Right Palm Tree 3 */}
+          <g transform="translate(136, 1) scale(0.48)">
+            <PixelPalmTreeShape />
+          </g>
 
-        {/* Right Palm Tree 4 */}
-        <g transform="translate(172, 3) scale(0.44)">
-          <PixelPalmTreeShape flip />
+          {/* Right Palm Tree 4 */}
+          <g transform="translate(172, 3) scale(0.44)">
+            <PixelPalmTreeShape flip />
+          </g>
         </g>
       </svg>
 
-      {/* Moving Pixel Birds. Flight and bob use separate wrappers so neither
-          transform animation overrides the other. */}
-      <div
-        className="absolute top-2 left-0 pointer-events-none"
-        style={{ animation: 'bird-fly-banner 16s linear infinite' }}
-      >
-        <div
-          className="h-4 w-6"
-          style={{ animation: 'bird-flight-bob 1.8s ease-in-out infinite' }}
-        >
-          <PixelBird variant="seagull" className="h-full w-full" />
-        </div>
-      </div>
+      {/* Moving Pixel Birds are a daytime detail; night stays bird-free. */}
+      {!dark && (
+        <>
+          <div
+            className="absolute top-2 left-0 pointer-events-none"
+            style={{ animation: 'bird-fly-banner 16s linear infinite' }}
+          >
+            <div
+              className="h-4 w-6"
+              style={{ animation: 'bird-flight-bob 1.8s ease-in-out infinite' }}
+            >
+              <PixelBird variant="seagull" className="h-full w-full" />
+            </div>
+          </div>
 
-      <div
-        className="absolute top-5 left-0 pointer-events-none"
-        style={{ animation: 'bird-fly-banner 22s linear infinite 5s' }}
-      >
-        <div
-          className="h-3.5 w-5"
-          style={{ animation: 'bird-flight-bob 2.2s ease-in-out infinite' }}
-        >
-          <PixelBird variant="bluebird" className="h-full w-full" />
-        </div>
-      </div>
+          <div
+            className="absolute top-5 left-0 pointer-events-none"
+            style={{ animation: 'bird-fly-banner 22s linear infinite 5s' }}
+          >
+            <div
+              className="h-3.5 w-5"
+              style={{ animation: 'bird-flight-bob 2.2s ease-in-out infinite' }}
+            >
+              <PixelBird variant="bluebird" className="h-full w-full" />
+            </div>
+          </div>
 
-      <div
-        className="absolute top-3 left-0 pointer-events-none"
-        style={{ animation: 'bird-fly-banner 19s linear infinite 10s' }}
-      >
-        <div
-          className="h-4 w-5"
-          style={{ animation: 'bird-flight-bob 1.5s ease-in-out infinite' }}
-        >
-          <PixelBird variant="parrot" className="h-full w-full" />
-        </div>
-      </div>
+          <div
+            className="absolute top-3 left-0 pointer-events-none"
+            style={{ animation: 'bird-fly-banner 19s linear infinite 10s' }}
+          >
+            <div
+              className="h-4 w-5"
+              style={{ animation: 'bird-flight-bob 1.5s ease-in-out infinite' }}
+            >
+              <PixelBird variant="parrot" className="h-full w-full" />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };

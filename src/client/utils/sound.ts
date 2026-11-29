@@ -20,15 +20,20 @@ class SoundEffects {
     if (this.isMuted) return null;
     if (typeof window === 'undefined' || !window.AudioContext) return null;
 
-    if (!this.ctx) {
-      this.ctx = new window.AudioContext();
-    }
+    try {
+      if (!this.ctx) {
+        this.ctx = new window.AudioContext();
+      }
 
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume();
-    }
+      if (this.ctx.state === 'suspended') {
+        void this.ctx.resume();
+      }
 
-    return this.ctx;
+      return this.ctx;
+    } catch {
+      // AudioContext can be blocked inside embedded webviews; effects are optional.
+      return null;
+    }
   }
 
   /** Every sound call also starts the looping background bed after a user gesture. */

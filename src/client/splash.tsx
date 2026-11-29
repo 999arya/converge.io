@@ -65,7 +65,7 @@ export const Splash = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#faf8f5] bg-pixel-grid p-3 sm:p-4 pb-4 text-zinc-900 dark:text-slate-100 dark:bg-[#0b1220] dark:text-slate-100">
+    <div className="flex flex-col min-h-screen bg-[#faf8f5] bg-pixel-grid p-3 sm:p-4 pb-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100">
       {/* Top Boxy Brand Bar */}
       <div className="mc-card bg-emerald-700 text-white p-3 flex items-center justify-between mb-2.5">
         <div className="flex items-center gap-2.5">
