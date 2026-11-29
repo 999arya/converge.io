@@ -12,7 +12,7 @@ import {
 } from '@devvit/web/client';
 import type { GetPuzzleResponse } from '../shared/api';
 import type { PublicGameSession } from '../shared/gameTypes';
-import { getWelcomeMessage } from '../shared/welcome';
+import { getWelcomeMessage, getWelcomeName } from '../shared/welcome';
 import { PixelPalmBanner } from './components/PixelArt';
 import { ThemeToggle } from './components/ThemeToggle';
 import { sounds } from './utils/sound';
@@ -99,7 +99,7 @@ export const Splash = ({ onStart }: SplashProps) => {
 
   return (
     <div
-      className="flex flex-col h-full min-h-full bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 justify-between box-border overflow-hidden"
+      className="flex flex-col h-full min-h-full bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 box-border overflow-hidden"
       style={{
         backgroundColor: theme === 'dark' ? '#0b1220' : '#faf8f5',
         color: theme === 'dark' ? '#e2e8f0' : '#090d16',
@@ -163,14 +163,25 @@ export const Splash = ({ onStart }: SplashProps) => {
         </div>
       </div>
 
-      <div className="shrink-0 pt-1.5 pb-0 flex flex-col gap-1.5">
-        <p
-          className="min-w-0 text-center truncate px-1 text-[10px] sm:text-[11px] font-semibold text-zinc-800 dark:text-slate-200 font-mono tracking-wide"
-          title={getWelcomeMessage(username)}
-        >
-          {getWelcomeMessage(username)}
-        </p>
+      <div className="flex min-h-0 flex-1 items-center justify-center py-1">
+        <div className="mc-card w-full bg-white px-2.5 py-1.5 text-center">
+          <p
+            className="min-w-0 truncate font-mono text-[11px] font-semibold tracking-tight text-zinc-800 dark:text-slate-200 sm:text-xs"
+            title={getWelcomeMessage(username)}
+          >
+            Hey{' '}
+            <span
+              className="font-bold"
+              style={{ color: theme === 'dark' ? '#6ee7b7' : '#065f46' }}
+            >
+              {getWelcomeName(username)}
+            </span>{' '}
+            — ready to make it spotless?
+          </p>
+        </div>
+      </div>
 
+      <div className="shrink-0 pb-0 flex flex-col gap-1.5">
         <button
           type="button"
           onClick={handleStart}

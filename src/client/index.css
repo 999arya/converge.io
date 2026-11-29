@@ -277,7 +277,7 @@ html.dark body {
 
 .dark .bg-pixel-grid {
   background-color: #0b1220;
-  background-image: radial-gradient(#1e293b 1.2px, transparent 1.2px);
+  background-image: radial-gradient(#334155 1.2px, transparent 1.2px);
 }
 
 .dark .mc-card {
@@ -778,7 +778,7 @@ html[data-theme='dark'] #root > div {
 
 html[data-theme='dark'] .bg-pixel-grid {
   background-color: #0b1220 !important;
-  background-image: radial-gradient(#1e293b 1.2px, transparent 1.2px) !important;
+  background-image: radial-gradient(#334155 1.2px, transparent 1.2px) !important;
 }
 
 html[data-theme='dark'] .mc-card,
