@@ -55,6 +55,7 @@ export type PixelPalmTreeProps = {
 
 export type PixelGameBackgroundProps = {
   className?: string | undefined;
+  dark?: boolean | undefined;
 };
 
 export type PixelPalmBannerProps = {
@@ -246,6 +247,35 @@ export const PixelCloud = ({ className, dark = false }: PixelCloudProps) => (
       className="h-full w-full overflow-visible"
     >
       <PixelCloudGlyph x={0} y={0} dark={dark} />
+    </svg>
+  </div>
+);
+
+/* =========================================================
+   NIGHT SKY MOON SPRITE
+   ========================================================= */
+
+const PixelMoon = () => (
+  <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-90 pointer-events-none">
+    <svg viewBox="0 0 28 28" shapeRendering="crispEdges" className="w-12 h-12 sm:w-16 sm:h-16">
+      {/* Pixel stars scattered around the moon. */}
+      <rect x="2" y="5" width="2" height="2" fill="#e2e8f0" />
+      <rect x="23" y="8" width="2" height="2" fill="#fef3c7" />
+      <rect x="4" y="20" width="2" height="2" fill="#fef3c7" />
+      <rect x="20" y="23" width="2" height="2" fill="#e2e8f0" />
+
+      {/* Round pixel moon body. */}
+      <rect x="8" y="4" width="12" height="3" fill="#fde68a" />
+      <rect x="5" y="7" width="18" height="3" fill="#fde68a" />
+      <rect x="4" y="10" width="20" height="8" fill="#fde68a" />
+      <rect x="5" y="18" width="18" height="3" fill="#fde68a" />
+      <rect x="8" y="21" width="12" height="3" fill="#fde68a" />
+
+      {/* Bright rim and craters keep it crisp and pixelated. */}
+      <rect x="9" y="6" width="6" height="2" fill="#fffbeb" />
+      <rect x="7" y="11" width="5" height="4" fill="#fbbf24" />
+      <rect x="16" y="13" width="5" height="3" fill="#f59e0b" />
+      <rect x="11" y="18" width="6" height="2" fill="#fbbf24" />
     </svg>
   </div>
 );
@@ -656,126 +686,144 @@ export const PixelPalmBanner = ({
  */
 export const PixelGameBackground = ({
   className,
+  dark = false,
 }: PixelGameBackgroundProps) => {
   return (
     <div
       aria-hidden="true"
       className={`fixed inset-0 pointer-events-none overflow-hidden select-none z-0 ${className ?? ''}`}
     >
-      {/* 1. Subtle warm sky gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#e0f2fe]/50 via-[#faf8f5]/80 to-[#faf8f5]" />
+      {/* 1. Warm day sky or deep night sky */}
+      <div
+        className={`absolute inset-0 ${
+          dark
+            ? 'bg-gradient-to-b from-[#020617] via-[#071426] to-[#0b1220]'
+            : 'bg-gradient-to-b from-[#e0f2fe]/50 via-[#faf8f5]/80 to-[#faf8f5]'
+        }`}
+      />
 
-      {/* 2. Blocky Pixel Sun */}
-      <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-80 pointer-events-none">
-        <svg viewBox="0 0 28 28" shapeRendering="crispEdges" className="w-12 h-12 sm:w-16 sm:h-16">
-          {/* Outer Sun Rays */}
-          <rect x="11" y="0" width="6" height="3" fill="#f59e0b" />
-          <rect x="11" y="25" width="6" height="3" fill="#f59e0b" />
-          <rect x="0" y="11" width="3" height="6" fill="#f59e0b" />
-          <rect x="25" y="11" width="3" height="6" fill="#f59e0b" />
-          <rect x="3" y="3" width="4" height="4" fill="#fbbf24" />
-          <rect x="21" y="3" width="4" height="4" fill="#fbbf24" />
-          <rect x="3" y="21" width="4" height="4" fill="#fbbf24" />
-          <rect x="21" y="21" width="4" height="4" fill="#fbbf24" />
+      {/* 2. Blocky Pixel Sun (day) or Pixel Moon (night) */}
+      {dark ? (
+        <PixelMoon />
+      ) : (
+        <div className="absolute top-4 right-6 sm:right-16 md:right-28 opacity-80 pointer-events-none">
+          <svg viewBox="0 0 28 28" shapeRendering="crispEdges" className="w-12 h-12 sm:w-16 sm:h-16">
+            {/* Outer Sun Rays */}
+            <rect x="11" y="0" width="6" height="3" fill="#f59e0b" />
+            <rect x="11" y="25" width="6" height="3" fill="#f59e0b" />
+            <rect x="0" y="11" width="3" height="6" fill="#f59e0b" />
+            <rect x="25" y="11" width="3" height="6" fill="#f59e0b" />
+            <rect x="3" y="3" width="4" height="4" fill="#fbbf24" />
+            <rect x="21" y="3" width="4" height="4" fill="#fbbf24" />
+            <rect x="3" y="21" width="4" height="4" fill="#fbbf24" />
+            <rect x="21" y="21" width="4" height="4" fill="#fbbf24" />
 
-          {/* Sun Core */}
-          <rect x="5" y="5" width="18" height="18" fill="#f59e0b" />
-          <rect x="7" y="7" width="14" height="14" fill="#fbbf24" />
-          <rect x="9" y="9" width="10" height="10" fill="#fef08a" />
-          <rect x="11" y="11" width="6" height="6" fill="#ffffff" />
-        </svg>
-      </div>
+            {/* Sun Core */}
+            <rect x="5" y="5" width="18" height="18" fill="#f59e0b" />
+            <rect x="7" y="7" width="14" height="14" fill="#fbbf24" />
+            <rect x="9" y="9" width="10" height="10" fill="#fef08a" />
+            <rect x="11" y="11" width="6" height="6" fill="#ffffff" />
+          </svg>
+        </div>
+      )}
 
       {/* 3. Drifting Pixel Clouds in Background Sky */}
       <div
         className="absolute top-8 left-0 opacity-80 pointer-events-none"
         style={{ animation: 'cloud-drift-1 95s linear infinite' }}
       >
-        <PixelCloud className="w-36 sm:w-48 h-10" />
+        <PixelCloud className="w-36 sm:w-48 h-10" dark={dark} />
       </div>
 
       <div
         className="absolute top-20 left-0 opacity-70 pointer-events-none"
         style={{ animation: 'cloud-drift-2 130s linear infinite 25s' }}
       >
-        <PixelCloud className="w-28 sm:w-36 h-8" />
+        <PixelCloud className="w-28 sm:w-36 h-8" dark={dark} />
       </div>
 
       <div
         className="absolute top-14 left-0 opacity-55 pointer-events-none"
         style={{ animation: 'cloud-drift-2 110s linear infinite 48s' }}
       >
-        <PixelCloud className="w-24 sm:w-32 h-7" />
+        <PixelCloud className="w-24 sm:w-32 h-7" dark={dark} />
       </div>
 
-      {/* 4. MOVING PIXELATED BIRDS (Flapping Wings + Crossing the Screen).
-          Each bird has an outer flight wrapper and an inner bob wrapper so both
-          animations run together instead of overriding each other. */}
+      {/* 4. MOVING PIXELATED BIRDS (day only). Night mode keeps the sky calm. */}
+      {!dark && (
+        <>
+          {/* Bird 1: Lead Seagull - High Sky (Left to Right) */}
+          <div
+            className="absolute pointer-events-none z-0"
+            style={{ top: '9%', left: 0, animation: 'bird-fly-ltr-1 26s linear infinite' }}
+          >
+            <div style={{ animation: 'bird-flight-bob 2s ease-in-out infinite' }}>
+              <PixelBird variant="seagull" className="w-7 h-5 sm:w-9 sm:h-7" />
+            </div>
+          </div>
 
-      {/* Bird 1: Lead Seagull - High Sky (Left to Right) */}
-      <div
-        className="absolute pointer-events-none z-0"
-        style={{ top: '9%', left: 0, animation: 'bird-fly-ltr-1 26s linear infinite' }}
-      >
-        <div style={{ animation: 'bird-flight-bob 2s ease-in-out infinite' }}>
-          <PixelBird variant="seagull" className="w-7 h-5 sm:w-9 sm:h-7" />
-        </div>
-      </div>
+          {/* Bird 2: Scarlet Parrot - Mid Sky (Left to Right with stagger delay) */}
+          <div
+            className="absolute pointer-events-none z-0"
+            style={{ top: '17%', left: 0, animation: 'bird-fly-ltr-2 22s linear infinite 6s' }}
+          >
+            <div style={{ animation: 'bird-flight-bob 1.6s ease-in-out infinite' }}>
+              <PixelBird variant="parrot" className="w-6 h-4 sm:w-8 sm:h-6" />
+            </div>
+          </div>
 
-      {/* Bird 2: Scarlet Parrot - Mid Sky (Left to Right with stagger delay) */}
-      <div
-        className="absolute pointer-events-none z-0"
-        style={{ top: '17%', left: 0, animation: 'bird-fly-ltr-2 22s linear infinite 6s' }}
-      >
-        <div style={{ animation: 'bird-flight-bob 1.6s ease-in-out infinite' }}>
-          <PixelBird variant="parrot" className="w-6 h-4 sm:w-8 sm:h-6" />
-        </div>
-      </div>
+          {/* Bird 3: Bluebird - Distant High Sky (Left to Right, smaller scale for depth) */}
+          <div
+            className="absolute pointer-events-none z-0"
+            style={{ top: '25%', left: 0, animation: 'bird-fly-ltr-3 32s linear infinite 14s' }}
+          >
+            <div style={{ animation: 'bird-flight-bob 2.4s ease-in-out infinite' }}>
+              <PixelBird variant="bluebird" className="w-5 h-3.5 sm:w-6 sm:h-4.5" />
+            </div>
+          </div>
 
-      {/* Bird 3: Bluebird - Distant High Sky (Left to Right, smaller scale for depth) */}
-      <div
-        className="absolute pointer-events-none z-0"
-        style={{ top: '25%', left: 0, animation: 'bird-fly-ltr-3 32s linear infinite 14s' }}
-      >
-        <div style={{ animation: 'bird-flight-bob 2.4s ease-in-out infinite' }}>
-          <PixelBird variant="bluebird" className="w-5 h-3.5 sm:w-6 sm:h-4.5" />
-        </div>
-      </div>
-
-      {/* Bird 4: Distant seagull on its own slower left-to-right path */}
-      <div
-        className="absolute pointer-events-none z-0"
-        style={{ top: '13%', left: 0, animation: 'bird-fly-ltr-4 30s linear infinite 19s' }}
-      >
-        <div style={{ animation: 'bird-flight-bob 2.2s ease-in-out infinite' }}>
-          <PixelBird variant="seagull" className="w-6 h-4 sm:w-7 sm:h-5" />
-        </div>
-      </div>
+          {/* Bird 4: Distant seagull on its own slower left-to-right path */}
+          <div
+            className="absolute pointer-events-none z-0"
+            style={{ top: '13%', left: 0, animation: 'bird-fly-ltr-4 30s linear infinite 19s' }}
+          >
+            <div style={{ animation: 'bird-flight-bob 2.2s ease-in-out infinite' }}>
+              <PixelBird variant="seagull" className="w-6 h-4 sm:w-7 sm:h-5" />
+            </div>
+          </div>
+        </>
+      )}
 
       {/* 5. PIXELATED PALM TREES FRAMING THE BACKGROUND */}
 
       {/* Left Foreground Palm Tree (Large, tall, gentle sway) */}
-      <div className="absolute -bottom-4 left-[-18px] sm:left-1 md:left-4 z-0 w-32 sm:w-44 md:w-52 lg:w-60 h-48 sm:h-64 md:h-80 lg:h-96 animate-palm-sway-l opacity-90">
+      <div className={`absolute -bottom-4 left-[-18px] sm:left-1 md:left-4 z-0 w-32 sm:w-44 md:w-52 lg:w-60 h-48 sm:h-64 md:h-80 lg:h-96 animate-palm-sway-l opacity-90 ${dark ? 'night-scenery' : ''}`}>
         <PixelPalmTree className="w-full h-full" />
       </div>
 
       {/* Left Midground Palm Tree (Smaller, behind foreground palm) */}
-      <div className="hidden sm:block absolute bottom-0 left-16 md:left-24 lg:left-32 z-0 w-24 sm:w-32 md:w-36 h-36 sm:h-48 md:h-56 animate-palm-sway-r opacity-70">
+      <div className={`hidden sm:block absolute bottom-0 left-16 md:left-24 lg:left-32 z-0 w-24 sm:w-32 md:w-36 h-36 sm:h-48 md:h-56 animate-palm-sway-r opacity-70 ${dark ? 'night-scenery' : ''}`}>
         <PixelPalmTree flip className="w-full h-full" />
       </div>
 
       {/* Right Foreground Palm Tree (Large, flipped, gentle sway) */}
-      <div className="absolute -bottom-4 right-[-18px] sm:right-1 md:right-4 z-0 w-32 sm:w-44 md:w-52 lg:w-60 h-48 sm:h-64 md:h-80 lg:h-96 animate-palm-sway-r opacity-90">
+      <div className={`absolute -bottom-4 right-[-18px] sm:right-1 md:right-4 z-0 w-32 sm:w-44 md:w-52 lg:w-60 h-48 sm:h-64 md:h-80 lg:h-96 animate-palm-sway-r opacity-90 ${dark ? 'night-scenery' : ''}`}>
         <PixelPalmTree flip className="w-full h-full" />
       </div>
 
       {/* Right Midground Palm Tree (Smaller, behind right palm) */}
-      <div className="hidden sm:block absolute bottom-0 right-16 md:right-24 lg:right-32 z-0 w-24 sm:w-32 md:w-36 h-36 sm:h-48 md:h-56 animate-palm-sway-l opacity-70">
+      <div className={`hidden sm:block absolute bottom-0 right-16 md:right-24 lg:right-32 z-0 w-24 sm:w-32 md:w-36 h-36 sm:h-48 md:h-56 animate-palm-sway-l opacity-70 ${dark ? 'night-scenery' : ''}`}>
         <PixelPalmTree className="w-full h-full" />
       </div>
 
       {/* 6. Subtle Bottom Shore Dunes with grass tufts */}
-      <div className="absolute bottom-0 inset-x-0 h-4 bg-gradient-to-t from-amber-200/40 via-amber-100/20 to-transparent pointer-events-none" />
+      <div
+        className={`absolute bottom-0 inset-x-0 h-4 pointer-events-none ${
+          dark
+            ? 'bg-gradient-to-t from-slate-900/70 via-slate-900/30 to-transparent'
+            : 'bg-gradient-to-t from-amber-200/40 via-amber-100/20 to-transparent'
+        }`}
+      />
     </div>
   );
 };

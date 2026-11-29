@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Class-based theme toggle (defaults to light mode). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Custom typography */
 html, body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -239,6 +242,148 @@ html, body {
   background-size: 16px 16px;
 }
 
+/* =========================================================
+   Dark Theme - same boxy palette, night-time colors
+   ========================================================= */
+html.dark,
+html.dark body {
+  background-color: #0b1220;
+  color: #e2e8f0;
+}
+
+.dark .bg-pixel-grid {
+  background-color: #0b1220;
+  background-image: radial-gradient(#1e293b 1.2px, transparent 1.2px);
+}
+
+.dark .mc-card {
+  border-color: #020617;
+  box-shadow: 4px 4px 0 #020617;
+  background-color: #16233a;
+  color: #e2e8f0;
+}
+
+.dark .mc-badge {
+  border-color: #020617;
+  box-shadow: 2px 2px 0 #020617;
+}
+
+.dark .mc-banner {
+  border-color: #020617;
+  box-shadow: 4px 4px 0 #020617;
+}
+
+.dark .mc-btn {
+  border-color: #020617;
+  box-shadow: 0 4px 0 #020617;
+}
+.dark .mc-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 0 #020617;
+}
+.dark .mc-btn:active:not(:disabled) {
+  box-shadow: 0 2px 0 #020617;
+}
+.dark .mc-btn:disabled {
+  box-shadow: 0 2px 0 #020617;
+}
+
+.dark .mc-btn-green {
+  background-color: #15803d;
+  color: #f8fafc;
+}
+.dark .mc-btn-dark {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+.dark .mc-btn-slate {
+  background-color: #334155;
+  color: #f8fafc;
+}
+.dark .mc-btn-slate:hover:not(:disabled) {
+  background-color: #475569;
+}
+.dark .mc-btn-red {
+  background-color: #b91c1c;
+}
+.dark .mc-btn-blue {
+  background-color: #0369a1;
+}
+
+.dark .mc-slot {
+  background-color: #0f172a;
+  border-top-color: #334155;
+  border-left-color: #334155;
+  border-bottom-color: #1e293b;
+  border-right-color: #1e293b;
+}
+.dark .mc-slot-empty {
+  background-color: #111c30;
+  border-top-color: #475569;
+  border-left-color: #475569;
+  border-bottom-color: #334155;
+  border-right-color: #334155;
+}
+.dark .mc-slot-filled {
+  background-color: #15803d;
+  border-top-color: #166534;
+  border-left-color: #166534;
+  border-bottom-color: #4ade80;
+  border-right-color: #4ade80;
+}
+
+.dark .mc-xp-container {
+  background-color: #1e293b;
+  border-color: #020617;
+}
+.dark .mc-card-selected {
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 2px #4ade80, 4px 7px 0 #020617 !important;
+  background-color: #052e16 !important;
+}
+
+.dark .bg-white {
+  background-color: #16233a;
+}
+.dark .bg-zinc-100 {
+  background-color: #1e293b;
+}
+.dark .bg-zinc-200 {
+  background-color: #334155;
+}
+.dark .bg-zinc-800 {
+  background-color: #0f172a;
+}
+.dark .bg-emerald-50 {
+  background-color: #052e16;
+}
+.dark .bg-emerald-100 {
+  background-color: #064e3b;
+}
+.dark .bg-amber-100 {
+  background-color: #422006;
+}
+.dark .bg-amber-300 {
+  background-color: #a16207;
+}
+.dark .bg-amber-400 {
+  background-color: #b45309;
+}
+
+.dark .border-zinc-200 {
+  border-color: #334155;
+}
+.dark .border-emerald-600 {
+  border-color: #16a34a;
+}
+.dark .border-amber-600 {
+  border-color: #d97706;
+}
+
+/* Night scenery palms are dimmed instead of repainted sprite-by-sprite. */
+.night-scenery {
+  filter: brightness(0.5) saturate(0.65);
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
@@ -257,6 +402,18 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-left-color: #020617;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-color: #020617;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
   background: #64748b;
 }
 

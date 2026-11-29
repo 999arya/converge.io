@@ -11,9 +11,12 @@ import { navigateTo, requestExpandedMode } from '@devvit/web/client';
 import type { GetPuzzleResponse } from '../shared/api';
 import type { PublicGameSession } from '../shared/gameTypes';
 import { PixelPalmBanner } from './components/PixelArt';
+import { ThemeToggle } from './components/ThemeToggle';
 import { sounds } from './utils/sound';
+import { useTheme } from './utils/theme';
 
 export const Splash = () => {
+  const theme = useTheme();
   const [session, setSession] = useState<PublicGameSession | null>(null);
   const [streak, setStreak] = useState(0);
   const [totalCompleted, setTotalCompleted] = useState(0);
@@ -62,7 +65,7 @@ export const Splash = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#faf8f5] bg-pixel-grid p-3 sm:p-4 pb-4 text-zinc-900">
+    <div className="flex flex-col min-h-screen bg-[#faf8f5] bg-pixel-grid p-3 sm:p-4 pb-4 text-zinc-900 dark:text-slate-100 dark:bg-[#0b1220] dark:text-slate-100">
       {/* Top Boxy Brand Bar */}
       <div className="mc-card bg-emerald-700 text-white p-3 flex items-center justify-between mb-2.5">
         <div className="flex items-center gap-2.5">
@@ -81,30 +84,34 @@ export const Splash = () => {
           <span className="mc-badge bg-zinc-950 text-amber-300 text-[9px] px-2 py-1 uppercase font-pixel">
             {puzzleDate}
           </span>
+          <ThemeToggle />
         </div>
       </div>
 
-      <PixelPalmBanner className="mc-card mb-2.5 aspect-[200/48] max-h-20 w-full" />
+      <PixelPalmBanner
+        className="mc-card mb-2.5 aspect-[200/48] max-h-20 w-full"
+        dark={theme === 'dark'}
+      />
 
       {/* Player Stats HUD */}
       <div className="grid grid-cols-4 gap-1.5 mb-2.5 text-center">
         <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Streak</p>
-          <p className="font-pixel text-[11px] text-amber-800 font-bold mt-0.5">🔥{streak}</p>
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
+          <p className="font-pixel text-[11px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥{streak}</p>
         </div>
         <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Stars</p>
-          <p className="font-pixel text-[11px] text-amber-700 font-bold mt-0.5">⭐{lifetimeStars}</p>
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Stars</p>
+          <p className="font-pixel text-[11px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐{lifetimeStars}</p>
         </div>
         <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Solved</p>
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
           <p className="font-pixel text-[11px] text-emerald-700 font-bold mt-0.5">
             {totalCompleted}
           </p>
         </div>
         <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Tier</p>
-          <p className="font-pixel text-[8px] text-purple-800 font-bold mt-1 truncate">
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
+          <p className="font-pixel text-[8px] text-purple-800 dark:text-purple-300 font-bold mt-1 truncate">
             {flairTier}
           </p>
         </div>
@@ -127,10 +134,10 @@ export const Splash = () => {
       </div>
 
       {/* Footer Navigation */}
-      <footer className="mt-2 shrink-0 pb-1 flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900">
+      <footer className="mt-2 shrink-0 pb-1 flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
         <button
           type="button"
-          className="hover:text-amber-800 underline cursor-pointer"
+          className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
           onClick={() => {
             sounds.playClick();
             navigateTo('https://developers.reddit.com/docs');
@@ -141,7 +148,7 @@ export const Splash = () => {
         <span>·</span>
         <button
           type="button"
-          className="hover:text-amber-800 underline cursor-pointer"
+          className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
           onClick={() => {
             sounds.playClick();
             navigateTo('https://www.reddit.com/r/Devvit');

@@ -10,13 +10,16 @@ import { createRoot } from 'react-dom/client';
 import { Header } from './components/Header';
 import { GameBoard } from './components/GameBoard';
 import { PixelGameBackground } from './components/PixelArt';
+import { useTheme } from './utils/theme';
 
 export const App = () => {
+  const theme = useTheme();
+
   return (
     <StrictMode>
-      <div className="relative flex flex-col min-h-screen bg-[#faf8f5] text-zinc-900 overflow-x-hidden selection:bg-amber-300 selection:text-zinc-950">
-        {/* Animated Background Scenery: Pixel Palm Trees & Moving Flying Birds */}
-        <PixelGameBackground />
+      <div className="relative flex flex-col min-h-screen bg-[#faf8f5] text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 overflow-x-hidden selection:bg-amber-300 selection:text-zinc-950">
+        {/* Animated Background Scenery: day birds or a calm night beach */}
+        <PixelGameBackground dark={theme === 'dark'} />
 
         <div className="relative z-10 flex flex-col min-h-screen">
           <Header />

@@ -23,6 +23,7 @@ import { useGame } from '../hooks/useGame';
 import { PixelPalmBanner } from './PixelArt';
 import { PostCard } from './PostCard';
 import { sounds } from '../utils/sound';
+import { useTheme } from '../utils/theme';
 
 function isFullPuzzle(value: PublicPuzzle | Puzzle): value is Puzzle {
   return Boolean(value.connection.theme && value.connection.theme !== '???');
@@ -57,6 +58,7 @@ const ArcadeLoader = () => (
 );
 
 export const GameBoard = () => {
+  const theme = useTheme();
   const {
     puzzle,
     session,
@@ -94,10 +96,10 @@ export const GameBoard = () => {
       <div className="flex items-center justify-center min-h-[420px] p-4">
         <div className="mc-card bg-white max-w-md w-full p-6 text-center">
           <div className="text-3xl mb-3">⚠️</div>
-          <h2 className="font-pixel text-sm text-red-600 mb-2 uppercase">
+          <h2 className="font-pixel text-sm text-red-600 dark:text-red-400 mb-2 uppercase">
             World Error
           </h2>
-          <p className="text-xs font-mono text-zinc-900 mb-5">
+          <p className="text-xs font-mono text-zinc-900 dark:text-slate-100 mb-5">
             {error ?? 'Puzzle data unavailable. Please reconnect.'}
           </p>
           <button
@@ -197,18 +199,21 @@ export const GameBoard = () => {
         )}
       </div>
 
-      <PixelPalmBanner className="mc-card mb-4 aspect-[200/48] max-h-20 w-full" />
+      <PixelPalmBanner
+        className="mc-card mb-4 aspect-[200/48] max-h-20 w-full"
+        dark={theme === 'dark'}
+      />
 
       {/* Clue Scroll Drawer / Modal */}
       {hintOpen && puzzle.connection.hint && (
         <div className="mc-card bg-amber-100 border-amber-600 p-3.5 mb-4 animate-drawer-drop">
-          <div className="flex items-center gap-2 mb-1 text-amber-900">
+          <div className="flex items-center gap-2 mb-1 text-amber-900 dark:text-amber-100">
             <span className="text-base">📜</span>
             <span className="font-pixel text-[10px] uppercase font-bold">
               The Alchemist's Clue
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-mono text-amber-950 italic">
+          <p className="text-xs sm:text-sm font-mono text-amber-950 dark:text-amber-100 italic">
             "{puzzle.connection.hint}"
           </p>
         </div>
@@ -216,7 +221,7 @@ export const GameBoard = () => {
 
       {/* Feedback Alert Banner */}
       {stage1Feedback && (
-        <div className="mc-card bg-amber-100 text-amber-900 border-amber-600 p-3.5 mb-4 text-xs font-mono font-bold flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
+        <div className="mc-card bg-amber-100 text-amber-900 dark:text-amber-100 border-amber-600 p-3.5 mb-4 text-xs font-mono font-bold flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
           <span className="text-base">⚡</span>
           <p className="flex-1">
             Not quite: {stage1Feedback.correctCount} of 3 selected posts are connected. Change
@@ -265,7 +270,7 @@ export const GameBoard = () => {
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             {/* 3 Hotbar Slots */}
             <div className="flex items-center gap-2">
-              <span className="font-pixel text-[9px] text-zinc-800 uppercase hidden md:inline-block mr-1">
+              <span className="font-pixel text-[9px] text-zinc-800 dark:text-slate-200 uppercase hidden md:inline-block mr-1">
                 INVENTORY:
               </span>
 
@@ -299,12 +304,12 @@ export const GameBoard = () => {
                         <span className="font-pixel text-[10px] text-zinc-950 font-bold">
                           #{slotIdx + 1}
                         </span>
-                        <span className="text-[8px] font-mono text-zinc-900 font-bold truncate w-full px-0.5">
+                        <span className="text-[8px] font-mono text-zinc-900 dark:text-slate-100 font-bold truncate w-full px-0.5">
                           {slottedPost.author}
                         </span>
                       </div>
                     ) : (
-                      <span className="font-pixel text-[10px] text-zinc-700">
+                      <span className="font-pixel text-[10px] text-zinc-700 dark:text-slate-300">
                         {slotIdx + 1}
                       </span>
                     )}
@@ -320,7 +325,7 @@ export const GameBoard = () => {
                     clearSelection();
                   }}
                   disabled={submitting}
-                  className="text-[10px] font-mono text-zinc-900 hover:text-zinc-950 underline ml-2 font-bold cursor-pointer"
+                  className="text-[10px] font-mono text-zinc-900 dark:text-slate-100 hover:text-zinc-950 dark:hover:text-slate-50 underline ml-2 font-bold cursor-pointer"
                 >
                   Clear
                 </button>
@@ -386,11 +391,11 @@ const StageTwoArtifact = ({
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="font-bold text-sm sm:text-base leading-snug text-zinc-950">
+        <h3 className="font-bold text-sm sm:text-base leading-snug text-zinc-950 dark:text-slate-100">
           {post?.title ?? `Artifact #${index + 1}`}
         </h3>
         {post?.content && (
-          <p className="mt-2 line-clamp-4 text-xs sm:text-sm leading-relaxed text-zinc-700 font-body">
+          <p className="mt-2 line-clamp-4 text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-slate-300 font-body">
             {post.content}
           </p>
         )}
@@ -416,6 +421,7 @@ const StageTwo = ({
   onSubmit,
   onFinalize,
 }: StageTwoProps) => {
+  const theme = useTheme();
   const answers = session.stage2Answers;
   const questions = puzzle.subredditQuestions;
   const answeredCount = answers.length;
@@ -448,7 +454,10 @@ const StageTwo = ({
         </div>
       </div>
 
-      <PixelPalmBanner className="mc-card mb-4 aspect-[200/48] max-h-20 w-full" />
+      <PixelPalmBanner
+        className="mc-card mb-4 aspect-[200/48] max-h-20 w-full"
+        dark={theme === 'dark'}
+      />
 
       {error && (
         <div className="mc-card bg-red-100 border-red-600 text-red-900 p-3 text-xs font-mono font-bold mb-4">
@@ -469,7 +478,7 @@ const StageTwo = ({
                   Artifact #{index + 1}
                 </span>
                 {post && (
-                  <span className="text-[10px] font-mono text-zinc-900 font-bold">
+                  <span className="text-[10px] font-mono text-zinc-900 dark:text-slate-100 font-bold">
                     u/{post.author} · ↑ {post.score.toLocaleString()}
                   </span>
                 )}
@@ -478,7 +487,7 @@ const StageTwo = ({
               {/* Artifact Content Card with Reddit thumbnail */}
               <StageTwoArtifact post={post} index={index} />
 
-              <p className="font-pixel text-[11px] sm:text-xs text-zinc-950 uppercase mb-3 text-center">
+              <p className="font-pixel text-[11px] sm:text-xs text-zinc-950 dark:text-slate-100 uppercase mb-3 text-center">
                 Which subreddit biome did this post originate from?
               </p>
 
@@ -506,7 +515,7 @@ const StageTwo = ({
               </div>
 
               {answer && (
-                <p className="text-[10px] font-mono text-emerald-800 mt-3 text-center font-bold">
+                <p className="text-[10px] font-mono text-emerald-800 dark:text-emerald-300 mt-3 text-center font-bold">
                   Saved: {formatSubreddit(answer.selectedSubreddit)} - tap another option to change
                 </p>
               )}
@@ -517,10 +526,10 @@ const StageTwo = ({
 
       {/* Final Reveal Action */}
       <div className="mc-card bg-emerald-50 border-emerald-600 p-5 text-center mt-5">
-        <h3 className="font-pixel text-xs text-emerald-800 uppercase mb-2">
+        <h3 className="font-pixel text-xs text-emerald-800 dark:text-emerald-300 uppercase mb-2">
           {allAnswered ? 'All Biomes Explored!' : 'Finish Your Expedition'}
         </h3>
-        <p className="text-xs font-mono text-zinc-900 mb-4">
+        <p className="text-xs font-mono text-zinc-900 dark:text-slate-100 mb-4">
           {allAnswered
             ? 'Your answers are saved. Reveal results when you are ready - correct communities stay hidden until then.'
             : `Answer all ${questions.length} questions to unlock the final reveal.`}
@@ -550,13 +559,14 @@ type ResultsScreenProps = {
 };
 
 const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps) => {
+  const theme = useTheme();
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<'reveal' | 'codex'>('reveal');
 
   if (!isFullPuzzle(puzzle)) {
     return (
       <div className="mc-card bg-white p-8 text-center my-8 max-w-md mx-auto">
-        <p className="font-pixel text-xs text-amber-800 uppercase">Deciphering Lore...</p>
+        <p className="font-pixel text-xs text-amber-800 dark:text-amber-300 uppercase">Deciphering Lore...</p>
       </div>
     );
   }
@@ -605,7 +615,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                 className={`w-12 h-12 sm:w-16 sm:h-16 mc-card flex items-center justify-center text-2xl sm:text-3xl font-black animate-star-pop ${
                   isEarned
                     ? 'bg-amber-300 text-zinc-950 border-zinc-950'
-                    : 'bg-zinc-200 text-zinc-900 border-zinc-500'
+                    : 'bg-zinc-200 text-zinc-900 dark:text-slate-100 border-zinc-500'
                 }`}
                 style={{ animationDelay: `${starIdx * 150}ms` }}
               >
@@ -619,7 +629,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
           {score.connectionSolved ? 'QUEST COMPLETED!' : 'CHALLENGE FINISHED'}
         </h2>
 
-        <p className="text-xs sm:text-sm font-mono text-zinc-800 mt-1">
+        <p className="text-xs sm:text-sm font-mono text-zinc-800 dark:text-slate-200 mt-1">
           {score.connectionSolved
             ? `Discovered the connection & identified ${score.correctSubredditGuesses} of 3 subreddits.`
             : `Connection missed, but your daily streak has been preserved!`}
@@ -638,27 +648,30 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
         </div>
       </div>
 
-      <PixelPalmBanner className="mc-card mb-4 aspect-[200/48] max-h-20 w-full" />
+      <PixelPalmBanner
+        className="mc-card mb-4 aspect-[200/48] max-h-20 w-full"
+        dark={theme === 'dark'}
+      />
 
       {/* Player Stats HUD */}
       <div className="grid grid-cols-4 gap-2 mb-4 text-center">
         <div className="mc-card bg-white p-2.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Streak</p>
-          <p className="font-pixel text-xs text-amber-800 font-bold mt-1">🔥 {score.streak}</p>
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
+          <p className="font-pixel text-xs text-amber-800 dark:text-amber-300 font-bold mt-1">🔥 {score.streak}</p>
         </div>
         <div className="mc-card bg-white p-2.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Total Stars</p>
-          <p className="font-pixel text-xs text-amber-700 font-bold mt-1">⭐ {score.lifetimeStars}</p>
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Total Stars</p>
+          <p className="font-pixel text-xs text-amber-700 dark:text-amber-300 font-bold mt-1">⭐ {score.lifetimeStars}</p>
         </div>
         <div className="mc-card bg-white p-2.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Solved</p>
-          <p className="font-pixel text-xs text-emerald-700 font-bold mt-1">
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
+          <p className="font-pixel text-xs text-emerald-700 dark:text-emerald-300 font-bold mt-1">
             {score.totalCompleted}
           </p>
         </div>
         <div className="mc-card bg-white p-2.5">
-          <p className="text-[9px] font-mono text-zinc-900 uppercase">Tier</p>
-          <p className="font-pixel text-[8px] sm:text-[9px] text-purple-700 font-bold mt-1 truncate">
+          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
+          <p className="font-pixel text-[8px] sm:text-[9px] text-purple-700 dark:text-purple-300 font-bold mt-1 truncate">
             {score.flairTier}
           </p>
         </div>
@@ -699,17 +712,17 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
             <span className="mc-badge bg-amber-500 text-zinc-950 text-[9px] px-2 py-0.5 uppercase mb-2">
               THE HIDDEN THEME
             </span>
-            <h3 className="font-pixel text-sm sm:text-base text-zinc-950 mt-1 uppercase">
+            <h3 className="font-pixel text-sm sm:text-base text-zinc-950 dark:text-slate-100 mt-1 uppercase">
               {puzzle.connection.theme}
             </h3>
-            <p className="text-xs sm:text-sm font-mono text-zinc-800 mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm font-mono text-zinc-800 dark:text-slate-200 mt-2 leading-relaxed">
               {puzzle.connection.explanation}
             </p>
           </div>
 
           {/* Post-by-Post Subreddit Breakdown */}
           <div className="space-y-3">
-            <h4 className="font-pixel text-xs text-zinc-900 uppercase">
+            <h4 className="font-pixel text-xs text-zinc-900 dark:text-slate-100 uppercase">
               Post & Community Breakdown
             </h4>
 
@@ -727,10 +740,10 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                   className="mc-card bg-white p-4 flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <h5 className="font-bold text-xs sm:text-sm text-zinc-950">
+                    <h5 className="font-bold text-xs sm:text-sm text-zinc-950 dark:text-slate-100">
                       {post.title}
                     </h5>
-                    <p className="text-[11px] font-mono text-zinc-900 mt-0.5">
+                    <p className="text-[11px] font-mono text-zinc-900 dark:text-slate-100 mt-0.5">
                       u/{post.author} · ↑ {post.score.toLocaleString()}
                     </p>
                   </div>
@@ -756,7 +769,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                     )}
 
                     {question?.description && (
-                      <p className="text-[11px] text-zinc-700 pt-1 border-t border-zinc-200 italic">
+                      <p className="text-[11px] text-zinc-700 dark:text-slate-300 pt-1 border-t border-zinc-200 italic">
                         {question.description}
                       </p>
                     )}
@@ -797,10 +810,10 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
         /* Discovery Collection (Codex) */
         <div className="space-y-3">
           <div className="mc-card bg-white p-4">
-            <h4 className="font-pixel text-xs text-amber-800 uppercase mb-1">
+            <h4 className="font-pixel text-xs text-amber-800 dark:text-amber-300 uppercase mb-1">
               Community Biome Codex
             </h4>
-            <p className="text-xs font-mono text-zinc-900 mb-4">
+            <p className="text-xs font-mono text-zinc-900 dark:text-slate-100 mb-4">
               Subreddits discovered and cataloged during your Converge expeditions.
             </p>
 
@@ -812,15 +825,15 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                     className="mc-card bg-zinc-50 p-3 flex flex-col justify-between gap-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-pixel text-xs text-emerald-700">
+                      <span className="font-pixel text-xs text-emerald-700 dark:text-emerald-300">
                         {formatSubreddit(subQuestion.correctSubreddit)}
                       </span>
-                      <span className="mc-badge bg-zinc-200 text-zinc-800 text-[8px] px-1.5 py-0.5 font-bold">
+                      <span className="mc-badge bg-zinc-200 text-zinc-800 dark:text-slate-200 text-[8px] px-1.5 py-0.5 font-bold">
                         DISCOVERED
                       </span>
                     </div>
                     {subQuestion.description && (
-                      <p className="text-xs font-mono text-zinc-700">
+                      <p className="text-xs font-mono text-zinc-700 dark:text-slate-300">
                         {subQuestion.description}
                       </p>
                     )}
@@ -830,7 +843,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                         sounds.playClick();
                         navigateTo(`https://www.reddit.com/${subQuestion.correctSubreddit}`);
                       }}
-                      className="text-[11px] font-mono text-amber-700 hover:underline self-start font-bold cursor-pointer"
+                      className="text-[11px] font-mono text-amber-700 dark:text-amber-300 hover:underline self-start font-bold cursor-pointer"
                     >
                       Explore {formatSubreddit(subQuestion.correctSubreddit)} ➔
                     </button>

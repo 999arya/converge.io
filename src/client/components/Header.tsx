@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import { useGame } from '../hooks/useGame';
 import { sounds } from '../utils/sound';
+import { ThemeToggle } from './ThemeToggle';
 
 export const Header = () => {
   const { streak, totalCompleted, flairTier, puzzle } = useGame();
@@ -56,14 +57,14 @@ export const Header = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-pixel text-xs sm:text-sm tracking-wider text-zinc-950 uppercase select-none">
+              <h1 className="font-pixel text-xs sm:text-sm tracking-wider text-zinc-950 dark:text-slate-100 uppercase select-none">
                 CONVERGE
               </h1>
               <span className="hidden sm:inline-block mc-badge bg-zinc-900 text-amber-300 text-[8px] px-1.5 py-0.5 uppercase">
                 {displayDate}
               </span>
             </div>
-            <p className="text-[10px] font-mono text-zinc-900">
+            <p className="text-[10px] font-mono text-zinc-900 dark:text-slate-100">
               DAILY REDDIT PUZZLE
             </p>
           </div>
@@ -71,7 +72,7 @@ export const Header = () => {
 
         {/* Center: Minecraft XP Bar */}
         <div className="hidden md:flex flex-col items-center min-w-[200px] max-w-[260px] flex-1 px-4">
-          <div className="w-full flex items-center justify-between text-[9px] font-mono mb-1 text-zinc-900 font-bold uppercase">
+          <div className="w-full flex items-center justify-between text-[9px] font-mono mb-1 text-zinc-900 dark:text-slate-100 font-bold uppercase">
             <span>Tier: {flairTier}</span>
             <span>
               {xp.current}/{xp.max} XP
@@ -86,7 +87,7 @@ export const Header = () => {
         <div className="flex items-center gap-2">
           {/* Daily Streak Badge */}
           <div
-            className="mc-badge bg-amber-100 text-amber-900 px-2.5 py-1 text-[10px] sm:text-xs font-bold"
+            className="mc-badge bg-amber-100 text-amber-900 dark:text-amber-100 px-2.5 py-1 text-[10px] sm:text-xs font-bold"
             title="Current Daily Streak"
           >
             <span>🔥</span>
@@ -103,6 +104,9 @@ export const Header = () => {
           >
             <span>{muted ? '🔇' : '🔊'}</span>
           </button>
+
+          {/* Theme Toggle */}
+          <ThemeToggle />
         </div>
       </div>
     </header>

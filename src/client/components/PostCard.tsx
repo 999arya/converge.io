@@ -94,34 +94,34 @@ export const PostCard = ({
       <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between">
         <div>
           {/* Metadata Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-zinc-900 mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono text-zinc-900 dark:text-slate-100 mb-2">
             <div className="flex items-center gap-1.5">
               {isPostRevealed ? (
-                <span className="mc-badge bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[9px] font-bold">
+                <span className="mc-badge bg-emerald-100 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5 text-[9px] font-bold">
                   {post.subreddit}
                 </span>
               ) : (
-                <span className="mc-badge bg-zinc-100 text-zinc-800 px-1.5 py-0.5 text-[9px]">
+                <span className="mc-badge bg-zinc-100 text-zinc-800 dark:text-slate-200 px-1.5 py-0.5 text-[9px]">
                   r/???
                 </span>
               )}
               <span className="truncate max-w-[120px] font-semibold">u/{post.author}</span>
             </div>
 
-            <span className="mc-badge bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[9px] font-bold">
+            <span className="mc-badge bg-amber-100 text-amber-900 dark:text-amber-100 px-1.5 py-0.5 text-[9px] font-bold">
               ↑ {post.score.toLocaleString()}
             </span>
           </div>
 
           {/* Title */}
-          <h3 className="font-bold text-xs sm:text-sm text-zinc-950 leading-snug line-clamp-2">
+          <h3 className="font-bold text-xs sm:text-sm text-zinc-950 dark:text-slate-100 leading-snug line-clamp-2">
             {post.title}
           </h3>
 
           {/* Content snippet */}
           {post.content && (
             <p
-              className={`mt-1.5 text-[11px] sm:text-xs text-zinc-800 leading-relaxed font-body transition-all duration-200 ${
+              className={`mt-1.5 text-[11px] sm:text-xs text-zinc-800 dark:text-slate-200 leading-relaxed font-body transition-all duration-200 ${
                 expanded ? 'whitespace-pre-wrap' : 'line-clamp-2'
               }`}
             >
@@ -137,7 +137,7 @@ export const PostCard = ({
                 sounds.playClick();
                 setExpanded((prev) => !prev);
               }}
-              className="mt-1 text-[10px] font-mono font-bold text-emerald-700 hover:underline cursor-pointer transition-colors"
+              className="mt-1 text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer transition-colors"
             >
               {expanded ? '▲ Show less' : '▼ Read full'}
             </button>
@@ -149,13 +149,13 @@ export const PostCard = ({
           <button
             type="button"
             onClick={openOriginal}
-            className="text-[10px] font-mono text-zinc-900 hover:text-amber-800 underline flex items-center gap-1 cursor-pointer font-semibold transition-colors"
+            className="text-[10px] font-mono text-zinc-900 dark:text-slate-100 hover:text-amber-800 dark:hover:text-amber-300 underline flex items-center gap-1 cursor-pointer font-semibold transition-colors"
           >
             <span>Original Post</span>
             <span>↗</span>
           </button>
 
-          <span className="text-[10px] font-mono font-bold text-zinc-900">
+          <span className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100">
             {selected ? 'SELECTED' : 'TAP TO SELECT'}
           </span>
         </div>
