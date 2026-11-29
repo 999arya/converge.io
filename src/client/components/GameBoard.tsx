@@ -81,6 +81,11 @@ export const GameBoard = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
+  // Keep the background bed alive through loader, stages, and results.
+  useEffect(() => {
+    sounds.startBackgroundSound();
+  }, [session?.stage, score]);
+
   // Arcade-style boot sequence before the daily game appears.
   if (booting || loading || (!puzzle && !error)) {
     return <ArcadeLoader />;

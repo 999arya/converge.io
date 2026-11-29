@@ -9,6 +9,7 @@ class SoundEffects {
   private isMuted: boolean = false;
   private ambientGain: GainNode | null = null;
   private gestureListenersAttached = false;
+  private readonly ambientVolume = 0.045;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -25,7 +26,10 @@ class SoundEffects {
     if (typeof window === 'undefined' || !window.AudioContext) return null;
 
     try {
-      if (!this.ctx) {
+      if (!this.ctx || this.ctx.state === 'closed') {
+        if (this.ctx?.state === 'closed') {
+          this.ambientGain = null;
+        }
         this.ctx = new window.AudioContext();
       }
 
@@ -56,7 +60,7 @@ class SoundEffects {
 
     try {
       const gain = ctx.createGain();
-      gain.gain.value = 0.022;
+      gain.gain.value = this.ambientVolume;
       gain.connect(ctx.destination);
 
       const noteDurationSeconds = 0.5;
@@ -101,11 +105,18 @@ class SoundEffects {
     if (!ctx) return;
 
     this.ensureAmbience(ctx);
+
+    if (!this.isMuted && this.ambientGain) {
+      const now = ctx.currentTime;
+      this.ambientGain.gain.cancelScheduledValues(now);
+      this.ambientGain.gain.setTargetAtTime(this.ambientVolume, now, 0.03);
+    }
   }
 
   /**
-   * Starts immediately when allowed, and retries on the first real interaction
-   * when the embedded browser blocks autoplay.
+   * Starts immediately when allowed and keeps the bed alive for the whole session.
+   * The listeners stay attached so Reddit can suspend audio between screens and
+   * the next tap, key press, or tab focus resumes it again.
    */
   public prepareBackgroundSound(): void {
     this.startBackgroundSound();
@@ -115,16 +126,15 @@ class SoundEffects {
 
     const resume = () => {
       if (this.isMuted) return;
-
       this.startBackgroundSound();
-      if (this.ctx?.state === 'running') {
-        window.removeEventListener('pointerdown', resume);
-        window.removeEventListener('keydown', resume);
-      }
     };
 
     window.addEventListener('pointerdown', resume, { passive: true });
     window.addEventListener('keydown', resume);
+    window.addEventListener('focus', resume);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', resume);
+    }
   }
 
   public toggleMute(): boolean {
@@ -140,7 +150,7 @@ class SoundEffects {
     if (this.ambientGain && this.ctx) {
       const now = this.ctx.currentTime;
       this.ambientGain.gain.cancelScheduledValues(now);
-      this.ambientGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.022, now, 0.03);
+      this.ambientGain.gain.setTargetAtTime(this.isMuted ? 0 : this.ambientVolume, now, 0.03);
     }
 
     if (!this.isMuted) {
