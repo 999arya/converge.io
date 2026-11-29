@@ -6,6 +6,12 @@ import { ThemeToggle } from './ThemeToggle';
 export const Header = () => {
   const { streak, totalCompleted, flairTier, puzzle } = useGame();
   const [muted, setMuted] = useState(() => sounds.getMuted());
+  const [instructionsOpen, setInstructionsOpen] = useState(false);
+
+  const closeInstructions = () => {
+    sounds.playClick();
+    setInstructionsOpen(false);
+  };
 
   const handleToggleSound = () => {
     if (!muted) {
@@ -76,6 +82,20 @@ export const Header = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              sounds.playClick();
+              setInstructionsOpen(true);
+            }}
+            className="mc-btn mc-btn-dark h-8 px-2 text-[10px] flex items-center gap-1 uppercase"
+            title="How to play"
+            aria-label="How to play"
+          >
+            <span>ℹ️</span>
+            <span className="hidden sm:inline">How to Play</span>
+          </button>
+
           <div
             className="mc-badge bg-amber-100 text-amber-900 dark:text-amber-100 px-2.5 py-1 text-[10px] sm:text-xs font-bold"
             title="Current Daily Streak"
@@ -99,6 +119,54 @@ export const Header = () => {
           <ThemeToggle />
         </div>
       </div>
+
+      {instructionsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
+          onClick={closeInstructions}
+        >
+          <div
+            className="mc-card w-full max-w-md bg-white dark:bg-[#16233a] p-4 sm:p-5 text-zinc-900 dark:text-slate-100"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <h2 className="font-pixel text-xs sm:text-sm uppercase tracking-wide">
+                How to Play
+              </h2>
+              <button
+                type="button"
+                onClick={closeInstructions}
+                className="mc-btn mc-btn-slate w-7 h-7 text-xs p-0"
+                aria-label="Close instructions"
+              >
+                ✕
+              </button>
+            </div>
+
+            <ol className="list-decimal list-inside space-y-2 text-xs sm:text-sm font-body leading-relaxed">
+              <li>
+                <strong>Stage 1:</strong> Pick the 3 posts that share a hidden theme. The other 2
+                are distractors. You have unlimited tries.
+              </li>
+              <li>
+                <strong>Stage 2:</strong> Match each connected post to its home subreddit. Answers
+                stay editable until you reveal the results.
+              </li>
+              <li>
+                <strong>Results:</strong> Earn stars, keep your daily streak, and share your score.
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              onClick={closeInstructions}
+              className="mc-btn mc-btn-gold w-full mt-4 py-2.5 text-xs uppercase"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

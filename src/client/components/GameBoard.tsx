@@ -164,7 +164,7 @@ export const GameBoard = () => {
           <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
             FIND THE CONNECTION
           </h2>
-          <p className="text-xs text-emerald-100 font-mono mt-0.5">
+          <p className="text-xs text-white font-mono font-semibold mt-0.5 drop-shadow-[1px_1px_0_#064e3b]">
             Select the 3 connected posts sharing a secret theme. 2 posts are distractors.
           </p>
         </div>
