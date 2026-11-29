@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 export type PixelForestProps = {
   className?: string | undefined;
@@ -19,6 +19,12 @@ export type TreePlacement = {
   x: number;
   y: number;
   scale?: number | undefined;
+};
+
+type BannerTree = {
+  x: number;
+  scale: number;
+  flip: boolean;
 };
 
 export type PixelBirdVariant = 'seagull' | 'parrot' | 'bluebird';
@@ -92,6 +98,34 @@ const TREE_PLACEMENTS: TreePlacement[] = [
   { x: 120, y: 4 },
   { x: 145, y: 11, scale: 0.75 },
 ];
+
+const createBannerRandom = (seed: number): (() => number) => {
+  let value = seed >>> 0;
+  return () => {
+    value = (value + 0x6d2b79f5) >>> 0;
+    let next = value;
+    next = Math.imul(next ^ (next >>> 15), next | 1);
+    next ^= next + Math.imul(next ^ (next >>> 7), next | 61);
+    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+const getBannerTrees = (width: number, seed: number): BannerTree[] => {
+  const random = createBannerRandom(seed + Math.round(width * 7));
+  const count = Math.max(4, Math.min(14, Math.round(width / 46)));
+
+  return Array.from({ length: count }, (_, index) => {
+    const slotWidth = width / count;
+    const jitter = Math.max(2, slotWidth - 40);
+    const x = Math.round(index * slotWidth + random() * jitter);
+
+    return {
+      x: Math.min(x, Math.max(0, width - 40)),
+      scale: 0.38 + random() * 0.11,
+      flip: random() > 0.5,
+    };
+  });
+};
 
 const LIGHT_COLORS: TreeColors = {
   outline: '#090d16',
@@ -585,6 +619,42 @@ export const PixelPalmBanner = ({
   className,
   dark = false,
 }: PixelPalmBannerProps) => {
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const [viewWidth, setViewWidth] = useState(200);
+  const id = useId();
+
+  const seed = useMemo(() => {
+    let value = 2166136261;
+    for (const char of id) {
+      value = Math.imul(value ^ char.charCodeAt(0), 16777619);
+    }
+    return value >>> 0;
+  }, [id]);
+
+  useEffect(() => {
+    const node = bannerRef.current;
+    if (!node) return;
+
+    const updateWidth = () => {
+      const width = node.clientWidth;
+      const height = node.clientHeight;
+      if (width <= 0 || height <= 0) return;
+      setViewWidth(Math.max(200, Math.round((48 * width) / height)));
+    };
+
+    updateWidth();
+
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const trees = useMemo(() => getBannerTrees(viewWidth, seed), [viewWidth, seed]);
+  const celestialX = Math.max(158, viewWidth - 20);
+  const firstCloudX = Math.max(8, Math.round(viewWidth * 0.06));
+  const secondCloudX = Math.round(viewWidth * 0.52);
+
   const sky = dark ? '#071426' : '#dbeafe';
   const ground = dark ? '#78350f' : '#fde68a';
   const grass = dark ? '#064e3b' : '#22c55e';
@@ -592,25 +662,26 @@ export const PixelPalmBanner = ({
 
   return (
     <div
+      ref={bannerRef}
       aria-hidden="true"
       className={`pixel-art pointer-events-none relative overflow-hidden select-none ${className ?? ''}`}
       style={{ backgroundColor: sky }}
     >
       <svg
-        viewBox="0 0 200 48"
+        viewBox={`0 0 ${viewWidth} 48`}
         preserveAspectRatio="xMidYMid meet"
         shapeRendering="crispEdges"
         className="h-full w-full"
       >
-        <rect x="0" y="0" width="200" height="48" fill={sky} />
+        <rect x="0" y="0" width={viewWidth} height="48" fill={sky} />
 
         {dark ? (
           <>
-            <rect x="172" y="5" width="2" height="2" fill="#e2e8f0" />
-            <rect x="196" y="10" width="2" height="2" fill="#fef3c7" />
-            <rect x="178" y="15" width="2" height="2" fill="#e2e8f0" />
+            <rect x={celestialX - 8} y="5" width="2" height="2" fill="#e2e8f0" />
+            <rect x={viewWidth - 4} y="10" width="2" height="2" fill="#fef3c7" />
+            <rect x={celestialX - 2} y="15" width="2" height="2" fill="#e2e8f0" />
             <PixelCrescentMoon
-              x={178}
+              x={celestialX - 2}
               y={2}
               width={16}
               height={16}
@@ -619,31 +690,27 @@ export const PixelPalmBanner = ({
           </>
         ) : (
           <g className="celestial-float-banner">
-            <rect x="180" y="4" width="10" height="10" fill="#f59e0b" />
-            <rect x="182" y="6" width="6" height="6" fill="#fef08a" />
+            <rect x={celestialX} y="4" width="10" height="10" fill="#f59e0b" />
+            <rect x={celestialX + 2} y="6" width="6" height="6" fill="#fef08a" />
           </g>
         )}
 
-        <PixelCloudGlyph x={12} y={2} scale={0.72} dark={dark} />
-        <PixelCloudGlyph x={104} y={4} scale={0.6} dark={dark} />
+        <PixelCloudGlyph x={firstCloudX} y={2} scale={0.72} dark={dark} />
+        <PixelCloudGlyph x={secondCloudX} y={4} scale={0.6} dark={dark} />
 
-        <rect x="0" y="40" width="200" height="8" fill={sandDark} />
-        <rect x="0" y="38" width="200" height="4" fill={ground} />
-        <rect x="0" y="42" width="200" height="2" fill={grass} />
+        <rect x="0" y="40" width={viewWidth} height="8" fill={sandDark} />
+        <rect x="0" y="38" width={viewWidth} height="4" fill={ground} />
+        <rect x="0" y="42" width={viewWidth} height="2" fill={grass} />
 
         <g className={dark ? 'night-scenery' : undefined}>
-          <g transform="translate(6, 4) scale(0.42)">
-            <PixelPalmTreeShape />
-          </g>
-          <g transform="translate(38, 2) scale(0.46)">
-            <PixelPalmTreeShape flip />
-          </g>
-          <g transform="translate(136, 1) scale(0.48)">
-            <PixelPalmTreeShape />
-          </g>
-          <g transform="translate(172, 3) scale(0.44)">
-            <PixelPalmTreeShape flip />
-          </g>
+          {trees.map((tree, index) => (
+            <g
+              key={`${index}-${tree.x}`}
+              transform={`translate(${tree.x}, 2) scale(${tree.scale})`}
+            >
+              <PixelPalmTreeShape flip={tree.flip} />
+            </g>
+          ))}
         </g>
       </svg>
 

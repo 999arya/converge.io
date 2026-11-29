@@ -99,7 +99,7 @@ export const Splash = ({ onStart }: SplashProps) => {
 
   return (
     <div
-      className="flex flex-col h-full min-h-full bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 box-border overflow-hidden"
+      className="flex flex-col h-full min-h-full gap-2 bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 box-border overflow-hidden"
       style={{
         backgroundColor: theme === 'dark' ? '#0b1220' : '#faf8f5',
         color: theme === 'dark' ? '#e2e8f0' : '#090d16',
@@ -163,10 +163,10 @@ export const Splash = ({ onStart }: SplashProps) => {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 items-center justify-center py-1">
-        <div className="mc-card w-full bg-white px-2.5 py-1.5 text-center">
+      <div className="flex min-h-0 flex-1 items-center justify-center px-1 py-2">
+        <div className="mc-card w-full bg-white px-3 py-2 text-center">
           <p
-            className="min-w-0 truncate font-mono text-[11px] font-semibold tracking-tight text-zinc-800 dark:text-slate-200 sm:text-xs"
+            className="font-mono text-[12px] font-semibold leading-snug text-zinc-800 dark:text-slate-200 sm:text-[13px]"
             title={getWelcomeMessage(username)}
           >
             Hey{' '}
@@ -181,18 +181,18 @@ export const Splash = ({ onStart }: SplashProps) => {
         </div>
       </div>
 
-      <div className="shrink-0 pb-0 flex flex-col gap-1.5">
+      <footer className="mt-auto shrink-0 flex flex-col gap-2 pb-1">
         <button
           type="button"
           onClick={handleStart}
-          className="w-full mc-btn mc-btn-gold py-3 px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[46px]"
+          className="w-full mc-btn mc-btn-gold py-3 px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[48px]"
         >
           <span>⚔️</span>
           <span>{isCompleted ? "VIEW TODAY'S RESULT" : 'START GAME'}</span>
           <span>➔</span>
         </button>
 
-        <footer className="mt-2 shrink-0 pb-1 flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
+        <div className="flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
           <button
             type="button"
             className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
@@ -214,8 +214,8 @@ export const Splash = ({ onStart }: SplashProps) => {
           >
             r/Devvit
           </button>
-        </footer>
-      </div>
+        </div>
+      </footer>
     </div>
   );
 };

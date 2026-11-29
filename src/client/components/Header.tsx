@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { getWelcomeMessage } from '../../shared/welcome';
 import { useGame } from '../hooks/useGame';
 import { sounds } from '../utils/sound';
 import { ThemeToggle } from './ThemeToggle';
 
 export const Header = () => {
-  const { streak, totalCompleted, flairTier, username, puzzle } = useGame();
+  const { streak, totalCompleted, flairTier, puzzle } = useGame();
   const [muted, setMuted] = useState(() => sounds.getMuted());
 
   const handleToggleSound = () => {
@@ -60,12 +59,6 @@ export const Header = () => {
             </div>
             <p className="text-[10px] font-mono text-zinc-900 dark:text-slate-100">
               DAILY REDDIT PUZZLE
-            </p>
-            <p
-              className="max-w-[190px] truncate text-[10px] font-semibold text-emerald-800 dark:text-emerald-300"
-              title={getWelcomeMessage(username)}
-            >
-              {getWelcomeMessage(username)}
             </p>
           </div>
         </div>
