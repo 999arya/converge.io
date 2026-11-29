@@ -2,6 +2,7 @@ import { reddit, redis, type Post } from '@devvit/web/server';
 import { STAGE1_ATTEMPT_CAP } from '../../shared/gameConfig';
 import {
   formatSubreddit,
+  getDailyPuzzleIndex,
   getFlairTier,
   getTodayPuzzleId,
 } from '../../shared/gameTypes';
@@ -16,7 +17,7 @@ import type {
   Stage2Answer,
 } from '../../shared/gameTypes';
 
-export { getTodayPuzzleId };
+export { getDailyPuzzleIndex, getTodayPuzzleId };
 
 const KEYS = {
   PUZZLE: 'puzzle:',
@@ -569,14 +570,16 @@ export async function getPuzzle(puzzleId?: string): Promise<Puzzle | null> {
   const data = await redis.get(`${KEYS.PUZZLE}${requestedId}`);
   if (data) return parsePuzzle(data);
 
-  if (requestedId !== getTodayPuzzleId()) {
-    const todayData = await redis.get(`${KEYS.PUZZLE}${getTodayPuzzleId()}`);
-    if (todayData) return parsePuzzle(todayData);
-  }
-
-  for (const puzzle of DEFAULT_PUZZLES) {
-    const fallbackData = await redis.get(`${KEYS.PUZZLE}${puzzle.id}`);
-    if (fallbackData) return parsePuzzle(fallbackData);
+  if (DEFAULT_PUZZLES.length > 0) {
+    const puzzleIdx = getDailyPuzzleIndex(requestedId, DEFAULT_PUZZLES.length);
+    const template = DEFAULT_PUZZLES[puzzleIdx] ?? DEFAULT_PUZZLES[0];
+    if (template) {
+      return {
+        ...template,
+        id: requestedId,
+        date: requestedId,
+      };
+    }
   }
 
   return DEFAULT_PUZZLES[0] ?? null;

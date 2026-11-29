@@ -150,7 +150,7 @@ export const GameBoard = () => {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 pb-28 flex flex-col">
+    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-28 flex flex-col">
       <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -224,7 +224,7 @@ export const GameBoard = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 xl:gap-5 mb-6">
         {puzzle.posts.map((post) => {
           const selectionIndex = selectedPostIds.indexOf(post.id);
           const isSelected = selectionIndex >= 0;
@@ -242,21 +242,26 @@ export const GameBoard = () => {
         })}
       </div>
 
-      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center p-3 sm:p-4">
-        <button
-          type="button"
-          disabled={selectedPostIds.length !== 3 || submitting}
-          onClick={handleSubmit}
-          className={`pointer-events-auto mc-btn py-3 px-6 text-xs uppercase font-black tracking-wide ${
-            selectedPostIds.length === 3 ? 'mc-btn-gold animate-pulse-gold' : 'mc-btn-slate'
-          }`}
-        >
-          {submitting
-            ? 'Crafting...'
-            : selectedPostIds.length === 3
-              ? 'Submit Connection ➔'
-              : `Select 3 Posts (${selectedPostIds.length}/3)`}
-        </button>
+      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex items-center justify-center p-3 sm:p-4">
+        <div className="pointer-events-auto flex items-center gap-3 bg-white/95 dark:bg-[#16233a]/95 backdrop-blur-sm p-1.5 sm:p-2 border-2 border-zinc-950 shadow-[0_4px_0_#090d16]">
+          <span className="hidden sm:inline-block font-pixel text-[9px] text-zinc-900 dark:text-slate-200 px-2 uppercase">
+            {selectedPostIds.length}/3 Selected
+          </span>
+          <button
+            type="button"
+            disabled={selectedPostIds.length !== 3 || submitting}
+            onClick={handleSubmit}
+            className={`mc-btn py-2.5 sm:py-3 px-5 sm:px-8 text-xs uppercase font-black tracking-wide ${
+              selectedPostIds.length === 3 ? 'mc-btn-gold animate-pulse-gold' : 'mc-btn-slate'
+            }`}
+          >
+            {submitting
+              ? 'Crafting...'
+              : selectedPostIds.length === 3
+                ? 'Submit Connection ➔'
+                : `Select ${3 - selectedPostIds.length} More`}
+          </button>
+        </div>
       </div>
     </div>
   );

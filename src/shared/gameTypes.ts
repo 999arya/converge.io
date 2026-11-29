@@ -147,3 +147,14 @@ export function getTodayPuzzleId(): string {
 export function formatSubreddit(subreddit: string): string {
   return subreddit.startsWith('r/') ? subreddit : `r/${subreddit}`;
 }
+
+export function getDailyPuzzleIndex(dateString: string, bankLength: number): number {
+  if (bankLength <= 0) return 0;
+  let hash = 0;
+  for (let i = 0; i < dateString.length; i++) {
+    hash = (hash << 5) - hash + dateString.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash) % bankLength;
+}
+

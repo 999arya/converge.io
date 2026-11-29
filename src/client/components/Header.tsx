@@ -87,9 +87,11 @@ export const Header = () => {
           <button
             type="button"
             onClick={handleToggleSound}
-            className="mc-btn mc-btn-slate w-8 h-8 text-xs p-0 flex items-center justify-center"
-            title={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            className={`mc-btn w-8 h-8 text-xs p-0 flex items-center justify-center transition-colors ${
+              muted ? 'mc-btn-slate' : 'mc-btn-gold'
+            }`}
+            title={muted ? 'Unmute 8-bit sound effects' : 'Mute 8-bit sound effects'}
+            aria-label={muted ? 'Unmute 8-bit sound effects' : 'Mute 8-bit sound effects'}
           >
             <span>{muted ? '🔇' : '🔊'}</span>
           </button>
