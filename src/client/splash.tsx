@@ -12,6 +12,7 @@ import {
 } from '@devvit/web/client';
 import type { GetPuzzleResponse } from '../shared/api';
 import type { PublicGameSession } from '../shared/gameTypes';
+import { getWelcomeMessage } from '../shared/welcome';
 import { PixelPalmBanner } from './components/PixelArt';
 import { ThemeToggle } from './components/ThemeToggle';
 import { sounds } from './utils/sound';
@@ -30,6 +31,7 @@ export const Splash = ({ onStart }: SplashProps) => {
   const [totalCompleted, setTotalCompleted] = useState(0);
   const [lifetimeStars, setLifetimeStars] = useState(0);
   const [flairTier, setFlairTier] = useState('Novice');
+  const [username, setUsername] = useState<string | null>(null);
 
   const puzzleDate = new Date().toLocaleDateString('en-US', {
     weekday: 'short',
@@ -51,6 +53,7 @@ export const Splash = ({ onStart }: SplashProps) => {
           setTotalCompleted(data.totalCompleted);
           setLifetimeStars(data.lifetimeStars);
           setFlairTier(data.flairTier);
+          setUsername(data.username ?? null);
         }
       } catch {
         // Stats stay at their defaults if the feed preview cannot load.
@@ -111,6 +114,13 @@ export const Splash = ({ onStart }: SplashProps) => {
             <ThemeToggle />
           </div>
         </div>
+
+        <p
+          className="min-w-0 truncate px-0.5 text-[10px] font-semibold text-zinc-900 dark:text-slate-100"
+          title={getWelcomeMessage(username)}
+        >
+          {getWelcomeMessage(username)}
+        </p>
 
         <button
           type="button"

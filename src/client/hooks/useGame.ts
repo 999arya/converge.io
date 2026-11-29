@@ -25,6 +25,7 @@ type GameStateData = {
   streak: number;
   totalCompleted: number;
   flairTier: string;
+  username: string | null;
   loading: boolean;
   submitting: boolean;
   error: string | null;
@@ -39,6 +40,7 @@ const INITIAL_STATE: GameStateData = {
   streak: 0,
   totalCompleted: 0,
   flairTier: 'Novice',
+  username: null,
   loading: true,
   submitting: false,
   error: null,
@@ -105,6 +107,7 @@ export const useGame = () => {
         streak: data.streak,
         totalCompleted: data.totalCompleted,
         flairTier: data.flairTier,
+        username: data.username ?? null,
         selectedPostIds: activeSession?.selectedPostIds ?? [],
         loading: false,
         error: null,
@@ -333,6 +336,7 @@ export const useGame = () => {
     streak: state.streak,
     totalCompleted: state.totalCompleted,
     flairTier: state.flairTier,
+    username: state.username,
     loading: state.loading,
     submitting: state.submitting,
     error: state.error,

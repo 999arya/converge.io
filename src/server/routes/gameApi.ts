@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { context } from '@devvit/web/server';
+import { context, reddit } from '@devvit/web/server';
 import type {
   ErrorResponse,
   FinalizeRequest,
@@ -35,6 +35,15 @@ import {
 
 export const gameApi = new Hono();
 
+async function resolveCurrentUsername(): Promise<string | null> {
+  try {
+    return (await reddit.getCurrentUsername()) ?? null;
+  } catch (error) {
+    console.warn('Could not load current username:', error);
+    return null;
+  }
+}
+
 function requireContext(): { userId: string; postId: string } | null {
   const { postId, userId } = context;
   if (!postId || !userId) return null;
@@ -61,8 +70,11 @@ gameApi.get('/puzzle', async (c) => {
       );
     }
 
-    const { session } = await getSession(auth.userId, puzzleId);
-    const progress = await getStreak(auth.userId);
+    const [{ session }, progress, username] = await Promise.all([
+      getSession(auth.userId, puzzleId),
+      getStreak(auth.userId),
+      resolveCurrentUsername(),
+    ]);
 
     const safePosts: PublicPuzzlePost[] = puzzle.posts.map((post) => ({
       ...post,
@@ -98,6 +110,7 @@ gameApi.get('/puzzle', async (c) => {
       totalCompleted: progress.totalCompleted,
       lifetimeStars: progress.lifetimeStars,
       flairTier: progress.flairTier,
+      username,
     });
   } catch (error) {
     console.error('Get puzzle error:', error);

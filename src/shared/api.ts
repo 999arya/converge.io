@@ -36,6 +36,7 @@ export type GetPuzzleResponse = {
   totalCompleted: number;
   lifetimeStars: number;
   flairTier: string;
+  username: string | null;
 };
 
 export type Stage1Request = {
