@@ -27,6 +27,11 @@ type BannerTree = {
   flip: boolean;
 };
 
+type BannerIslands = {
+  leftWidth: number;
+  rightWidth: number;
+};
+
 export type PixelBirdVariant = 'seagull' | 'parrot' | 'bluebird';
 
 export type BirdColors = {
@@ -110,14 +115,30 @@ const createBannerRandom = (seed: number): (() => number) => {
   };
 };
 
-const getBannerTrees = (width: number, seed: number): BannerTree[] => {
+const getBannerIslands = (width: number): BannerIslands => ({
+  leftWidth: Math.max(54, Math.min(180, Math.round(width * 0.32))),
+  rightWidth: Math.max(50, Math.min(165, Math.round(width * 0.29))),
+});
+
+const getBannerTrees = (
+  width: number,
+  seed: number,
+  islands: BannerIslands
+): BannerTree[] => {
   const random = createBannerRandom(seed + Math.round(width * 7));
   const count = Math.max(2, Math.min(4, Math.round(width / 150)));
 
   return Array.from({ length: count }, (_, index) => {
-    const slotWidth = width / count;
-    const jitter = Math.max(2, slotWidth - 52);
-    const x = Math.round(index * slotWidth + random() * jitter);
+    const onLeft = index % 2 === 0;
+    const sideCount = onLeft ? Math.ceil(count / 2) : Math.floor(count / 2);
+    const sideIndex = Math.floor(index / 2);
+    const islandWidth = onLeft ? islands.leftWidth : islands.rightWidth;
+    const start = onLeft ? 4 : width - islands.rightWidth + 4;
+    const span = Math.max(4, islandWidth - 52);
+    const slot = span / Math.max(1, sideCount);
+    const x = Math.round(
+      start + sideIndex * slot + random() * Math.max(1, slot - 8)
+    );
 
     return {
       x: Math.min(x, Math.max(0, width - 52)),
@@ -650,15 +671,50 @@ export const PixelPalmBanner = ({
     return () => observer.disconnect();
   }, []);
 
-  const trees = useMemo(() => getBannerTrees(viewWidth, seed), [viewWidth, seed]);
+  const islands = useMemo(() => getBannerIslands(viewWidth), [viewWidth]);
+  const trees = useMemo(
+    () => getBannerTrees(viewWidth, seed, islands),
+    [viewWidth, seed, islands]
+  );
   const celestialX = Math.max(158, viewWidth - 20);
   const firstCloudX = Math.max(8, Math.round(viewWidth * 0.06));
   const secondCloudX = Math.round(viewWidth * 0.52);
+
+  const leftCurve = `M 0 38 C ${Math.round(islands.leftWidth * 0.3)} 33, ${Math.round(
+    islands.leftWidth * 0.7
+  )} 35, ${Math.round(islands.leftWidth * 0.92)} 40 C ${islands.leftWidth + 4} 43, ${
+    islands.leftWidth - 3
+  } 48, ${islands.leftWidth - 14} 48`;
+  const leftBasePath = `${leftCurve} L 0 48 Z`;
+  const leftTopPath = `M 0 39 C ${Math.round(islands.leftWidth * 0.3)} 35, ${Math.round(
+    islands.leftWidth * 0.7
+  )} 36, ${Math.round(islands.leftWidth * 0.9)} 41 C ${islands.leftWidth + 2} 44, ${
+    islands.leftWidth - 4
+  } 47, ${islands.leftWidth - 14} 47 L 0 47 Z`;
+
+  const rightCurve = `M ${viewWidth} 37 C ${
+    viewWidth - Math.round(islands.rightWidth * 0.3)
+  } 32, ${viewWidth - Math.round(islands.rightWidth * 0.7)} 34, ${
+    viewWidth - Math.round(islands.rightWidth * 0.92)
+  } 39 C ${viewWidth - islands.rightWidth - 4} 42, ${
+    viewWidth - islands.rightWidth + 3
+  } 48, ${viewWidth - islands.rightWidth + 14} 48`;
+  const rightBasePath = `${rightCurve} L ${viewWidth} 48 Z`;
+  const rightTopPath = `M ${viewWidth} 38 C ${
+    viewWidth - Math.round(islands.rightWidth * 0.3)
+  } 34, ${viewWidth - Math.round(islands.rightWidth * 0.7)} 35, ${
+    viewWidth - Math.round(islands.rightWidth * 0.9)
+  } 40 C ${viewWidth - islands.rightWidth - 2} 43, ${
+    viewWidth - islands.rightWidth + 4
+  } 47, ${viewWidth - islands.rightWidth + 14} 47 L ${viewWidth} 47 Z`;
 
   const sky = dark ? '#071426' : '#dbeafe';
   const ground = dark ? '#78350f' : '#fde68a';
   const grass = dark ? '#064e3b' : '#22c55e';
   const sandDark = dark ? '#451a03' : '#f59e0b';
+  const water = dark ? '#0c4a6e' : '#7dd3fc';
+  const waterLight = dark ? '#155e75' : '#bae6fd';
+  const waterDark = dark ? '#082f49' : '#38bdf8';
 
   return (
     <div
@@ -698,9 +754,31 @@ export const PixelPalmBanner = ({
         <PixelCloudGlyph x={firstCloudX} y={2} scale={0.72} dark={dark} />
         <PixelCloudGlyph x={secondCloudX} y={4} scale={0.6} dark={dark} />
 
-        <rect x="0" y="40" width={viewWidth} height="8" fill={sandDark} />
-        <rect x="0" y="38" width={viewWidth} height="4" fill={ground} />
-        <rect x="0" y="42" width={viewWidth} height="2" fill={grass} />
+        <rect x="0" y="36" width={viewWidth} height="12" fill={water} />
+        <rect x="0" y="36" width={viewWidth} height="2" fill={waterLight} />
+        <g fill={waterDark}>
+          <rect x={Math.round(islands.leftWidth + 10)} y="41" width="12" height="1" />
+          <rect x={Math.round(islands.leftWidth + 34)} y="45" width="18" height="1" />
+          <rect
+            x={Math.round(viewWidth - islands.rightWidth - 26)}
+            y="42"
+            width="14"
+            height="1"
+          />
+          <rect
+            x={Math.round(viewWidth - islands.rightWidth - 48)}
+            y="46"
+            width="20"
+            height="1"
+          />
+        </g>
+
+        <path d={leftBasePath} fill={sandDark} />
+        <path d={leftTopPath} fill={ground} />
+        <path d={leftCurve} fill="none" stroke={grass} strokeWidth="2" />
+        <path d={rightBasePath} fill={sandDark} />
+        <path d={rightTopPath} fill={ground} />
+        <path d={rightCurve} fill="none" stroke={grass} strokeWidth="2" />
 
         <g className={dark ? 'night-scenery' : undefined}>
           {trees.map((tree, index) => (
