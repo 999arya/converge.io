@@ -1,7 +1,7 @@
 /**
  * Retro 8-bit Web Audio Sound Synthesizer
  * Plays crunchy Minecraft/retro arcade sound effects with 0 external asset loading.
- * A quiet chiptune bed starts with the game and follows the mute toggle.
+ * A quiet chiptune bed stays alive for the whole play session and follows the mute toggle.
  */
 
 class SoundEffects {
@@ -9,6 +9,7 @@ class SoundEffects {
   private isMuted: boolean = false;
   private ambientGain: GainNode | null = null;
   private gestureListenersAttached = false;
+  private keepAliveTimer: number | null = null;
   private readonly ambientVolume = 0.045;
 
   constructor() {
@@ -115,8 +116,8 @@ class SoundEffects {
 
   /**
    * Starts immediately when allowed and keeps the bed alive for the whole session.
-   * The listeners stay attached so Reddit can suspend audio between screens and
-   * the next tap, key press, or tab focus resumes it again.
+   * Reddit can suspend iframe audio between screens, so this re-arms it on every
+   * interaction and also checks periodically while the player is still present.
    */
   public prepareBackgroundSound(): void {
     this.startBackgroundSound();
@@ -125,15 +126,34 @@ class SoundEffects {
     this.gestureListenersAttached = true;
 
     const resume = () => {
-      if (this.isMuted) return;
+      if (this.isMuted || document.hidden) return;
+      this.startBackgroundSound();
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (this.ambientGain && this.ctx) {
+          const now = this.ctx.currentTime;
+          this.ambientGain.gain.cancelScheduledValues(now);
+          this.ambientGain.gain.setTargetAtTime(0, now, 0.05);
+        }
+        return;
+      }
+
       this.startBackgroundSound();
     };
 
     window.addEventListener('pointerdown', resume, { passive: true });
     window.addEventListener('keydown', resume);
     window.addEventListener('focus', resume);
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', resume);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    if (this.keepAliveTimer === null) {
+      this.keepAliveTimer = window.setInterval(() => {
+        if (!this.isMuted && !document.hidden) {
+          this.startBackgroundSound();
+        }
+      }, 1000);
     }
   }
 

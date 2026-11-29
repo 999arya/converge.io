@@ -55,6 +55,10 @@ export const Splash = () => {
     };
   }, []);
 
+  useEffect(() => {
+    sounds.prepareBackgroundSound();
+  }, []);
+
   const isCompleted = Boolean(
     session?.completedAt || session?.stage === 'COMPLETED' || session?.score
   );
