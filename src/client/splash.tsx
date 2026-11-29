@@ -19,7 +19,11 @@ import { useTheme } from './utils/theme';
 
 const LazyGameApp = lazy(async () => ({ default: (await import('./components/GameApp')).GameApp }));
 
-export const Splash = () => {
+type SplashProps = {
+  onStart?: (() => void) | undefined;
+};
+
+export const Splash = ({ onStart }: SplashProps) => {
   const theme = useTheme();
   const [session, setSession] = useState<PublicGameSession | null>(null);
   const [streak, setStreak] = useState(0);
@@ -71,18 +75,11 @@ export const Splash = () => {
       // Audio playback restrictions on mobile must never block game launch
     }
 
-    try {
-      requestExpandedMode(e.nativeEvent, 'game');
-    } catch (err) {
-      console.warn('requestExpandedMode with "game" failed, trying fallback:', err);
-      try {
-        // Fallback for runtimes that don't support custom entry parameter
-        // @ts-expect-error fallback call
-        requestExpandedMode(e.nativeEvent);
-      } catch {
-        // ignore fallback error
-      }
-    }
+    // Expand the current web view instead of loading a separate game entry.
+    // This works on mobile and keeps the same audio element alive.
+    // @ts-expect-error The runtime supports omitting `entry`; the published type does not.
+    requestExpandedMode(e.nativeEvent);
+    onStart?.();
   };
 
   return (
@@ -229,7 +226,7 @@ const App = () => {
     );
   }
 
-  return <Splash />;
+  return <Splash onStart={() => setExpanded(true)} />;
 };
 
 createRoot(document.getElementById('root')!).render(
