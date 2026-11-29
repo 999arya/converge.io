@@ -64,106 +64,128 @@ export const Splash = () => {
   );
 
   const handleStart = (e: MouseEvent<HTMLButtonElement>) => {
-    sounds.prepareBackgroundSound();
-    sounds.playSelect();
-    // @ts-expect-error The runtime supports omitting `entry`; the published type does not.
-    requestExpandedMode(e.nativeEvent);
+    try {
+      sounds.prepareBackgroundSound();
+      sounds.playSelect();
+    } catch {
+      // Audio playback restrictions on mobile must never block game launch
+    }
+
+    try {
+      requestExpandedMode(e.nativeEvent, 'game');
+    } catch (err) {
+      console.warn('requestExpandedMode with "game" failed, trying fallback:', err);
+      try {
+        // Fallback for runtimes that don't support custom entry parameter
+        // @ts-expect-error fallback call
+        requestExpandedMode(e.nativeEvent);
+      } catch {
+        // ignore fallback error
+      }
+    }
   };
 
   return (
     <div
-      className="flex flex-col min-h-screen bg-[#faf8f5] bg-pixel-grid p-3 sm:p-4 pb-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100"
+      className="flex flex-col h-full min-h-full bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 justify-between box-border overflow-hidden"
       style={{
         backgroundColor: theme === 'dark' ? '#0b1220' : '#faf8f5',
         color: theme === 'dark' ? '#e2e8f0' : '#090d16',
       }}
     >
-      <div className="mc-card bg-emerald-700 text-white p-3 flex items-center justify-between mb-2.5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-amber-400 text-zinc-950 border-2 border-zinc-950 shadow-[2px_2px_0_#090d16] flex items-center justify-center font-pixel text-xs font-black">
-            C
+      <div className="flex flex-col gap-2 shrink-0">
+        <div className="mc-card bg-emerald-700 text-white p-2.5 sm:p-3 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 bg-amber-400 text-zinc-950 border-2 border-zinc-950 shadow-[2px_2px_0_#090d16] flex items-center justify-center font-pixel text-xs font-black">
+              C
+            </div>
+            <div>
+              <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
+                CONVERGE
+              </h1>
+              <p className="text-[9px] font-mono text-emerald-100">DAILY REDDIT DISCOVERY QUEST</p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
-              CONVERGE
-            </h1>
-            <p className="text-[9px] font-mono text-emerald-100">DAILY REDDIT DISCOVERY QUEST</p>
+
+          <div className="flex items-center gap-1.5">
+            <span className="mc-badge bg-zinc-950 text-amber-300 text-[9px] px-2 py-1 uppercase font-pixel">
+              {puzzleDate}
+            </span>
+            <ThemeToggle />
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <span className="mc-badge bg-zinc-950 text-amber-300 text-[9px] px-2 py-1 uppercase font-pixel">
-            {puzzleDate}
-          </span>
-          <ThemeToggle />
-        </div>
-      </div>
-
-      <PixelPalmBanner
-        className="mc-card mb-2.5 aspect-[200/48] max-h-20 w-full"
-        dark={theme === 'dark'}
-      />
-
-      <div className="grid grid-cols-4 gap-1.5 mb-2.5 text-center">
-        <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
-          <p className="font-pixel text-[11px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥{streak}</p>
-        </div>
-        <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Stars</p>
-          <p className="font-pixel text-[11px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐{lifetimeStars}</p>
-        </div>
-        <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
-          <p className="font-pixel text-[11px] text-emerald-700 font-bold mt-0.5">
-            {totalCompleted}
-          </p>
-        </div>
-        <div className="mc-card bg-white p-1.5">
-          <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
-          <p className="font-pixel text-[8px] text-purple-800 dark:text-purple-300 font-bold mt-1 truncate">
-            {flairTier}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex-1" aria-hidden="true" />
-
-      <div className="mt-auto shrink-0 pt-3">
         <button
           type="button"
           onClick={handleStart}
-          className="w-full mc-btn mc-btn-gold py-3 px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold"
+          className="w-full text-left p-0 border-0 bg-transparent cursor-pointer block select-none touch-manipulation group"
+          aria-label="Start Game"
+        >
+          <PixelPalmBanner
+            className="mc-card aspect-[200/48] max-h-20 w-full cursor-pointer group-hover:brightness-105 group-active:scale-[0.99] transition-transform"
+            dark={theme === 'dark'}
+          />
+        </button>
+
+        <div className="grid grid-cols-4 gap-1.5 text-center">
+          <div className="mc-card bg-white p-1.5">
+            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
+            <p className="font-pixel text-[11px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥{streak}</p>
+          </div>
+          <div className="mc-card bg-white p-1.5">
+            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Stars</p>
+            <p className="font-pixel text-[11px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐{lifetimeStars}</p>
+          </div>
+          <div className="mc-card bg-white p-1.5">
+            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
+            <p className="font-pixel text-[11px] text-emerald-700 font-bold mt-0.5">
+              {totalCompleted}
+            </p>
+          </div>
+          <div className="mc-card bg-white p-1.5">
+            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
+            <p className="font-pixel text-[8px] text-purple-800 dark:text-purple-300 font-bold mt-1 truncate">
+              {flairTier}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="shrink-0 pt-2 pb-0">
+        <button
+          type="button"
+          onClick={handleStart}
+          className="w-full mc-btn mc-btn-gold py-3 px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[46px]"
         >
           <span>⚔️</span>
           <span>{isCompleted ? "VIEW TODAY'S RESULT" : 'START GAME'}</span>
           <span>➔</span>
         </button>
-      </div>
 
-      <footer className="mt-2 shrink-0 pb-1 flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
-        <button
-          type="button"
-          className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
-          onClick={() => {
-            sounds.playClick();
-            navigateTo('https://developers.reddit.com/docs');
-          }}
-        >
-          Devvit Docs
-        </button>
-        <span>·</span>
-        <button
-          type="button"
-          className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
-          onClick={() => {
-            sounds.playClick();
-            navigateTo('https://www.reddit.com/r/Devvit');
-          }}
-        >
-          r/Devvit
-        </button>
-      </footer>
+        <footer className="mt-2 shrink-0 pb-1 flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
+          <button
+            type="button"
+            className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
+            onClick={() => {
+              sounds.playClick();
+              navigateTo('https://developers.reddit.com/docs');
+            }}
+          >
+            Devvit Docs
+          </button>
+          <span>·</span>
+          <button
+            type="button"
+            className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
+            onClick={() => {
+              sounds.playClick();
+              navigateTo('https://www.reddit.com/r/Devvit');
+            }}
+          >
+            r/Devvit
+          </button>
+        </footer>
+      </div>
     </div>
   );
 };
