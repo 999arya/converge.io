@@ -5,15 +5,24 @@
 
 import './index.css';
 
-import { StrictMode, useEffect, useState, type MouseEvent } from 'react';
+import { StrictMode, Suspense, lazy, useEffect, useState, type MouseEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { navigateTo, requestExpandedMode } from '@devvit/web/client';
+import {
+  addWebViewModeListener,
+  getWebViewMode,
+  navigateTo,
+  removeWebViewModeListener,
+  requestExpandedMode,
+  type WebViewMode,
+} from '@devvit/web/client';
 import type { GetPuzzleResponse } from '../shared/api';
 import type { PublicGameSession } from '../shared/gameTypes';
 import { PixelPalmBanner } from './components/PixelArt';
 import { ThemeToggle } from './components/ThemeToggle';
 import { sounds } from './utils/sound';
 import { useTheme } from './utils/theme';
+
+const LazyGameApp = lazy(async () => ({ default: (await import('./components/GameApp')).GameApp }));
 
 export const Splash = () => {
   const theme = useTheme();
@@ -55,10 +64,6 @@ export const Splash = () => {
     };
   }, []);
 
-  useEffect(() => {
-    sounds.prepareBackgroundSound();
-  }, []);
-
   const isCompleted = Boolean(
     session?.completedAt || session?.stage === 'COMPLETED' || session?.score
   );
@@ -66,7 +71,9 @@ export const Splash = () => {
   const handleStart = (e: MouseEvent<HTMLButtonElement>) => {
     sounds.prepareBackgroundSound();
     sounds.playSelect();
-    requestExpandedMode(e.nativeEvent, 'game');
+    // Expand this same web view so the music element is never destroyed.
+    // @ts-expect-error The runtime supports omitting `entry`; the published type does not.
+    requestExpandedMode(e.nativeEvent);
   };
 
   return (
@@ -172,8 +179,50 @@ export const Splash = () => {
   );
 };
 
+const App = () => {
+  const [expanded, setExpanded] = useState(() => getWebViewMode() === 'expanded');
+
+  useEffect(() => {
+    sounds.prepareBackgroundSound();
+  }, []);
+
+  useEffect(() => {
+    const update = (mode: WebViewMode) => {
+      setExpanded(mode === 'expanded');
+      if (mode === 'expanded') {
+        sounds.startBackgroundSound();
+      }
+    };
+    const updateFromGlobal = () => update(getWebViewMode());
+
+    addWebViewModeListener(update);
+    window.addEventListener('focus', updateFromGlobal);
+
+    return () => {
+      removeWebViewModeListener(update);
+      window.removeEventListener('focus', updateFromGlobal);
+    };
+  }, []);
+
+  if (expanded) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#071426] font-pixel text-xs uppercase text-[#FFC247]">
+            Loading Converge...
+          </div>
+        }
+      >
+        <LazyGameApp />
+      </Suspense>
+    );
+  }
+
+  return <Splash />;
+};
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Splash />
+    <App />
   </StrictMode>
 );

@@ -1,16 +1,17 @@
 /**
  * Retro 8-bit Web Audio Sound Synthesizer
  * Plays crunchy Minecraft/retro arcade sound effects with 0 external asset loading.
- * A quiet chiptune bed stays alive for the whole play session and follows the mute toggle.
+ * The looping background music uses a real audio element so it can auto-start with
+ * the game view and keep playing for the whole session.
  */
 
 class SoundEffects {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
-  private ambientGain: GainNode | null = null;
+  private ambientAudio: HTMLAudioElement | null = null;
   private gestureListenersAttached = false;
   private keepAliveTimer: number | null = null;
-  private readonly ambientVolume = 0.045;
+  private readonly ambientVolume = 0.3;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -28,9 +29,6 @@ class SoundEffects {
 
     try {
       if (!this.ctx || this.ctx.state === 'closed') {
-        if (this.ctx?.state === 'closed') {
-          this.ambientGain = null;
-        }
         this.ctx = new window.AudioContext();
       }
 
@@ -47,77 +45,54 @@ class SoundEffects {
     }
   }
 
-  /** Every sound call also keeps the looping background bed running. */
   private getSoundContext(): AudioContext | null {
-    const ctx = this.getContext();
-    if (ctx) {
-      this.ensureAmbience(ctx);
-    }
-    return ctx;
+    return this.getContext();
   }
 
-  private ensureAmbience(ctx: AudioContext): void {
-    if (this.isMuted || this.ambientGain) return;
+  private getAmbientAudio(): HTMLAudioElement | null {
+    if (typeof document === 'undefined') return null;
+
+    if (!this.ambientAudio) {
+      const existing = document.getElementById('converge-ambient-audio');
+      if (existing instanceof HTMLAudioElement) {
+        this.ambientAudio = existing;
+      } else {
+        const audio = document.createElement('audio');
+        audio.id = 'converge-ambient-audio';
+        audio.src = '/ambience.wav';
+        audio.loop = true;
+        audio.preload = 'auto';
+        audio.setAttribute('playsinline', '');
+        document.body.appendChild(audio);
+        this.ambientAudio = audio;
+      }
+    }
+
+    this.ambientAudio.volume = this.isMuted ? 0 : this.ambientVolume;
+    return this.ambientAudio;
+  }
+
+  /** Starts the background music. Safe to call on mount or from a user gesture. */
+  public startBackgroundSound(): void {
+    const audio = this.getAmbientAudio();
+    if (!audio || this.isMuted || !audio.paused) return;
 
     try {
-      const gain = ctx.createGain();
-      gain.gain.value = this.ambientVolume;
-      gain.connect(ctx.destination);
-
-      const noteDurationSeconds = 0.5;
-      const notes = [
-        130.81, 164.81, 196, 164.81, 146.83, 174.61, 220, 174.61,
-        130.81, 164.81, 196, 246.94, 146.83, 174.61, 196, 174.61,
-      ];
-      const samplesPerNote = Math.floor(ctx.sampleRate * noteDurationSeconds);
-      const buffer = ctx.createBuffer(
-        1,
-        samplesPerNote * notes.length,
-        ctx.sampleRate
-      );
-      const samples = buffer.getChannelData(0);
-
-      for (let i = 0; i < samples.length; i += 1) {
-        const frequency = notes[Math.floor(i / samplesPerNote) % notes.length] ?? 130.81;
-        const localTime = (i % samplesPerNote) / ctx.sampleRate;
-        const attack = Math.min(1, localTime / 0.02);
-        const release = Math.min(1, (noteDurationSeconds - localTime) / 0.08);
-        const envelope = Math.max(0, Math.min(attack, release));
-        const fundamental = Math.sin(2 * Math.PI * frequency * localTime);
-        const harmonic = Math.sin(4 * Math.PI * frequency * localTime) * 0.18;
-        samples[i] = envelope * (fundamental + harmonic) * 0.5;
+      const playPromise = audio.play();
+      if (playPromise) {
+        void playPromise.catch(() => {
+          // Autoplay may still be blocked; the retries below handle that.
+        });
       }
-
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-      source.connect(gain);
-      source.start();
-
-      this.ambientGain = gain;
     } catch {
-      // Ambient audio is optional if Web Audio is unavailable.
-    }
-  }
-
-  /** Starts the background bed. Safe to call on mount or from a click handler. */
-  public startBackgroundSound(): void {
-    const ctx = this.getContext();
-    if (!ctx) return;
-
-    this.ensureAmbience(ctx);
-
-    if (!this.isMuted && this.ambientGain) {
-      const now = ctx.currentTime;
-      this.ambientGain.gain.cancelScheduledValues(now);
-      this.ambientGain.gain.setTargetAtTime(this.ambientVolume, now, 0.03);
+      // Audio is optional if the embedded browser blocks playback.
     }
   }
 
   /**
-   * Starts immediately when allowed and keeps the bed alive for the whole session.
-   * Reddit can suspend iframe audio between screens, so this re-arms it on every
-   * interaction and also checks periodically while the player is still present.
+   * Arms the background music for the full play session. The HTML audio element
+   * starts via autoplay when permitted; otherwise the first tap starts it, and
+   * the keep-alive loop restarts it if Reddit suspends the iframe.
    */
   public prepareBackgroundSound(): void {
     this.startBackgroundSound();
@@ -131,12 +106,11 @@ class SoundEffects {
     };
 
     const handleVisibility = () => {
-      if (document.hidden) {
-        if (this.ambientGain && this.ctx) {
-          const now = this.ctx.currentTime;
-          this.ambientGain.gain.cancelScheduledValues(now);
-          this.ambientGain.gain.setTargetAtTime(0, now, 0.05);
-        }
+      const audio = this.getAmbientAudio();
+      if (!audio) return;
+
+      if (document.hidden || this.isMuted) {
+        audio.pause();
         return;
       }
 
@@ -167,10 +141,12 @@ class SoundEffects {
       }
     }
 
-    if (this.ambientGain && this.ctx) {
-      const now = this.ctx.currentTime;
-      this.ambientGain.gain.cancelScheduledValues(now);
-      this.ambientGain.gain.setTargetAtTime(this.isMuted ? 0 : this.ambientVolume, now, 0.03);
+    const audio = this.getAmbientAudio();
+    if (audio) {
+      audio.volume = this.isMuted ? 0 : this.ambientVolume;
+      if (this.isMuted) {
+        audio.pause();
+      }
     }
 
     if (!this.isMuted) {
@@ -313,7 +289,6 @@ class SoundEffects {
     if (!ctx) return;
 
     try {
-      // Retro triumphant arpeggio
       const notes = [261.63, 329.63, 392, 523.25, 659.25, 783.99, 1046.5];
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
