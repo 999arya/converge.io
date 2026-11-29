@@ -31,13 +31,13 @@ const ArcadeLoader = () => (
       <p className="font-pixel text-lg tracking-[0.35em] text-[#FFC247] uppercase drop-shadow-[2px_2px_0_#050505]">
         Converge
       </p>
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-white/85">
+      <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-white">
         Loading today&apos;s quest
       </p>
       <div className="arcade-loader-track mt-6">
         <div className="arcade-loader-fill" />
       </div>
-      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/85">
+      <p className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
         Generating Reddit world...
       </p>
     </div>
@@ -335,7 +335,7 @@ const StageTwo = ({
           <span className="mc-badge bg-amber-400 text-zinc-950 text-[9px] px-1.5 py-0.5 font-bold uppercase">
             STAGE 2 OF 2
           </span>
-          <span className="font-pixel text-[9px] text-sky-100 uppercase">
+          <span className="font-pixel text-[9px] text-white font-semibold uppercase drop-shadow-[1px_1px_0_#075985]">
             Biomes answered: {answeredCount}/{questions.length}
           </span>
         </div>
@@ -343,7 +343,7 @@ const StageTwo = ({
         <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
           NAME THE SUBREDDIT
         </h2>
-        <p className="text-xs text-sky-100 font-mono mt-0.5">
+        <p className="text-xs text-white font-mono font-semibold mt-0.5 drop-shadow-[1px_1px_0_#075985]">
           Pick a home community for each post. You can change any answer until you reveal results.
         </p>
 

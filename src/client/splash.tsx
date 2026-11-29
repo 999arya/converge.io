@@ -33,12 +33,6 @@ export const Splash = ({ onStart }: SplashProps) => {
   const [flairTier, setFlairTier] = useState('Novice');
   const [username, setUsername] = useState<string | null>(null);
 
-  const puzzleDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
-
   useEffect(() => {
     let active = true;
 
@@ -115,14 +109,13 @@ export const Splash = ({ onStart }: SplashProps) => {
               <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
                 CONVERGE
               </h1>
-              <p className="text-[9px] font-mono text-emerald-100">DAILY REDDIT DISCOVERY QUEST</p>
+              <p className="text-[9px] font-mono text-white font-semibold drop-shadow-[1px_1px_0_#065f46]">
+                DAILY REDDIT DISCOVERY QUEST
+              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="mc-badge bg-zinc-950 text-amber-300 text-[9px] px-2 py-1 uppercase font-pixel">
-              {puzzleDate}
-            </span>
             <ThemeToggle />
           </div>
         </div>

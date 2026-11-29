@@ -4,7 +4,7 @@ import { sounds } from '../utils/sound';
 import { ThemeToggle } from './ThemeToggle';
 
 export const Header = () => {
-  const { streak, totalCompleted, flairTier, puzzle } = useGame();
+  const { streak, totalCompleted, flairTier } = useGame();
   const [muted, setMuted] = useState(() => sounds.getMuted());
   const [instructionsOpen, setInstructionsOpen] = useState(false);
 
@@ -35,18 +35,6 @@ export const Header = () => {
   const xp = getTierTarget(totalCompleted);
   const xpPercent = Math.min(100, Math.round((xp.current / xp.max) * 100));
 
-  const displayDate = puzzle?.date
-    ? new Date(puzzle.date + 'T00:00:00').toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      })
-    : new Date().toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      });
-
   return (
     <header className="sticky top-0 z-40 bg-white border-b-2 border-zinc-950 shadow-[0_3px_0_#090d16] px-3 sm:px-6 py-2.5">
       <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
@@ -59,9 +47,6 @@ export const Header = () => {
               <h1 className="font-pixel text-xs sm:text-sm tracking-wider text-zinc-950 dark:text-slate-100 uppercase select-none">
                 CONVERGE
               </h1>
-              <span className="hidden sm:inline-block mc-badge bg-zinc-900 text-amber-300 text-[8px] px-1.5 py-0.5 uppercase">
-                {displayDate}
-              </span>
             </div>
             <p className="text-[10px] font-mono text-zinc-900 dark:text-slate-100">
               DAILY REDDIT PUZZLE
