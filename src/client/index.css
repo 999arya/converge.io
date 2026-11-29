@@ -674,6 +674,23 @@ html.dark body {
   animation: palm-sway-right 7.5s ease-in-out infinite 0.7s;
 }
 
+/* Paired palms inside the scenery bar */
+@keyframes banner-tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+.banner-tree-sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: banner-tree-sway 5.5s ease-in-out infinite;
+}
+
 /* Pixel Cloud Drifting */
 @keyframes cloud-drift-1 {
   0% {

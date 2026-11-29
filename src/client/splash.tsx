@@ -99,7 +99,7 @@ export const Splash = ({ onStart }: SplashProps) => {
 
   return (
     <div
-      className="flex flex-col h-full min-h-full gap-2 bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 box-border overflow-hidden"
+      className="flex flex-col h-full min-h-screen gap-2 bg-[#faf8f5] bg-pixel-grid p-2.5 sm:p-4 text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 box-border overflow-hidden"
       style={{
         backgroundColor: theme === 'dark' ? '#0b1220' : '#faf8f5',
         color: theme === 'dark' ? '#e2e8f0' : '#090d16',

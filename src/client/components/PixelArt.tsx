@@ -112,16 +112,16 @@ const createBannerRandom = (seed: number): (() => number) => {
 
 const getBannerTrees = (width: number, seed: number): BannerTree[] => {
   const random = createBannerRandom(seed + Math.round(width * 7));
-  const count = Math.max(4, Math.min(14, Math.round(width / 46)));
+  const count = Math.max(2, Math.min(4, Math.round(width / 150)));
 
   return Array.from({ length: count }, (_, index) => {
     const slotWidth = width / count;
-    const jitter = Math.max(2, slotWidth - 40);
+    const jitter = Math.max(2, slotWidth - 52);
     const x = Math.round(index * slotWidth + random() * jitter);
 
     return {
-      x: Math.min(x, Math.max(0, width - 40)),
-      scale: 0.38 + random() * 0.11,
+      x: Math.min(x, Math.max(0, width - 52)),
+      scale: 0.36 + random() * 0.1,
       flip: random() > 0.5,
     };
   });
@@ -708,7 +708,17 @@ export const PixelPalmBanner = ({
               key={`${index}-${tree.x}`}
               transform={`translate(${tree.x}, 2) scale(${tree.scale})`}
             >
-              <PixelPalmTreeShape flip={tree.flip} />
+              <g
+                className="banner-tree-sway"
+                style={{ animationDelay: `${index * -0.7}s` }}
+              >
+                <g transform="rotate(-8 40 94)">
+                  <PixelPalmTreeShape />
+                </g>
+                <g transform="translate(28, 18) scale(0.8) rotate(9 40 94)">
+                  <PixelPalmTreeShape flip={tree.flip} />
+                </g>
+              </g>
             </g>
           ))}
         </g>
