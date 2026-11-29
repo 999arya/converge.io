@@ -34,6 +34,8 @@ export const applyTheme = (theme: Theme): void => {
   if (document.body) {
     document.body.classList.toggle('dark', theme === 'dark');
     document.body.classList.toggle('light', theme === 'light');
+    document.body.style.backgroundColor = theme === 'dark' ? '#0b1220' : '#faf8f5';
+    document.body.style.color = theme === 'dark' ? '#e2e8f0' : '#090d16';
   }
 };
 

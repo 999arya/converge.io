@@ -17,7 +17,13 @@ export const App = () => {
 
   return (
     <StrictMode>
-      <div className="relative flex flex-col min-h-screen bg-[#faf8f5] text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 overflow-x-hidden selection:bg-amber-300 selection:text-zinc-950">
+      <div
+        className="relative flex flex-col min-h-screen bg-[#faf8f5] text-zinc-900 dark:bg-[#0b1220] dark:text-slate-100 overflow-x-hidden selection:bg-amber-300 selection:text-zinc-950"
+        style={{
+          backgroundColor: theme === 'dark' ? '#0b1220' : '#faf8f5',
+          color: theme === 'dark' ? '#e2e8f0' : '#090d16',
+        }}
+      >
         {/* Animated Background Scenery: day birds or a calm night beach */}
         <PixelGameBackground dark={theme === 'dark'} />
 
