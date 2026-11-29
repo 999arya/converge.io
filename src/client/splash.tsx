@@ -60,6 +60,7 @@ export const Splash = () => {
   );
 
   const handleStart = (e: MouseEvent<HTMLButtonElement>) => {
+    sounds.prepareBackgroundSound();
     sounds.playSelect();
     requestExpandedMode(e.nativeEvent, 'game');
   };

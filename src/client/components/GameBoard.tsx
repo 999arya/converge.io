@@ -1,7 +1,7 @@
 /**
  * GameBoard Component - Light Mode Minecraft Boxy 2-Stage Gameplay
  * Features:
- * - Stage 1: 5-post selection, tactile 3D Hotbar inventory, Hint scroll, unlimited attempts.
+ * - Stage 1: 5-post selection, simple submit control, Hint scroll, unlimited attempts.
  * - Stage 2: Editable subreddit choices; answers can be changed until the final reveal.
  * - Results: 3D animated star score, connection reveal, community codex, share to clipboard.
  * - Optimized for full scrollability and light-theme contrast.
@@ -66,7 +66,6 @@ export const GameBoard = () => {
     selectedPostIds,
     stage1Feedback,
     togglePostSelection,
-    clearSelection,
     submitStage1,
     submitStage2,
     finalizeGame,
@@ -162,7 +161,7 @@ export const GameBoard = () => {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 pb-44 flex flex-col">
+    <div className="w-full max-w-5xl mx-auto p-3 sm:p-5 pb-28 flex flex-col">
       {/* Header Stage Banner */}
       <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -259,98 +258,23 @@ export const GameBoard = () => {
         })}
       </div>
 
-      {/* Bottom Floating Hotbar / Inventory System (Light Theme) */}
-      <aside
-        aria-label="Selection Hotbar"
-        className="fixed bottom-0 left-0 right-0 z-30 p-2.5 sm:p-3 bg-amber-50/95 backdrop-blur-md border-t-3 border-zinc-950 shadow-[0_-4px_0_#090d16] animate-hotbar-slide-up"
-      >
-          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            {/* 3 Hotbar Slots */}
-            <div className="flex items-center gap-2">
-              <span className="font-pixel text-[9px] text-zinc-800 dark:text-slate-200 uppercase hidden md:inline-block mr-1">
-                INVENTORY:
-              </span>
-
-              {[0, 1, 2].map((slotIdx) => {
-                const postId = selectedPostIds[slotIdx];
-                const slottedPost = postId
-                  ? puzzle.posts.find((p) => p.id === postId)
-                  : undefined;
-
-                return (
-                  <button
-                    key={slotIdx}
-                    type="button"
-                    onClick={() => {
-                      if (slottedPost) {
-                        sounds.playDeselect();
-                        togglePostSelection(slottedPost.id);
-                      }
-                    }}
-                    title={
-                      slottedPost
-                        ? `Click to remove: ${slottedPost.title}`
-                        : `Empty Slot #${slotIdx + 1}`
-                    }
-                    className={`mc-slot w-12 h-12 sm:w-14 sm:h-14 flex flex-col items-center justify-center p-1 cursor-pointer transition-transform hover:scale-105 ${
-                      slottedPost ? 'mc-slot-filled' : 'mc-slot-empty'
-                    }`}
-                  >
-                    {slottedPost ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-center overflow-hidden">
-                        <span className="font-pixel text-[10px] text-zinc-950 font-bold">
-                          #{slotIdx + 1}
-                        </span>
-                        <span className="text-[8px] font-mono text-zinc-900 dark:text-slate-100 font-bold truncate w-full px-0.5">
-                          {slottedPost.author}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="font-pixel text-[10px] text-zinc-700 dark:text-slate-300">
-                        {slotIdx + 1}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-
-              {selectedPostIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playDeselect();
-                    clearSelection();
-                  }}
-                  disabled={submitting}
-                  className="text-[10px] font-mono text-zinc-900 dark:text-slate-100 hover:text-zinc-950 dark:hover:text-slate-50 underline ml-2 font-bold cursor-pointer"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Submission CTA */}
-            <div className="w-full sm:w-auto flex items-center gap-2">
-              <button
-                type="button"
-                disabled={selectedPostIds.length !== 3 || submitting}
-                onClick={handleSubmit}
-                className={`w-full sm:w-auto mc-btn py-3 px-6 text-xs uppercase font-black tracking-wide ${
-                  selectedPostIds.length === 3 ? 'mc-btn-gold animate-pulse-gold' : 'mc-btn-slate'
-                }`}
-              >
-                <span>⚔️</span>
-                <span>
-                  {submitting
-                    ? 'Crafting...'
-                    : selectedPostIds.length === 3
-                      ? 'Submit Connection ➔'
-                      : `Select 3 Posts (${selectedPostIds.length}/3)`}
-                </span>
-              </button>
-            </div>
-          </div>
-      </aside>
+      {/* Simple submit control - no cream footer block */}
+      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center p-3 sm:p-4">
+        <button
+          type="button"
+          disabled={selectedPostIds.length !== 3 || submitting}
+          onClick={handleSubmit}
+          className={`pointer-events-auto mc-btn py-3 px-6 text-xs uppercase font-black tracking-wide ${
+            selectedPostIds.length === 3 ? 'mc-btn-gold animate-pulse-gold' : 'mc-btn-slate'
+          }`}
+        >
+          {submitting
+            ? 'Crafting...'
+            : selectedPostIds.length === 3
+              ? 'Submit Connection ➔'
+              : `Select 3 Posts (${selectedPostIds.length}/3)`}
+        </button>
+      </div>
     </div>
   );
 };

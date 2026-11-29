@@ -1,18 +1,22 @@
 /**
  * Retro 8-bit Web Audio Sound Synthesizer
  * Plays crunchy Minecraft/retro arcade sound effects with 0 external asset loading.
- * A quiet chiptune bed starts on the first click and follows the mute toggle.
+ * A quiet chiptune bed starts with the game and follows the mute toggle.
  */
 
 class SoundEffects {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
   private ambientGain: GainNode | null = null;
+  private gestureListenersAttached = false;
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('converge_sound_muted');
-      this.isMuted = stored === 'true';
+      try {
+        this.isMuted = localStorage.getItem('converge_sound_muted') === 'true';
+      } catch {
+        // Storage can be blocked inside an embedded webview.
+      }
     }
   }
 
@@ -26,7 +30,9 @@ class SoundEffects {
       }
 
       if (this.ctx.state === 'suspended') {
-        void this.ctx.resume();
+        void this.ctx.resume().catch(() => {
+          // Autoplay can be blocked until the next user gesture.
+        });
       }
 
       return this.ctx;
@@ -36,16 +42,16 @@ class SoundEffects {
     }
   }
 
-  /** Every sound call also starts the looping background bed after a user gesture. */
+  /** Every sound call also keeps the looping background bed running. */
   private getSoundContext(): AudioContext | null {
     const ctx = this.getContext();
     if (ctx) {
-      this.startAmbience(ctx);
+      this.ensureAmbience(ctx);
     }
     return ctx;
   }
 
-  private startAmbience(ctx: AudioContext): void {
+  private ensureAmbience(ctx: AudioContext): void {
     if (this.isMuted || this.ambientGain) return;
 
     try {
@@ -89,16 +95,56 @@ class SoundEffects {
     }
   }
 
+  /** Starts the background bed. Safe to call on mount or from a click handler. */
+  public startBackgroundSound(): void {
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    this.ensureAmbience(ctx);
+  }
+
+  /**
+   * Starts immediately when allowed, and retries on the first real interaction
+   * when the embedded browser blocks autoplay.
+   */
+  public prepareBackgroundSound(): void {
+    this.startBackgroundSound();
+
+    if (typeof window === 'undefined' || this.gestureListenersAttached) return;
+    this.gestureListenersAttached = true;
+
+    const resume = () => {
+      if (this.isMuted) return;
+
+      this.startBackgroundSound();
+      if (this.ctx?.state === 'running') {
+        window.removeEventListener('pointerdown', resume);
+        window.removeEventListener('keydown', resume);
+      }
+    };
+
+    window.addEventListener('pointerdown', resume, { passive: true });
+    window.addEventListener('keydown', resume);
+  }
+
   public toggleMute(): boolean {
     this.isMuted = !this.isMuted;
     if (typeof window !== 'undefined') {
-      localStorage.setItem('converge_sound_muted', this.isMuted.toString());
+      try {
+        localStorage.setItem('converge_sound_muted', this.isMuted.toString());
+      } catch {
+        // The mute state still applies for this session if storage is blocked.
+      }
     }
 
     if (this.ambientGain && this.ctx) {
       const now = this.ctx.currentTime;
       this.ambientGain.gain.cancelScheduledValues(now);
       this.ambientGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.022, now, 0.03);
+    }
+
+    if (!this.isMuted) {
+      this.startBackgroundSound();
     }
 
     return this.isMuted;

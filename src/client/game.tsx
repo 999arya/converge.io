@@ -5,15 +5,20 @@
 
 import './index.css';
 
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Header } from './components/Header';
 import { GameBoard } from './components/GameBoard';
 import { PixelGameBackground } from './components/PixelArt';
+import { sounds } from './utils/sound';
 import { useTheme } from './utils/theme';
 
 export const App = () => {
   const theme = useTheme();
+
+  useEffect(() => {
+    sounds.prepareBackgroundSound();
+  }, []);
 
   return (
     <StrictMode>
