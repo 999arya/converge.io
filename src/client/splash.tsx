@@ -78,10 +78,22 @@ export const Splash = ({ onStart }: SplashProps) => {
       // Audio playback restrictions on mobile must never block game launch
     }
 
-    // Expand the current web view instead of loading a separate game entry.
-    // This works on mobile and keeps the same audio element alive.
-    // @ts-expect-error The runtime supports omitting `entry`; the published type does not.
-    requestExpandedMode(e.nativeEvent);
+    // Some Reddit clients only honor the no-entry expansion, while others only
+    // open the dedicated `game` entrypoint when it is provided. Request both
+    // synchronously from the trusted click so either path can open the full game.
+    try {
+      // @ts-expect-error The runtime supports omitting `entry`; the published type does not.
+      requestExpandedMode(e.nativeEvent);
+    } catch (error) {
+      console.warn('Current web view expansion failed:', error);
+    }
+
+    try {
+      requestExpandedMode(e.nativeEvent, 'game');
+    } catch (error) {
+      console.warn('Dedicated game entry expansion failed:', error);
+    }
+
     onStart?.();
   };
 
