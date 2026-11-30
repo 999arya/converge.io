@@ -484,7 +484,7 @@ html.dark body {
     transform: translate(-50%, 0) rotateX(0deg);
   }
   100% {
-    transform: translate(-50%, -6px) rotateX(-72deg);
+    transform: translate(-50%, -10px) rotateX(-72deg);
   }
 }
 
@@ -519,7 +519,7 @@ html.dark body {
 }
 
 .treasure-chest {
-  perspective: 320px;
+  perspective: 420px;
   animation: treasure-chest-shake 0.6s steps(3) 0.05s both;
 }
 
@@ -537,7 +537,7 @@ html.dark body {
 
 .treasure-star {
   position: absolute;
-  bottom: 52px;
+  bottom: 80px;
   left: 50%;
   color: #fde047;
   font-weight: 900;
@@ -549,51 +549,51 @@ html.dark body {
 }
 
 .treasure-star-1 {
-  --star-x: -58px;
-  --star-y: -78px;
+  --star-x: -110px;
+  --star-y: -58px;
   --star-rot: -35deg;
   animation-delay: 0.5s;
-  font-size: 26px;
+  font-size: 32px;
 }
 
 .treasure-star-2 {
-  --star-x: -30px;
-  --star-y: -96px;
+  --star-x: -58px;
+  --star-y: -74px;
   --star-rot: 20deg;
   animation-delay: 0.62s;
-  font-size: 22px;
-}
-
-.treasure-star-3 {
-  --star-x: 2px;
-  --star-y: -108px;
-  --star-rot: -15deg;
-  animation-delay: 0.7s;
-  font-size: 30px;
-}
-
-.treasure-star-4 {
-  --star-x: 34px;
-  --star-y: -92px;
-  --star-rot: 32deg;
-  animation-delay: 0.78s;
-  font-size: 22px;
-}
-
-.treasure-star-5 {
-  --star-x: 60px;
-  --star-y: -72px;
-  --star-rot: -25deg;
-  animation-delay: 0.86s;
   font-size: 26px;
 }
 
+.treasure-star-3 {
+  --star-x: 4px;
+  --star-y: -84px;
+  --star-rot: -15deg;
+  animation-delay: 0.7s;
+  font-size: 36px;
+}
+
+.treasure-star-4 {
+  --star-x: 66px;
+  --star-y: -70px;
+  --star-rot: 32deg;
+  animation-delay: 0.78s;
+  font-size: 26px;
+}
+
+.treasure-star-5 {
+  --star-x: 118px;
+  --star-y: -54px;
+  --star-rot: -25deg;
+  animation-delay: 0.86s;
+  font-size: 30px;
+}
+
 .treasure-star-6 {
-  --star-x: 12px;
-  --star-y: -64px;
+  --star-x: 24px;
+  --star-y: -48px;
   --star-rot: 45deg;
   animation-delay: 0.94s;
-  font-size: 18px;
+  font-size: 22px;
 }
 
 @keyframes block-float {
