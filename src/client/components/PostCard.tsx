@@ -101,7 +101,7 @@ export const PostCard = ({
               <span className="truncate max-w-[120px] font-semibold">u/{post.author}</span>
             </div>
 
-            <span className="mc-badge bg-amber-100 text-amber-900 dark:text-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+            <span className="mc-badge bg-orange-100 dark:bg-orange-950/70 text-orange-900 dark:text-orange-200 border-orange-600/40 px-1.5 py-0.5 font-mono text-[10px] font-bold">
               ↑ {post.score.toLocaleString()}
             </span>
           </div>
@@ -135,24 +135,30 @@ export const PostCard = ({
           )}
         </div>
 
-        <div className="mt-3 pt-2.5 border-t border-zinc-200 flex items-center justify-between">
+        <div className="mt-3 pt-2.5 border-t border-zinc-200 dark:border-slate-700 flex items-center justify-between">
           <button
             type="button"
             onClick={openOriginal}
-            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-[11px] font-bold text-zinc-900 dark:text-slate-100 hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer transition-colors"
+            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-[11px] font-bold text-zinc-700 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer transition-colors"
           >
             <span>Original Post</span>
             <span>↗</span>
           </button>
 
-          <span className="font-mono text-[11px] font-bold text-zinc-900 dark:text-slate-100">
-            {selected ? 'SELECTED' : 'TAP TO SELECT'}
+          <span
+            className={`font-mono text-[11px] font-bold ${
+              selected
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-zinc-600 dark:text-slate-400'
+            }`}
+          >
+            {selected ? '✓ SELECTED' : 'TAP TO SELECT'}
           </span>
         </div>
       </div>
 
       {selected && (
-        <div className="absolute top-2 right-2 mc-badge bg-emerald-600 text-white px-2 py-1 font-mono text-[11px] font-bold animate-star-pop shadow-[2px_2px_0_#090d16]">
+        <div className="absolute top-2 right-2 mc-badge bg-emerald-600 text-white px-2 py-1 font-mono text-[11px] font-bold animate-star-pop shadow-[2px_2px_0_#090d16] border border-emerald-400">
           ✓ #{selectionNumber ?? '1'}
         </div>
       )}

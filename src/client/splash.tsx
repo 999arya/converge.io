@@ -110,11 +110,16 @@ export const Splash = ({ onStart }: SplashProps) => {
               C
             </div>
             <div>
-              <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
-                CONVERGE
-              </h1>
-              <p className="mc-readable-on-color font-mono text-[11px] font-bold uppercase">
-                DAILY REDDIT DISCOVERY QUEST
+              <div className="flex items-center gap-1.5">
+                <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
+                  CONVERGE
+                </h1>
+                <span className="mc-badge bg-amber-400 text-zinc-950 px-1 py-0.2 font-mono text-[9px] font-black uppercase">
+                  DAILY
+                </span>
+              </div>
+              <p className="mc-readable-on-color font-mono text-[10px] sm:text-[11px] font-bold uppercase">
+                REDDIT CONNECTION QUEST
               </p>
             </div>
           </div>
@@ -127,70 +132,88 @@ export const Splash = ({ onStart }: SplashProps) => {
         <button
           type="button"
           onClick={handleStart}
-          className="w-full text-left p-0 border-0 bg-transparent cursor-pointer block select-none touch-manipulation group"
+          className="w-full text-left p-0 border-0 bg-transparent cursor-pointer block select-none touch-manipulation group relative"
           aria-label="Start Game"
         >
           <PixelPalmBanner
-            className="mc-card aspect-[200/48] max-h-20 w-full cursor-pointer group-hover:brightness-105 group-active:scale-[0.99] transition-transform"
+            className="mc-card aspect-[200/48] max-h-20 w-full cursor-pointer group-hover:brightness-105 group-active:scale-[0.99] transition-all"
             dark={theme === 'dark'}
           />
+          <div className="absolute bottom-2 right-2.5 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
+            <span className="mc-badge bg-zinc-950/85 text-amber-300 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold border border-amber-400/50 shadow-sm backdrop-blur-xs">
+              ⚔️ TAP TO PLAY
+            </span>
+          </div>
         </button>
 
         <div className="grid grid-cols-4 gap-1.5 text-center">
-          <div className="mc-card bg-white p-1.5">
-            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
-            <p className="font-mono text-[12px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥{streak}</p>
+          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+            <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Streak</p>
+            <p className="font-mono text-[12px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥 {streak}</p>
           </div>
-          <div className="mc-card bg-white p-1.5">
-            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Stars</p>
-            <p className="font-mono text-[12px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐{lifetimeStars}</p>
+          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+            <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Stars</p>
+            <p className="font-mono text-[12px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐ {lifetimeStars}</p>
           </div>
-          <div className="mc-card bg-white p-1.5">
-            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
-            <p className="font-mono text-[12px] text-emerald-700 font-bold mt-0.5">
-              {totalCompleted}
+          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+            <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Solved</p>
+            <p className="font-mono text-[12px] text-emerald-700 dark:text-emerald-300 font-bold mt-0.5">
+              🏆 {totalCompleted}
             </p>
           </div>
-          <div className="mc-card bg-white p-1.5">
-            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
-            <p className="font-mono text-[10px] sm:text-[11px] text-purple-800 dark:text-purple-300 font-bold mt-1 truncate">
-              {flairTier}
+          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+            <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Tier</p>
+            <p className="font-mono text-[10px] sm:text-[11px] text-purple-700 dark:text-purple-300 font-bold mt-0.5 truncate">
+              🛡️ {flairTier}
             </p>
           </div>
         </div>
       </div>
 
       <div className="flex min-h-0 flex-1 items-center justify-center px-1 py-2">
-        <div className="mc-card flex w-full flex-col items-center justify-center gap-1 bg-white px-3 py-2 text-center">
-          <p
-            className="font-mono text-[12px] font-semibold leading-snug text-zinc-800 dark:text-slate-200 sm:text-[13px]"
-            title={getWelcomeMessage(username)}
-          >
-            Hey{' '}
-            <span
-              className="font-bold"
-              style={{ color: theme === 'dark' ? '#6ee7b7' : '#065f46' }}
-            >
-              {getWelcomeName(username)}
-            </span>{' '}
-            — ready to make it spotless?
-          </p>
-
-          {avatarUrl && !avatarFailed ? (
-            <img
-              src={avatarUrl}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              draggable={false}
-              onError={() => setAvatarFailed(true)}
-              className="h-14 w-14 rounded-full object-cover sm:h-16 sm:w-16"
-            />
-          ) : (
-            <span aria-hidden="true" className="text-3xl leading-none sm:text-4xl">
-              👤
+        <div className="mc-card flex w-full flex-col items-center justify-center gap-2 bg-white dark:bg-[#16233a] px-3.5 py-3 text-center border-2 border-zinc-950 shadow-[3px_3px_0_#090d16]">
+          <div className="flex items-center gap-2">
+            <span className="mc-badge bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border-amber-700/40 px-2 py-0.5 font-mono text-[9px] font-bold uppercase">
+              📜 Explorer ID
             </span>
-          )}
+            <span className="font-mono text-[11px] text-zinc-500 dark:text-slate-400">·</span>
+            <span className="font-mono text-[11px] text-purple-700 dark:text-purple-300 font-bold">
+              {flairTier}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {avatarUrl && !avatarFailed ? (
+              <img
+                src={avatarUrl}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                draggable={false}
+                onError={() => setAvatarFailed(true)}
+                className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border-2 border-zinc-950 shadow-[2px_2px_0_#090d16]"
+              />
+            ) : (
+              <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-amber-400 border-2 border-zinc-950 shadow-[2px_2px_0_#090d16] flex items-center justify-center text-2xl">
+                👤
+              </div>
+            )}
+
+            <div className="text-left">
+              <p
+                className="font-mono text-[13px] sm:text-[14px] font-bold text-zinc-900 dark:text-slate-100 leading-tight"
+                title={getWelcomeMessage(username)}
+              >
+                u/
+                <span style={{ color: theme === 'dark' ? '#6ee7b7' : '#065f46' }}>
+                  {getWelcomeName(username)}
+                </span>
+              </p>
+              <p className="font-mono text-[11px] text-zinc-600 dark:text-slate-300 mt-0.5">
+                Ready for today&apos;s connection quest?
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -198,14 +221,14 @@ export const Splash = ({ onStart }: SplashProps) => {
         <button
           type="button"
           onClick={handleStart}
-          className="w-full mc-btn mc-btn-gold py-3 px-4 font-mono text-[12px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[48px]"
+          className="w-full mc-btn mc-btn-gold py-3 px-4 font-mono text-[12px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-btn-glint select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[48px]"
         >
           <span>⚔️</span>
-          <span>{isCompleted ? "VIEW TODAY'S RESULT" : 'START GAME'}</span>
+          <span>{isCompleted ? "VIEW TODAY'S RESULT" : 'START QUEST'}</span>
           <span>➔</span>
         </button>
 
-        <div className="flex items-center justify-center gap-3 font-mono text-[11px] font-bold text-zinc-900 dark:text-slate-100">
+        <div className="flex items-center justify-center gap-3 font-mono text-[11px] font-bold text-zinc-700 dark:text-slate-300">
           <button
             type="button"
             className="inline-flex min-h-[40px] items-center hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"

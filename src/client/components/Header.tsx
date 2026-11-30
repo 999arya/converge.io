@@ -127,54 +127,81 @@ export const Header = () => {
 
       {instructionsOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
           onClick={closeInstructions}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="converge-how-to-play-title"
-            className="mc-card w-full max-w-md bg-white dark:bg-[#16233a] p-4 sm:p-5 text-zinc-900 dark:text-slate-100"
+            className="mc-card w-full max-w-md bg-white dark:bg-[#16233a] p-4 sm:p-5 text-zinc-900 dark:text-slate-100 border-3 border-zinc-950 shadow-[6px_6px_0_#090d16]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <h2
-                id="converge-how-to-play-title"
-                className="font-pixel text-xs sm:text-sm uppercase tracking-wide"
-              >
-                How to Play
-              </h2>
+            <div className="flex items-center justify-between gap-3 mb-4 pb-2 border-b-2 border-zinc-200 dark:border-slate-700">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">📜</span>
+                <h2
+                  id="converge-how-to-play-title"
+                  className="font-pixel text-xs sm:text-sm uppercase tracking-wide text-amber-800 dark:text-amber-300"
+                >
+                  Expedition Rules
+                </h2>
+              </div>
               <button
                 ref={instructionsCloseRef}
                 type="button"
                 onClick={closeInstructions}
-                className="mc-btn mc-btn-slate min-h-[40px] min-w-[40px] font-mono text-sm font-bold p-0"
+                className="mc-btn mc-btn-slate min-h-[36px] min-w-[36px] font-mono text-sm font-bold p-0"
                 aria-label="Close instructions"
               >
                 ✕
               </button>
             </div>
 
-            <ol className="list-decimal list-inside space-y-2 text-xs sm:text-sm font-body leading-relaxed">
-              <li>
-                <strong>Stage 1:</strong> Pick the 3 posts that share a hidden theme. The other 2
-                are distractors. You have unlimited tries.
-              </li>
-              <li>
-                <strong>Stage 2:</strong> Match each connected post to its home subreddit. Answers
-                stay editable until you reveal the results.
-              </li>
-              <li>
-                <strong>Results:</strong> Earn stars, keep your daily streak, and share your score.
-              </li>
-            </ol>
+            <div className="space-y-3">
+              <div className="mc-slot p-2.5 flex items-start gap-3 bg-zinc-50 dark:bg-slate-900/60">
+                <span className="mc-badge bg-amber-400 text-zinc-950 px-2 py-0.5 font-mono text-xs font-black shrink-0">
+                  1
+                </span>
+                <div className="text-xs sm:text-[13px] font-body leading-relaxed">
+                  <strong className="font-mono text-zinc-950 dark:text-amber-300 uppercase block mb-0.5">
+                    🧩 Uncover The Link
+                  </strong>
+                  Find the 3 posts sharing a hidden theme. 2 posts are distractors. Unlimited attempts!
+                </div>
+              </div>
+
+              <div className="mc-slot p-2.5 flex items-start gap-3 bg-zinc-50 dark:bg-slate-900/60">
+                <span className="mc-badge bg-sky-500 text-white px-2 py-0.5 font-mono text-xs font-black shrink-0">
+                  2
+                </span>
+                <div className="text-xs sm:text-[13px] font-body leading-relaxed">
+                  <strong className="font-mono text-zinc-950 dark:text-sky-300 uppercase block mb-0.5">
+                    🔍 Name The Biome
+                  </strong>
+                  Match each discovered post to its home subreddit community.
+                </div>
+              </div>
+
+              <div className="mc-slot p-2.5 flex items-start gap-3 bg-zinc-50 dark:bg-slate-900/60">
+                <span className="mc-badge bg-emerald-600 text-white px-2 py-0.5 font-mono text-xs font-black shrink-0">
+                  3
+                </span>
+                <div className="text-xs sm:text-[13px] font-body leading-relaxed">
+                  <strong className="font-mono text-zinc-950 dark:text-emerald-300 uppercase block mb-0.5">
+                    ⭐ Claim Your Stars
+                  </strong>
+                  Earn up to 3 stars based on speed and accuracy. Grow your daily streak and tier!
+                </div>
+              </div>
+            </div>
 
             <button
               type="button"
               onClick={closeInstructions}
-              className="mc-btn mc-btn-gold w-full mt-4 min-h-[44px] py-2.5 font-mono text-[12px] font-bold uppercase"
+              className="mc-btn mc-btn-gold w-full mt-4 min-h-[44px] py-2.5 font-mono text-[12px] font-bold uppercase tracking-wider animate-btn-glint"
             >
-              Got it
+              Ready For The Quest! ➔
             </button>
           </div>
         </div>

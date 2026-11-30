@@ -1142,3 +1142,64 @@ html[data-theme='dark'] [class*="text-red-600"] {
 html[data-theme='dark'] .night-scenery {
   filter: brightness(0.5) saturate(0.65) !important;
 }
+
+/* Polished Micro-Interactions & RPG Elements */
+.parchment-scroll {
+  background: linear-gradient(135deg, #fef9ed 0%, #faecd5 50%, #f6e0ba 100%);
+  border: 3px solid #854d0e;
+  box-shadow: 4px 4px 0 #451a03, inset 0 0 16px rgba(180, 83, 9, 0.15);
+  position: relative;
+}
+
+.dark .parchment-scroll {
+  background: linear-gradient(135deg, #2a1f14 0%, #362414 50%, #22150a 100%);
+  border-color: #d97706;
+  box-shadow: 4px 4px 0 #090d16, inset 0 0 16px rgba(217, 119, 6, 0.2);
+}
+
+@keyframes btn-glint {
+  0% {
+    transform: translateX(-100%) skewX(-20deg);
+  }
+  20%, 100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.animate-btn-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-btn-glint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: btn-glint 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.95;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.8s ease-in-out infinite;
+}
+

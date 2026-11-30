@@ -514,14 +514,14 @@ export const GameBoard = () => {
         />
 
         {hintOpen && puzzle.connection.hint && (
-          <div className="mc-card bg-amber-100 border-amber-600 p-3.5 mb-4 animate-drawer-drop">
-            <div className="flex items-center gap-2 mb-1 text-amber-900 dark:text-amber-100">
-              <span className="text-base">📜</span>
-              <span className="font-mono text-[11px] font-bold uppercase">
-                The Alchemist&apos;s Clue
+          <div className="mc-card parchment-scroll p-4 mb-4 animate-drawer-drop">
+            <div className="flex items-center gap-2 mb-1.5 text-amber-900 dark:text-amber-200">
+              <span className="text-xl">📜</span>
+              <span className="font-mono text-xs font-black uppercase tracking-wider">
+                The Alchemist&apos;s Secret Clue
               </span>
             </div>
-            <p className="text-[13px] sm:text-sm font-mono text-amber-950 dark:text-amber-100 italic">
+            <p className="text-[13px] sm:text-sm font-mono text-amber-950 dark:text-amber-100 font-semibold italic pl-6 border-l-2 border-amber-700/40">
               “{puzzle.connection.hint}”
             </p>
           </div>
@@ -543,6 +543,36 @@ export const GameBoard = () => {
               />
             );
           })}
+        </div>
+
+        {/* Floating live selection status dock */}
+        <div className="sticky bottom-4 z-30 mx-auto w-full max-w-md px-2">
+          <div className="mc-card bg-zinc-950/90 text-amber-300 backdrop-blur-md px-4 py-2.5 flex items-center justify-between border-2 border-amber-400/80 shadow-[0_4px_12px_rgba(0,0,0,0.5)] rounded-sm">
+            <div className="flex items-center gap-2.5">
+              <span className="font-pixel text-xs text-amber-400">
+                {selectedPostIds.length}/3
+              </span>
+              <span className="font-mono text-xs font-bold text-slate-100">
+                {selectedPostIds.length === 3
+                  ? 'Checking connection... ⏳'
+                  : selectedPostIds.length === 2
+                    ? 'Pick 1 more connected post'
+                    : selectedPostIds.length === 1
+                      ? 'Pick 2 more connected posts'
+                      : 'Select 3 connected posts'}
+              </span>
+            </div>
+            {selectedPostIds.length > 0 && (
+              <button
+                type="button"
+                onClick={clearSelection}
+                disabled={submitting || feedbackOpen}
+                className="mc-btn mc-btn-slate text-[10px] font-mono font-bold px-2 py-1 min-h-[28px] uppercase cursor-pointer"
+              >
+                Reset
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -664,8 +694,14 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
           return (
             <div key={question.postId} className="mc-card bg-white p-4 sm:p-6 touch-pan-y">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="mc-badge bg-zinc-900 text-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
-                  Artifact #{index + 1}
+                <span
+                  className={`mc-badge px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                    answer
+                      ? 'bg-emerald-600 text-white border-emerald-400'
+                      : 'bg-zinc-900 text-amber-300'
+                  }`}
+                >
+                  {answer ? `✓ Relic #${index + 1} Identified` : `Relic #${index + 1}`}
                 </span>
                 {post && (
                   <span className="text-[11px] font-mono text-zinc-900 dark:text-slate-100 font-bold">
@@ -690,13 +726,13 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
                       disabled={locked}
                       aria-pressed={isSelected}
                       onClick={() => void onSubmit(question.postId, option)}
-                      className={`mc-btn min-h-[48px] py-3.5 px-3 text-center font-mono text-[11px] font-bold uppercase tracking-wide transition-colors select-none touch-manipulation active:scale-[0.98] sm:text-xs ${
+                      className={`mc-btn min-h-[48px] py-3.5 px-3 text-center font-mono text-[11px] font-bold uppercase tracking-wide transition-all select-none touch-manipulation active:scale-[0.98] sm:text-xs ${
                         isSelected
-                          ? 'mc-btn-gold'
+                          ? 'mc-btn-gold shadow-[0_0_8px_rgba(251,191,36,0.5)]'
                           : 'mc-btn-slate hover:bg-amber-400 hover:text-zinc-950'
                       }`}
                     >
-                      {formatSubreddit(option)}
+                      {isSelected ? '✓ ' : ''}{formatSubreddit(option)}
                     </button>
                   );
                 })}
@@ -802,9 +838,9 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
           <button
             type="button"
             onClick={handleShare}
-            className="mc-btn mc-btn-dark min-h-[44px] py-2.5 px-5 font-mono text-[11px] font-bold uppercase sm:text-xs"
+            className="mc-btn mc-btn-dark min-h-[44px] py-2.5 px-6 font-mono text-[11px] font-bold uppercase sm:text-xs animate-btn-glint shadow-[0_4px_0_#090d16]"
           >
-            <span>📋</span>
+            <span>{copied ? '✓' : '📋'}</span>
             <span>{copied ? 'Copied to Clipboard!' : 'Share Quest Result'}</span>
           </button>
         </div>
@@ -816,31 +852,31 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
       />
 
       <div className="grid grid-cols-4 gap-2 mb-4 text-center">
-        <div className="mc-card bg-white p-2.5">
-          <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
+        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+          <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Streak</p>
           <p className="font-mono text-[12px] text-amber-800 dark:text-amber-300 font-bold mt-1">🔥 {score.streak}</p>
         </div>
-        <div className="mc-card bg-white p-2.5">
-          <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Total Stars</p>
+        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+          <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Total Stars</p>
           <p className="font-mono text-[12px] text-amber-700 dark:text-amber-300 font-bold mt-1">⭐ {score.lifetimeStars}</p>
         </div>
-        <div className="mc-card bg-white p-2.5">
-          <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
+        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+          <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Solved</p>
           <p className="font-mono text-[12px] text-emerald-700 dark:text-emerald-300 font-bold mt-1">
-            {score.totalCompleted}
+            🏆 {score.totalCompleted}
           </p>
         </div>
-        <div className="mc-card bg-white p-2.5">
-          <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
+        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+          <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Tier</p>
           <p className="font-mono text-[10px] sm:text-[11px] text-purple-700 dark:text-purple-300 font-bold mt-1 truncate">
-            {score.flairTier}
+            🛡️ {score.flairTier}
           </p>
         </div>
       </div>
 
       <p className="mb-4 text-center text-[12px] font-mono font-bold text-zinc-900 dark:text-slate-100">
         Next daily quest in{' '}
-        <span className="text-amber-800 dark:text-amber-300">{nextQuestIn}</span>
+        <span className="text-amber-800 dark:text-amber-300 font-black">{nextQuestIn}</span>
       </p>
 
       <div className="flex gap-2 mb-4">
@@ -850,7 +886,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
             sounds.playClick();
             setActiveTab('reveal');
           }}
-          className={`flex-1 mc-btn min-h-[40px] py-2 font-mono text-[11px] font-bold uppercase sm:text-xs ${
+          className={`flex-1 mc-btn min-h-[40px] py-2 font-mono text-[11px] font-bold uppercase sm:text-xs transition-colors ${
             activeTab === 'reveal' ? 'mc-btn-gold' : 'mc-btn-slate'
           }`}
         >
@@ -862,7 +898,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
             sounds.playClick();
             setActiveTab('codex');
           }}
-          className={`flex-1 mc-btn min-h-[40px] py-2 font-mono text-[11px] font-bold uppercase sm:text-xs ${
+          className={`flex-1 mc-btn min-h-[40px] py-2 font-mono text-[11px] font-bold uppercase sm:text-xs transition-colors ${
             activeTab === 'codex' ? 'mc-btn-gold' : 'mc-btn-slate'
           }`}
         >
@@ -872,17 +908,17 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
 
       {activeTab === 'reveal' ? (
         <div className="space-y-4">
-          <div className="mc-card bg-amber-50 border-amber-600 p-4">
-            <span className="mc-badge bg-amber-500 text-zinc-950 px-2 py-0.5 font-mono text-[10px] font-bold uppercase mb-2">
-              THE HIDDEN THEME
+          <div className="mc-card parchment-scroll p-4 sm:p-5">
+            <span className="mc-badge bg-amber-500 text-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black uppercase mb-2 shadow-xs">
+              📜 THE HIDDEN THEME
             </span>
-            <h3 className="font-pixel text-sm sm:text-base text-zinc-950 dark:text-slate-100 mt-1 uppercase">
+            <h3 className="font-pixel text-sm sm:text-base text-zinc-950 dark:text-amber-200 mt-1 uppercase">
               {puzzle.connection.theme}
             </h3>
-            <h4 className="mt-3 font-mono text-[11px] font-bold uppercase text-amber-800 dark:text-amber-300">
+            <h4 className="mt-3 font-mono text-[11px] font-bold uppercase text-amber-900 dark:text-amber-300">
               Why these three connect
             </h4>
-            <p className="text-[13px] sm:text-sm font-mono text-zinc-800 dark:text-slate-200 mt-1 leading-relaxed">
+            <p className="text-[13px] sm:text-sm font-mono text-amber-950 dark:text-slate-100 mt-1 leading-relaxed font-medium">
               {puzzle.connection.explanation}
             </p>
           </div>
