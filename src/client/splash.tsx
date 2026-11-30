@@ -161,26 +161,7 @@ export const Splash = ({ onStart }: SplashProps) => {
       </div>
 
       <div className="flex min-h-0 flex-1 items-center justify-center px-1 py-2">
-        <div className="mc-card flex w-full items-center justify-center gap-2.5 bg-white px-3 py-2 text-center">
-          {avatarUrl && !avatarFailed ? (
-            <img
-              src={avatarUrl}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              draggable={false}
-              onError={() => setAvatarFailed(true)}
-              className="h-8 w-8 shrink-0 rounded-full border-2 border-zinc-950 bg-amber-100 object-cover shadow-[2px_2px_0_#090d16] sm:h-9 sm:w-9"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-100 font-pixel text-[11px] text-zinc-950 shadow-[2px_2px_0_#090d16] sm:h-9 sm:w-9"
-            >
-              👤
-            </span>
-          )}
-
+        <div className="mc-card flex w-full flex-col items-center justify-center gap-1 bg-white px-3 py-2 text-center">
           <p
             className="font-mono text-[12px] font-semibold leading-snug text-zinc-800 dark:text-slate-200 sm:text-[13px]"
             title={getWelcomeMessage(username)}
@@ -194,6 +175,22 @@ export const Splash = ({ onStart }: SplashProps) => {
             </span>{' '}
             — ready to make it spotless?
           </p>
+
+          {avatarUrl && !avatarFailed ? (
+            <img
+              src={avatarUrl}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              draggable={false}
+              onError={() => setAvatarFailed(true)}
+              className="h-14 w-14 rounded-full object-cover sm:h-16 sm:w-16"
+            />
+          ) : (
+            <span aria-hidden="true" className="text-3xl leading-none sm:text-4xl">
+              👤
+            </span>
+          )}
         </div>
       </div>
 
