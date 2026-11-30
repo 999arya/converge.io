@@ -789,7 +789,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
     const connStatus = score.connectionSolved ? '🟩 Solved' : '🟥 Missed';
 
     const shareText = [
-      `🧩 CONVERGE #${puzzle.date}`,
+      `🧩 CONVERGE DAILY QUEST`,
       `Connection: ${connStatus}`,
       `Stars: ${starEmoji} (${score.starsEarned}/3)`,
       `Time: ⏱ ${formatDuration(score.elapsedMs ?? 0)}`,

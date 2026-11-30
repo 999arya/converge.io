@@ -32,6 +32,8 @@ const KEYS = {
   LAST_COMPLETED: 'lastCompleted:',
   TOTAL_COMPLETED: 'totalCompleted:',
   LIFETIME_STARS: 'lifetimeStars:',
+  USER_PUZZLE: 'userPuzzle:',
+  USER_SEEN_PUZZLES: 'userSeenPuzzles:',
 } as const;
 
 const DEFAULT_PUZZLES: Puzzle[] = [
@@ -1084,6 +1086,12 @@ export function toPublicSession(session: GameSession): PublicGameSession {
   };
 }
 
+function getPuzzleTemplate(puzzleId: string): Puzzle | undefined {
+  const exactMatch = PUZZLE_BANK.find((puzzle) => puzzle.id === puzzleId);
+  if (exactMatch) return exactMatch;
+  return PUZZLE_BANK[getDailyPuzzleIndex(puzzleId, PUZZLE_BANK.length)];
+}
+
 export async function getPuzzle(puzzleId?: string): Promise<Puzzle | null> {
   await ensurePuzzlesSeeded();
 
@@ -1091,17 +1099,17 @@ export async function getPuzzle(puzzleId?: string): Promise<Puzzle | null> {
   const data = await redis.get(`${KEYS.PUZZLE}${requestedId}`);
   if (data) return parsePuzzle(data);
 
-  const template = PUZZLE_BANK[getDailyPuzzleIndex(requestedId, PUZZLE_BANK.length)];
+  const template = getPuzzleTemplate(requestedId);
   if (!template) return null;
 
-  const dailyPuzzle: Puzzle = {
+  const resolvedPuzzle: Puzzle = {
     ...template,
     id: requestedId,
-    date: requestedId,
+    date: template.date,
   };
 
   try {
-    const enrichedPuzzle = await enrichPuzzleWithRealPosts(dailyPuzzle);
+    const enrichedPuzzle = await enrichPuzzleWithRealPosts(resolvedPuzzle);
     const shuffledPuzzle: Puzzle = {
       ...enrichedPuzzle,
       posts: shuffleWithSeed(enrichedPuzzle.posts, requestedId),
@@ -1111,10 +1119,104 @@ export async function getPuzzle(puzzleId?: string): Promise<Puzzle | null> {
   } catch (error) {
     console.warn(`Could not enrich puzzle ${requestedId}:`, error);
     return {
-      ...dailyPuzzle,
-      posts: shuffleWithSeed(dailyPuzzle.posts, requestedId),
+      ...resolvedPuzzle,
+      posts: shuffleWithSeed(resolvedPuzzle.posts, requestedId),
     };
   }
+}
+
+function getDateKeyFromTimestamp(timestamp: number): string {
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+async function getSeenPuzzleIds(userId: string): Promise<string[]> {
+  const data = await redis.get(`${KEYS.USER_SEEN_PUZZLES}${userId}`);
+  if (!data) return [];
+
+  try {
+    const parsed: unknown = JSON.parse(data);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((id): id is string => typeof id === 'string');
+  } catch {
+    return [];
+  }
+}
+
+function pickRandomPuzzleId(puzzleIds: readonly string[]): string | null {
+  if (puzzleIds.length === 0) return null;
+  const index = Math.floor(Math.random() * puzzleIds.length);
+  return puzzleIds[index] ?? null;
+}
+
+async function assignNextUserPuzzle(
+  userId: string,
+  previousPuzzleId?: string
+): Promise<string | null> {
+  const bankIds = PUZZLE_BANK.map((puzzle) => puzzle.id);
+  const seen = new Set(await getSeenPuzzleIds(userId));
+  let candidates = bankIds.filter(
+    (puzzleId) => !seen.has(puzzleId) && puzzleId !== previousPuzzleId
+  );
+
+  if (candidates.length === 0) {
+    seen.clear();
+    await redis.del(`${KEYS.USER_SEEN_PUZZLES}${userId}`);
+    candidates = bankIds.filter((puzzleId) => puzzleId !== previousPuzzleId);
+    if (candidates.length === 0) candidates = bankIds;
+  }
+
+  const nextPuzzleId = pickRandomPuzzleId(candidates);
+  if (!nextPuzzleId) return null;
+
+  seen.add(nextPuzzleId);
+  await redis.set(`${KEYS.USER_PUZZLE}${userId}`, nextPuzzleId);
+  await redis.set(
+    `${KEYS.USER_SEEN_PUZZLES}${userId}`,
+    JSON.stringify([...seen])
+  );
+  await redis.del(sessionKey(userId, nextPuzzleId));
+  return nextPuzzleId;
+}
+
+export async function getAssignedPuzzle(userId: string): Promise<Puzzle | null> {
+  await ensurePuzzlesSeeded();
+
+  const activeKey = `${KEYS.USER_PUZZLE}${userId}`;
+  const knownPuzzleIds = new Set(PUZZLE_BANK.map((puzzle) => puzzle.id));
+  let puzzleId = await redis.get(activeKey);
+  let previousPuzzleId = puzzleId;
+
+  if (puzzleId && !knownPuzzleIds.has(puzzleId)) {
+    previousPuzzleId = undefined;
+    puzzleId = undefined;
+  }
+
+  if (puzzleId) {
+    const sessionData = await redis.get(sessionKey(userId, puzzleId));
+    if (sessionData) {
+      const session = parseSession(sessionData, puzzleId);
+      if (session.completedAt) {
+        if (getDateKeyFromTimestamp(session.completedAt) < getTodayPuzzleId()) {
+          previousPuzzleId = puzzleId;
+          puzzleId = undefined;
+        }
+      } else if (
+        getDateKeyFromTimestamp(session.startedAt) < getTodayPuzzleId()
+      ) {
+        // The puzzle carried over from an earlier day: give the player a fresh
+        // clock for the new day instead of penalizing the gap.
+        session.startedAt = Date.now();
+        session.timerStarted = false;
+        await saveSession(userId, session);
+      }
+    }
+  }
+
+  if (!puzzleId) {
+    puzzleId = await assignNextUserPuzzle(userId, previousPuzzleId) ?? undefined;
+  }
+
+  return puzzleId ? getPuzzle(puzzleId) : null;
 }
 
 export async function getSession(

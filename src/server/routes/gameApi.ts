@@ -24,10 +24,10 @@ import type {
 } from '../../shared/gameTypes';
 import {
   calculateScore,
+  getAssignedPuzzle,
   getPuzzle,
   getSession,
   getStreak,
-  getTodayPuzzleId,
   resetSession,
   seedPuzzles,
   startGameTimer,
@@ -107,8 +107,7 @@ gameApi.get('/puzzle', async (c) => {
   }
 
   try {
-    const puzzleId = c.req.query('puzzleId') ?? getTodayPuzzleId();
-    const puzzle = await getPuzzle(puzzleId);
+    const puzzle = await getAssignedPuzzle(auth.userId);
 
     if (!puzzle) {
       return c.json<ErrorResponse>(
@@ -117,6 +116,7 @@ gameApi.get('/puzzle', async (c) => {
       );
     }
 
+    const puzzleId = puzzle.id;
     const [{ session }, progress, username] = await Promise.all([
       getSession(auth.userId, puzzleId),
       getStreak(auth.userId),
