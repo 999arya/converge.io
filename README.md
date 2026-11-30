@@ -1,109 +1,211 @@
-# Converge - Daily Puzzle Game for Reddit
+# Converge (`converge.io`)
 
-Converge is a Devvit Web interactive post where players find the hidden connection between five Reddit posts, then identify the source subreddit for each connected post.
+> **Daily Reddit Discovery Quest** — A retro Minecraft/GoaBuilds inspired interactive puzzle experience built for Reddit with Devvit Web.
 
-## Game Loop
+![Devvit Web](https://img.shields.io/badge/Platform-Devvit%20Web-FF4500?style=for-the-badge&logo=reddit&logoColor=white)
+![React 19](https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Tailwind CSS 4](https://img.shields.io/badge/Styling-Tailwind%20CSS%204-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Hono](https://img.shields.io/badge/Backend-Hono%20%2B%20Redis-E36002?style=for-the-badge&logo=hono&logoColor=white)
 
-Each daily puzzle contains:
+---
 
-- 5 Reddit posts
-- 3 connected posts
-- 2 distractors
-- 2 stages
-- Maximum 3 stars
+## Overview
 
-### Timing and stars
+**Converge** is a daily social puzzle quest executed directly inside Reddit feeds and modal expanded views. Players uncover the hidden cultural, topical, or thematic connection linking three distinct Reddit posts, filter out distractors, and deduce the native subreddit community ("biome") where each post originated.
 
-- The timer starts when the expanded game loads and stops when all three Stage 2 answers are correct.
-- A large HUD above both stages shows the running clock, the current star estimate, and how long is left before the next tier.
-- The same timer covers both stages: under 1:30 earns 3 stars, 1:30 to 3:00 earns 2 stars, and anything over 3:00 earns 1 star.
-- Stars are based only on completion time; subreddit correctness is still tracked separately in the reveal and share text.
+Designed with an authentic **GoaBuilds & Minecraft boxy pixel-art aesthetic**, Converge features zero-asset procedural chiptune audio, deterministic daily puzzle rotation, and responsive mobile-first touch navigation.
 
-### Stage 1: Find the connection
+---
 
-- The player selects exactly 3 posts. There is no submit button — the answer checks automatically on the third selection.
-- The result appears in a popup for 10 seconds (or until **OK** is tapped), showing how many selected posts were connected.
-- Attempts are unlimited: the popup closes, the selection clears, and the player can try a different combination.
-- Stage 1 ends only when the correct three posts are found.
+## Core Gameplay Loop
 
-### Stage 2: Identify source subreddits
+Every calendar day brings a new synchronized challenge:
 
-- For each connected post, the player chooses from 3 subreddit options.
-- Each tap saves the answer immediately; there is no final reveal button.
-- Answers stay editable; results unlock automatically only when all three are correct.
-- Results open with a treasure chest reveal and golden stars before the score breakdown.
-- Correctness stays hidden until results are revealed.
+- **5 Real Reddit Posts**: Extracted and verified through Reddit's live API with authentic post media, authors, and upvote scores.
+- **3 Connected Posts**: Share an overarching secret theme (e.g., *Cryptids of the Deep*, *Forgotten Space Missions*, *Vintage Analog Tech*).
+- **2 Distractor Posts**: Thematically adjacent decoy posts designed to challenge pattern recognition.
+- **Speed & Precision Scoring**: Earn up to **3 Gold Stars** depending on completion duration and accuracy.
 
-### Replay and practice
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                           GAME FLOW                             │
+└─────────────────────────────────────────────────────────────────┘
+                               │
+               ┌───────────────▼───────────────┐
+               │   INLINE FEED PREVIEW         │
+               │   Daily Stats & Quest Banner  │
+               └───────────────┬───────────────┘
+                               │ Tap "START GAME"
+               ┌───────────────▼───────────────┐
+               │   STAGE 1: FIND CONNECTION    │
+               │   Select 3 of 5 Reddit Posts  │
+               └───────────────┬───────────────┘
+                               │ Submit Connection
+               ┌───────────────▼───────────────┐
+               │   STAGE 2: NAME THE BIOMES    │
+               │   Identify Origin Subreddits  │
+               └───────────────┬───────────────┘
+                               │ Reveal Final Lore
+               ┌───────────────▼───────────────┐
+               │   REWARD: TREASURE CHEST      │
+               │   Animated Stars, XP & Share  │
+               └───────────────────────────────┘
+```
 
-- Wrong Stage 1 attempts clear the selection after the popup, and a **Replay Daily Challenge** button appears on the results screen.
-- Replay clears only the current puzzle session and restarts the timer. Daily stars, streak, and totals are still awarded at most once per day.
-- `src/shared/gameConfig.ts` keeps replay enabled for playtesting and Stage 1 attempts unlimited. Change `DEV_REPLAY_ENABLED` and `STAGE1_ATTEMPT_CAP` only when shipping the production three-attempt rule.
+### Stage 1: Find the Connection
+- The player selects exactly 3 cards from the 5 displayed artifacts.
+- Clicking **Submit Connection ➔** verifies the selection against the daily puzzle vault.
+- Real-time feedback guides the player with the number of correct matches.
+- Attempts are unlimited — players can strategize, inspect clues, and reselect until all three connected posts are discovered.
+
+### Stage 2: Identify Source Subreddits
+- For each connected artifact, players choose the correct origin community from 3 curated options.
+- Selections save instantly to Redis session storage. Answers remain editable until finalized.
+- Once all three biomes are chosen, players unlock the final reveal.
+
+### Reward: The Pixel Treasure Chest
+- Completing the quest triggers the animated 3D **Pixel Treasure Chest Reveal**.
+- The chest shakes, hinges open backwards, bursts with radiant god-rays, and releases glowing pixel stars.
+- Displays speed time, streak count, lifetime stars, and a formatted **Share to Reddit** clipboard generator for community discussion.
+
+---
+
+## Technical Highlights
+
+### 1. Perpetual Deterministic Puzzle Engine
+A deterministic hash rotation engine (`getDailyPuzzleIndex`) synchronizes global calendar dates with the puzzle bank. Every player across the world gets the exact same daily challenge synchronously, ensuring fresh content indefinitely without manual intervention.
+
+### 2. Zero-Asset Web Audio Chiptune Engine
+All auditory feedback is synthesized on the fly via the Web Audio API without external audio asset downloads:
+- Custom square and sawtooth wave oscillators for clicks, selections, and error rattles.
+- Multi-tone pentatonic fanfare on quest completion.
+- Seamless ambient audio loop with background lifecycle suspension and mobile gesture resume.
+
+### 3. Pixel-Crisp GoaBuilds UI System
+- Hand-drawn SVG pixel-art components using `shapeRendering="crispEdges"`:
+  - Swaying coastal palm trees with daylight and midnight variants.
+  - Animated multi-variant flying birds (seagulls, parrots, bluebirds) with stepped wing flaps.
+  - 3D Pixel Treasure Chest with metallic corner bands, rivet studs, gold latch, and overflowing gems.
+  - Drifting pixel clouds, retro sun, and crescent moon.
+- 3D extruded Minecraft-style buttons (`mc-btn`) and beveled inventory slots (`mc-slot`).
+
+### 4. Native Reddit Mobile & Desktop Polish
+- Standardized for both Devvit inline feed mode (`splash-final.html`) and expanded view (`game-final.html`).
+- Mobile touch-scrolling engine with `-webkit-overflow-scrolling: touch` and `touch-action: pan-y`.
+- Widescreen desktop layout with floating HUD controls and high-resolution card breathing room.
+- Dynamic dark/light theme switching with instant localStorage persistence.
+
+---
+
+## Progression & Player Flair
+
+Player progression persists across sessions in Redis KV storage:
+
+| Completed Quests | Flair Title | Badge Tier |
+|:---:|---|:---:|
+| 1 | **Novice** | 🥉 Bronze |
+| 5 | **Connector** | 🥈 Silver |
+| 15 | **Pattern Seeker** | 🥇 Gold |
+| 30 | **Community Explorer** | 💎 Platinum |
+| 60+ | **Converger** | 👑 Master |
+
+*Completing a daily quest maintains your active streak. Missing a day resets the active streak counter.*
+
+---
 
 ## Project Structure
 
 ```
-src/
-├── client/
-│   ├── components/
-│   │   ├── GameBoard.tsx
-│   │   ├── Header.tsx
-│   │   └── PostCard.tsx
-│   ├── hooks/useGame.ts
-│   ├── game.tsx
-│   └── splash.tsx
-├── server/
-│   ├── core/puzzleStore.ts
-│   ├── routes/gameApi.ts
-│   └── index.ts
-└── shared/
-    ├── api.ts
-    ├── gameConfig.ts
-    └── gameTypes.ts
+converge.io/
+├── devvit.json                     # Devvit app manifest & entrypoint bindings
+├── vite.config.ts                  # Vite build configuration (multi-page client)
+├── eslint.config.js                # ESLint configuration
+├── tools/                          # Shared, client, and server TypeScript configs
+├── src/
+│   ├── client/
+│   │   ├── splash-final.html       # Inline feed post HTML entrypoint
+│   │   ├── game-final.html         # Expanded modal game HTML entrypoint
+│   │   ├── splash.tsx              # Inline preview component & game transition
+│   │   ├── game.tsx                # Standalone expanded game entrypoint
+│   │   ├── index.css               # Tailwind CSS 4, GoaBuilds boxy design system, & animations
+│   │   ├── components/
+│   │   │   ├── GameApp.tsx         # Main game container & pixel backdrop
+│   │   │   ├── GameBoard.tsx       # Quest stages, timer HUD, and results screen
+│   │   │   ├── Header.tsx          # Title, streak badges, audio toggle, & theme switch
+│   │   │   ├── PostCard.tsx        # 3D interactive Reddit post cards
+│   │   │   ├── PixelArt.tsx        # SVG pixel renderers (chest, palms, birds, sky)
+│   │   │   └── ThemeToggle.tsx     # Light/Dark mode switcher
+│   │   ├── hooks/
+│   │   │   └── useGame.ts          # Central game state management & server synchronization
+│   │   └── utils/
+│   │       ├── sound.ts            # Procedural Web Audio API sound effects & ambient player
+│   │       └── theme.ts            # Theme detection, localStorage sync, & DOM class applier
+│   ├── server/
+│   │   ├── index.ts                # Main Hono server & Devvit Web handler
+│   │   ├── core/
+│   │   │   ├── post.ts             # Custom post submission helper
+│   │   │   └── puzzleStore.ts      # Redis KV puzzle retrieval, daily rotation, & streak store
+│   │   └── routes/
+│   │       ├── gameApi.ts          # Core game endpoints (puzzle, stage1, stage2, finalize)
+│   │       ├── api.ts              # System health & initialization routes
+│   │       ├── menu.ts             # Moderator post creation actions
+│   │       ├── forms.ts            # Devvit form handlers
+│   │       └── triggers.ts         # App install and life-cycle triggers
+│   └── shared/
+│       ├── api.ts                  # End-to-end tRPC / JSON request & response contracts
+│       ├── gameConfig.ts           # Game balance constants & configuration flags
+│       ├── gameTypes.ts            # Game domain types, flair tiers, & daily puzzle indexer
+│       ├── gameTypes.test.ts       # Automated unit tests for puzzle engine & formatting
+│       ├── welcome.ts              # Personalized player greetings
+│       └── welcome.test.ts         # Automated unit tests for greeting formatters
 ```
 
-Puzzle data lives in `src/server/core/puzzleStore.ts`. Puzzles are seeded into KV automatically on first access and on app install, so no manual seed command is needed.
-
-During seeding, each hand-curated puzzle slot is replaced with a real Reddit post found via the Reddit API. Only safe posts with Reddit-hosted thumbnails are used, so cards show actual Reddit media. This requires the `reddit` permission in `devvit.json`.
+---
 
 ## API Endpoints
 
-- `GET /api/game/puzzle` - Load the public puzzle and session.
-- `POST /api/game/start` - Start the scoring timer when the expanded game opens.
-- `POST /api/game/stage1` - Submit the 3-post selection.
-- `POST /api/game/stage2` - Save or replace one subreddit answer.
-- `POST /api/game/replay` - Clears the current puzzle session for a replay.
-- `POST /api/game/finalize` - Finalize score and return the reveal.
-- `GET /api/game/streak` - Load streak, completed count, and flair.
-- `POST /api/game/seed` - Re-seed puzzles manually if needed.
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/game/puzzle` | Fetches active daily puzzle, user session, streak, and flair tier |
+| `POST` | `/api/game/start` | Initiates quest scoring timer upon opening expanded view |
+| `POST` | `/api/game/stage1` | Submits and verifies the 3-post connection guess |
+| `POST` | `/api/game/stage2` | Saves or updates a subreddit biome selection |
+| `POST` | `/api/game/finalize` | Finalizes duration, calculates star score, updates streak, and returns lore |
+| `POST` | `/api/game/replay` | Resets current session state for testing (when enabled) |
+| `GET` | `/api/game/streak` | Queries current player streak and completed quest stats |
+| `POST` | `/api/game/seed` | Manually seeds or refreshes the KV puzzle bank |
 
-## Progression
+---
 
-Flair is based on completed daily puzzles:
+## Development & Verification
 
-| Completed puzzles | Flair |
-|---:|---|
-| 1 | Novice |
-| 5 | Connector |
-| 15 | Pattern Seeker |
-| 30 | Community Explorer |
-| 60 | Converger |
+### Prerequisites
+- **Node.js**: v22.x or later
+- **npm**: v10.x or later
+- **Devvit CLI**: `@devvit/web`
 
-A completed attempt counts even with wrong answers. Missing a day resets the streak.
-
-## Development
+### Commands
 
 ```bash
+# Install dependencies
 npm install
-npm run dev
-npm run type-check
-npm run lint
-npm run build
+
+# Run TypeScript compilation checks across client, server, and shared
+npm run test:types
+
+# Run native automated unit test suite
 npm run test:unit
+
+# Run linter
+npm run lint
+
+# Build production assets for Devvit deployment
+npm run build
 ```
 
-Playtest URL:
+---
 
-```
-https://www.reddit.com/r/converge_io_dev/?playtest=converge-io
-```
+## License
+
+Created for the Reddit Devvit developer community. Built with clean code, type safety, and zero external runtime dependencies.

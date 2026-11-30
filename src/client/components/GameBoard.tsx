@@ -21,7 +21,7 @@ import type {
   PuzzlePost,
 } from '../../shared/gameTypes';
 import { useGame } from '../hooks/useGame';
-import { PixelLoadingScenery, PixelPalmBanner } from './PixelArt';
+import { PixelLoadingScenery, PixelPalmBanner, PixelTreasureChestReveal } from './PixelArt';
 import { PostCard } from './PostCard';
 import { sounds } from '../utils/sound';
 import { useTheme } from '../utils/theme';
@@ -715,54 +715,7 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
   );
 };
 
-const TREASURE_STAR_CLASSES = [
-  'treasure-star treasure-star-1',
-  'treasure-star treasure-star-2',
-  'treasure-star treasure-star-3',
-] as const;
 
-const TreasureChestReveal = ({ starsEarned }: { starsEarned: number }) => (
-  <div
-    role="img"
-    aria-label={`Treasure chest opens, revealing ${starsEarned} earned stars`}
-    className="relative mx-auto -mt-1 mb-1 aspect-[5/3] w-[320px] max-w-full"
-  >
-    <div className="treasure-glow absolute bottom-10 left-1/2 h-24 w-56 -translate-x-1/2 rounded-full bg-[#E8AB72] blur-2xl" />
-    <div className="absolute left-1/2 top-0 z-10 flex -translate-x-1/2 items-end gap-2" aria-hidden="true">
-      {TREASURE_STAR_CLASSES.slice(0, Math.max(0, Math.min(starsEarned, 3))).map((className) => (
-        <span key={className} className={className}>
-          ★
-        </span>
-      ))}
-    </div>
-    <div className="treasure-chest absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2">
-      <div className="absolute left-1/2 top-[34%] h-[11%] w-[85%] -translate-x-1/2 rounded-sm border-[3px] border-zinc-950 bg-gradient-to-b from-[#ffd7a8] via-[#E8AB72] to-[#130b05] shadow-[inset_0_4px_0_#ffd7a8]" />
-
-      <div className="treasure-chest-lid absolute left-1/2 top-0 h-[43%] w-[85%] -translate-x-1/2 overflow-hidden rounded-t-[28px] border-[3px] border-zinc-950 bg-[#E8AB72] shadow-[5px_5px_0_#090d16]">
-        <span className="absolute inset-x-[8%] top-[6%] h-[3%] rounded-full bg-[#ffd7a8]" />
-        <span className="absolute left-[10%] top-0 h-full w-[6%] bg-zinc-800" />
-        <span className="absolute right-[10%] top-0 h-full w-[6%] bg-zinc-800" />
-        <span className="absolute left-[10%] top-[12%] h-[4%] w-[3%] rounded-full bg-[#ffd7a8]" />
-        <span className="absolute right-[10%] top-[12%] h-[4%] w-[3%] rounded-full bg-[#ffd7a8]" />
-        <span className="absolute inset-x-0 bottom-[3%] h-[3%] bg-black/25" />
-      </div>
-
-      <div className="absolute bottom-0 left-1/2 h-[58%] w-full -translate-x-1/2 border-[3px] border-zinc-950 bg-[#E8AB72] shadow-[5px_5px_0_#090d16]">
-        <span className="absolute inset-x-[5%] top-[18%] h-[1%] bg-black/25" />
-        <span className="absolute inset-x-[5%] top-[48%] h-[1%] bg-black/25" />
-        <span className="absolute left-[10%] top-0 h-full w-[6%] bg-zinc-800" />
-        <span className="absolute right-[10%] top-0 h-full w-[6%] bg-zinc-800" />
-        <span className="absolute inset-x-[5%] bottom-[4%] h-[3%] bg-zinc-800" />
-        <span className="absolute -bottom-[4%] left-[5%] h-[5%] w-[16%] border-[3px] border-zinc-950 bg-zinc-700" />
-        <span className="absolute -bottom-[4%] right-[5%] h-[5%] w-[16%] border-[3px] border-zinc-950 bg-zinc-700" />
-        <span className="absolute left-1/2 top-[8%] h-[42%] w-[15%] -translate-x-1/2 rounded-md border-[3px] border-zinc-950 bg-[#ffd7a8] shadow-[3px_3px_0_#090d16]">
-          <span className="absolute left-1/2 top-[14%] h-[22%] w-[22%] -translate-x-1/2 rounded-full border-[3px] border-zinc-950 bg-zinc-900" />
-          <span className="absolute left-1/2 top-[34%] h-[34%] w-[10%] -translate-x-1/2 bg-zinc-900" />
-        </span>
-      </div>
-    </div>
-  </div>
-);
 
 type ResultsScreenProps = {
   puzzle: PublicPuzzle | Puzzle;
@@ -828,7 +781,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
       <QuestSteps current={3} />
 
       <div className="mc-card bg-amber-400 text-zinc-950 p-6 text-center mb-4">
-        <TreasureChestReveal starsEarned={score.starsEarned} />
+        <PixelTreasureChestReveal starsEarned={score.starsEarned} />
 
         <h2 className="font-pixel text-base sm:text-lg uppercase tracking-wider text-zinc-950">
           {score.connectionSolved ? 'QUEST COMPLETED!' : 'CHALLENGE FINISHED'}

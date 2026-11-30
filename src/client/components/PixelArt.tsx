@@ -1196,3 +1196,204 @@ const PixelPalmTreeShape = ({
     </g>
   );
 };
+
+export const PixelStarGlyph = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 16 16"
+    shapeRendering="crispEdges"
+    className={className ?? 'w-8 h-8 drop-shadow-[2px_2px_0_#090d16]'}
+  >
+    <rect x="7" y="0" width="2" height="1" fill="#090d16" />
+    <rect x="6" y="1" width="4" height="1" fill="#090d16" />
+    <rect x="5" y="2" width="6" height="2" fill="#090d16" />
+    <rect x="0" y="4" width="16" height="2" fill="#090d16" />
+    <rect x="1" y="6" width="14" height="2" fill="#090d16" />
+    <rect x="2" y="8" width="12" height="2" fill="#090d16" />
+    <rect x="3" y="10" width="10" height="2" fill="#090d16" />
+    <rect x="1" y="12" width="5" height="2" fill="#090d16" />
+    <rect x="10" y="12" width="5" height="2" fill="#090d16" />
+    <rect x="0" y="14" width="4" height="2" fill="#090d16" />
+    <rect x="12" y="14" width="4" height="2" fill="#090d16" />
+
+    <rect x="7" y="1" width="2" height="3" fill="#fef08a" />
+    <rect x="6" y="2" width="1" height="2" fill="#fef08a" />
+    <rect x="2" y="5" width="12" height="1" fill="#fde047" />
+    <rect x="3" y="6" width="10" height="2" fill="#facc15" />
+    <rect x="4" y="8" width="8" height="2" fill="#eab308" />
+    <rect x="4" y="10" width="8" height="1" fill="#ca8a04" />
+    <rect x="2" y="12" width="3" height="2" fill="#ca8a04" />
+    <rect x="11" y="12" width="3" height="2" fill="#a16207" />
+    <rect x="1" y="14" width="2" height="1" fill="#a16207" />
+    <rect x="13" y="14" width="2" height="1" fill="#78350f" />
+
+    <rect x="7" y="2" width="1" height="1" fill="#ffffff" />
+    <rect x="4" y="5" width="2" height="1" fill="#ffffff" />
+  </svg>
+);
+
+export const PixelSparkleGlyph = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 7 7" shapeRendering="crispEdges" className={className ?? 'w-3 h-3'}>
+    <rect x="3" y="0" width="1" height="7" fill="#fde047" />
+    <rect x="0" y="3" width="7" height="1" fill="#fde047" />
+    <rect x="2" y="2" width="3" height="3" fill="#ffffff" />
+  </svg>
+);
+
+export type PixelTreasureChestRevealProps = {
+  starsEarned: number;
+  className?: string;
+};
+
+export const PixelTreasureChestReveal = ({
+  starsEarned,
+  className,
+}: PixelTreasureChestRevealProps) => {
+  const earned = Math.max(0, Math.min(starsEarned, 3));
+
+  return (
+    <div
+      role="img"
+      aria-label={`Treasure chest opens, revealing ${starsEarned} earned stars`}
+      className={`relative mx-auto my-2 aspect-[16/11] w-[300px] sm:w-[340px] max-w-full select-none ${className ?? ''}`}
+    >
+      <div className="treasure-glow absolute bottom-8 left-1/2 h-28 w-64 -translate-x-1/2 rounded-full bg-amber-400 blur-2xl pointer-events-none" />
+
+      <div className="absolute inset-x-0 bottom-14 top-2 pointer-events-none overflow-hidden z-10">
+        <div className="absolute inset-x-1/4 bottom-0 h-40 bg-gradient-to-t from-amber-400/35 via-yellow-300/20 to-transparent blur-sm" />
+      </div>
+
+      <div className="absolute left-1/2 top-1 z-20 flex -translate-x-1/2 items-center justify-center gap-3 sm:gap-4 pointer-events-none" aria-hidden="true">
+        {earned >= 1 && (
+          <div className="treasure-star-pop-1 flex flex-col items-center">
+            <PixelStarGlyph className="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-[0_4px_8px_rgba(234,179,8,0.6)]" />
+            <PixelSparkleGlyph className="absolute -top-1 -left-2 w-3.5 h-3.5 animate-pulse" />
+          </div>
+        )}
+        {earned >= 2 && (
+          <div className="treasure-star-pop-2 flex flex-col items-center -mt-3">
+            <PixelStarGlyph className="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_6px_12px_rgba(250,204,21,0.8)]" />
+            <PixelSparkleGlyph className="absolute -top-2.5 right-0 w-4 h-4 animate-bounce" />
+          </div>
+        )}
+        {earned >= 3 && (
+          <div className="treasure-star-pop-3 flex flex-col items-center">
+            <PixelStarGlyph className="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-[0_4px_8px_rgba(234,179,8,0.6)]" />
+            <PixelSparkleGlyph className="absolute -top-1 -right-2 w-3.5 h-3.5 animate-pulse" />
+          </div>
+        )}
+      </div>
+
+      <div className="treasure-chest absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2">
+        <div className="absolute bottom-2 left-1/2 h-3 w-[78%] -translate-x-1/2 rounded-full bg-zinc-950/40 blur-xs" />
+
+        <div className="absolute bottom-2 left-1/2 w-[76%] -translate-x-1/2 z-0">
+          <svg
+            viewBox="0 0 88 48"
+            shapeRendering="crispEdges"
+            className="w-full h-auto drop-shadow-[4px_4px_0_#090d16]"
+          >
+            <rect x="2" y="2" width="84" height="44" fill="#090d16" />
+
+            <rect x="4" y="4" width="80" height="12" fill="#1c0702" />
+            <rect x="6" y="8" width="76" height="7" fill="#2d0f04" />
+
+            <rect x="8" y="11" width="10" height="3" fill="#fbbf24" />
+            <rect x="20" y="10" width="8" height="4" fill="#f59e0b" />
+            <rect x="30" y="12" width="12" height="3" fill="#fde047" />
+            <rect x="44" y="10" width="10" height="4" fill="#fbbf24" />
+            <rect x="56" y="11" width="8" height="3" fill="#f59e0b" />
+            <rect x="66" y="10" width="12" height="4" fill="#fde047" />
+
+            <rect x="14" y="9" width="3" height="3" fill="#ef4444" />
+            <rect x="26" y="9" width="3" height="3" fill="#10b981" />
+            <rect x="40" y="8" width="3" height="3" fill="#38bdf8" />
+            <rect x="52" y="9" width="3" height="3" fill="#a855f7" />
+            <rect x="62" y="9" width="3" height="3" fill="#ec4899" />
+
+            <rect x="4" y="16" width="80" height="28" fill="#92400e" />
+
+            <rect x="4" y="17" width="80" height="7" fill="#b45309" />
+            <rect x="4" y="25" width="80" height="8" fill="#a16207" />
+            <rect x="4" y="34" width="80" height="9" fill="#78350f" />
+
+            <rect x="4" y="24" width="80" height="1" fill="#451a03" />
+            <rect x="4" y="33" width="80" height="1" fill="#451a03" />
+
+            <rect x="14" y="19" width="6" height="1" fill="#d97706" />
+            <rect x="28" y="27" width="12" height="1" fill="#d97706" />
+            <rect x="50" y="20" width="8" height="1" fill="#d97706" />
+            <rect x="64" y="28" width="8" height="1" fill="#d97706" />
+
+            <rect x="4" y="16" width="10" height="28" fill="#27272a" />
+            <rect x="5" y="17" width="8" height="26" fill="#3f3f46" />
+            <rect x="7" y="19" width="2" height="2" fill="#a1a1aa" />
+            <rect x="7" y="27" width="2" height="2" fill="#a1a1aa" />
+            <rect x="7" y="36" width="2" height="2" fill="#a1a1aa" />
+
+            <rect x="74" y="16" width="10" height="28" fill="#27272a" />
+            <rect x="75" y="17" width="8" height="26" fill="#3f3f46" />
+            <rect x="77" y="19" width="2" height="2" fill="#a1a1aa" />
+            <rect x="77" y="27" width="2" height="2" fill="#a1a1aa" />
+            <rect x="77" y="36" width="2" height="2" fill="#a1a1aa" />
+
+            <rect x="4" y="40" width="80" height="4" fill="#18181b" />
+            <rect x="4" y="41" width="80" height="2" fill="#27272a" />
+
+            <rect x="6" y="45" width="12" height="3" fill="#090d16" />
+            <rect x="70" y="45" width="12" height="3" fill="#090d16" />
+            <rect x="7" y="45" width="10" height="2" fill="#27272a" />
+            <rect x="71" y="45" width="10" height="2" fill="#27272a" />
+
+            <rect x="38" y="18" width="12" height="14" fill="#090d16" />
+            <rect x="39" y="19" width="10" height="12" fill="#eab308" />
+            <rect x="40" y="20" width="8" height="3" fill="#fde047" />
+            <rect x="40" y="24" width="8" height="6" fill="#ca8a04" />
+            <rect x="42" y="25" width="4" height="4" fill="#090d16" />
+            <rect x="43" y="29" width="2" height="2" fill="#090d16" />
+          </svg>
+        </div>
+
+        <div className="treasure-chest-lid absolute bottom-[38px] left-1/2 w-[76%] -translate-x-1/2 z-10 origin-bottom">
+          <svg
+            viewBox="0 0 88 28"
+            shapeRendering="crispEdges"
+            className="w-full h-auto drop-shadow-[4px_4px_0_#090d16]"
+          >
+            <rect x="10" y="2" width="68" height="2" fill="#090d16" />
+            <rect x="6" y="4" width="76" height="3" fill="#090d16" />
+            <rect x="3" y="7" width="82" height="4" fill="#090d16" />
+            <rect x="2" y="11" width="84" height="15" fill="#090d16" />
+
+            <rect x="11" y="3" width="66" height="1" fill="#f59e0b" />
+            <rect x="7" y="5" width="74" height="2" fill="#d97706" />
+            <rect x="4" y="8" width="80" height="3" fill="#b45309" />
+            <rect x="4" y="11" width="80" height="14" fill="#92400e" />
+
+            <rect x="4" y="12" width="80" height="4" fill="#b45309" />
+            <rect x="4" y="17" width="80" height="4" fill="#a16207" />
+            <rect x="4" y="22" width="80" height="3" fill="#78350f" />
+
+            <rect x="4" y="4" width="10" height="22" fill="#27272a" />
+            <rect x="5" y="5" width="8" height="20" fill="#3f3f46" />
+            <rect x="7" y="8" width="2" height="2" fill="#a1a1aa" />
+            <rect x="7" y="16" width="2" height="2" fill="#a1a1aa" />
+
+            <rect x="74" y="4" width="10" height="22" fill="#27272a" />
+            <rect x="75" y="5" width="8" height="20" fill="#3f3f46" />
+            <rect x="77" y="8" width="2" height="2" fill="#a1a1aa" />
+            <rect x="77" y="16" width="2" height="2" fill="#a1a1aa" />
+
+            <rect x="10" y="3" width="68" height="2" fill="#1e293b" />
+            <rect x="12" y="3" width="64" height="1" fill="#475569" />
+
+            <rect x="39" y="15" width="10" height="12" fill="#090d16" />
+            <rect x="40" y="16" width="8" height="10" fill="#fde047" />
+            <rect x="41" y="17" width="6" height="2" fill="#ffffff" />
+            <rect x="40" y="21" width="8" height="4" fill="#ca8a04" />
+            <rect x="42" y="22" width="4" height="2" fill="#090d16" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+};

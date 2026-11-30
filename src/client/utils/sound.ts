@@ -173,7 +173,7 @@ class SoundEffects {
       osc.start();
       osc.stop(ctx.currentTime + 0.05);
     } catch {
-      // Audio restriction handled
+      /* Audio restriction handled */
     }
   }
 
@@ -197,7 +197,7 @@ class SoundEffects {
       osc.start();
       osc.stop(ctx.currentTime + 0.1);
     } catch {
-      // ignore
+      /* Audio restriction handled */
     }
   }
 
@@ -221,7 +221,7 @@ class SoundEffects {
       osc.start();
       osc.stop(ctx.currentTime + 0.06);
     } catch {
-      // ignore
+      /* Audio restriction handled */
     }
   }
 
@@ -249,7 +249,7 @@ class SoundEffects {
         osc.stop(startTime + 0.12);
       });
     } catch {
-      // ignore
+      /* Audio restriction handled */
     }
   }
 
@@ -273,7 +273,7 @@ class SoundEffects {
       osc.start();
       osc.stop(ctx.currentTime + 0.2);
     } catch {
-      // ignore
+      /* Audio restriction handled */
     }
   }
 
@@ -302,7 +302,7 @@ class SoundEffects {
         osc.stop(startTime + duration);
       });
     } catch {
-      // ignore
+      /* Audio restriction handled */
     }
   }
 }
