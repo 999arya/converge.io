@@ -737,13 +737,30 @@ const TreasureChestReveal = ({ starsEarned }: { starsEarned: number }) => (
         ★
       </span>
     ))}
-    <div className="treasure-chest absolute bottom-1 left-1/2 h-[68px] w-32">
-      <div className="treasure-chest-lid absolute left-1/2 top-0 h-7 w-28 -translate-x-1/2 border-2 border-zinc-950 bg-amber-500 shadow-[3px_3px_0_#090d16]">
-        <span className="absolute left-1/2 top-1 h-2 w-10 -translate-x-1/2 bg-amber-200" />
+    <div className="treasure-chest absolute bottom-1 left-1/2 h-[84px] w-36">
+      <div className="absolute left-1/2 top-[26px] h-5 w-32 -translate-x-1/2 rounded-sm border-2 border-zinc-950 bg-gradient-to-b from-amber-300 via-amber-600 to-zinc-950 shadow-[inset_0_3px_0_#fde68a]" />
+
+      <div className="treasure-chest-lid absolute left-1/2 top-0 h-9 w-32 -translate-x-1/2 overflow-hidden rounded-t-[18px] border-2 border-zinc-950 bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow-[3px_3px_0_#090d16]">
+        <span className="absolute inset-x-3 top-1 h-1.5 rounded-full bg-amber-100/80" />
+        <span className="absolute left-3 top-0 h-full w-2.5 bg-zinc-800" />
+        <span className="absolute right-3 top-0 h-full w-2.5 bg-zinc-800" />
+        <span className="absolute left-3 top-2 h-1.5 w-1.5 rounded-full bg-amber-200" />
+        <span className="absolute right-3 top-2 h-1.5 w-1.5 rounded-full bg-amber-200" />
+        <span className="absolute bottom-1 left-0 right-0 h-1 bg-amber-900/60" />
       </div>
-      <div className="treasure-chest-base absolute bottom-0 left-1/2 h-12 w-32 -translate-x-1/2 border-2 border-zinc-950 bg-amber-700 shadow-[3px_3px_0_#090d16]">
-        <span className="absolute left-1/2 top-3 h-5 w-7 -translate-x-1/2 border-2 border-zinc-950 bg-amber-300" />
-        <span className="absolute left-1/2 top-5 h-2 w-4 -translate-x-1/2 bg-zinc-950" />
+
+      <div className="absolute bottom-0 left-1/2 h-12 w-36 -translate-x-1/2 border-2 border-zinc-950 bg-gradient-to-b from-amber-600 via-amber-700 to-amber-900 shadow-[3px_3px_0_#090d16]">
+        <span className="absolute inset-x-2 top-3 h-0.5 bg-amber-950/60" />
+        <span className="absolute inset-x-2 top-7 h-0.5 bg-amber-950/60" />
+        <span className="absolute left-3 top-0 h-full w-2.5 bg-zinc-800" />
+        <span className="absolute right-3 top-0 h-full w-2.5 bg-zinc-800" />
+        <span className="absolute inset-x-2 bottom-1 h-1.5 bg-zinc-800" />
+        <span className="absolute -bottom-2 left-2 h-2 w-6 border-2 border-zinc-950 bg-zinc-700" />
+        <span className="absolute -bottom-2 right-2 h-2 w-6 border-2 border-zinc-950 bg-zinc-700" />
+        <span className="absolute left-1/2 top-2 h-8 w-9 -translate-x-1/2 border-2 border-zinc-950 bg-gradient-to-b from-amber-200 to-amber-400 shadow-[2px_2px_0_#090d16]">
+          <span className="absolute left-1/2 top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-zinc-950 bg-zinc-900" />
+          <span className="absolute left-1/2 top-3.5 h-3 w-1.5 -translate-x-1/2 bg-zinc-900" />
+        </span>
       </div>
     </div>
   </div>

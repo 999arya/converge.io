@@ -481,10 +481,10 @@ html.dark body {
 
 @keyframes treasure-lid-open {
   0% {
-    transform: translate(-50%, 0) rotate(0deg) scaleY(1);
+    transform: translate(-50%, 0) rotateX(0deg);
   }
   100% {
-    transform: translate(-50%, -22px) rotate(-16deg) scaleY(0.4);
+    transform: translate(-50%, -6px) rotateX(-72deg);
   }
 }
 
@@ -519,11 +519,13 @@ html.dark body {
 }
 
 .treasure-chest {
+  perspective: 320px;
   animation: treasure-chest-shake 0.6s steps(3) 0.05s both;
 }
 
 .treasure-chest-lid {
   transform-origin: 50% 100%;
+  transform-style: preserve-3d;
   backface-visibility: hidden;
   animation: treasure-lid-open 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
 }
