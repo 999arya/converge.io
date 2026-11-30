@@ -1,4 +1,7 @@
-﻿export type PuzzlePost = {
+﻿export const THREE_STAR_SECONDS = 90;
+export const TWO_STAR_SECONDS = 180;
+
+export type PuzzlePost = {
   id: string;
   title: string;
   author: string;
@@ -92,6 +95,7 @@ export type GameSession = {
   stage2Answers: Stage2Answer[];
   stage2CurrentQuestion: number;
   startedAt: number;
+  timerStarted?: boolean;
   completedAt?: number;
   score?: GameScore;
   streak?: number;
@@ -109,6 +113,7 @@ export type GameScore = {
   connectionSolved: boolean;
   correctSubredditGuesses: number;
   starsEarned: number;
+  elapsedMs?: number;
   streak: number;
   totalCompleted: number;
   lifetimeStars: number;
@@ -181,5 +186,23 @@ export function shuffleWithSeed<T>(items: readonly T[], seed: string): T[] {
   }
 
   return result;
+}
+
+export function getStarsForElapsedMs(elapsedMs: number): 1 | 2 | 3 {
+  const seconds = Math.max(0, elapsedMs) / 1000;
+  if (seconds < THREE_STAR_SECONDS) return 3;
+  if (seconds <= TWO_STAR_SECONDS) return 2;
+  return 1;
+}
+
+export function formatDuration(elapsedMs: number): string {
+  const totalSeconds = Math.max(0, Math.floor(elapsedMs / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${padNumber(seconds)}`;
+}
+
+function padNumber(value: number): string {
+  return value.toString().padStart(2, '0');
 }
 

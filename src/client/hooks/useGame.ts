@@ -5,6 +5,7 @@ import type {
   GetPuzzleResponse,
   GetStreakResponse,
   ReplayResponse,
+  StartResponse,
   Stage1Feedback,
   Stage1Response,
   Stage2Response,
@@ -85,7 +86,7 @@ export const useGame = () => {
       let activeSession = data.session ?? null;
       let activeScore: GameScore | null = null;
 
-      if (activeSession?.completedAt) {
+      if (activeSession?.completedAt || activeSession?.stage === 'RESULTS') {
         const finalizeResponse = await fetch('/api/game/finalize', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -97,7 +98,25 @@ export const useGame = () => {
           activeSession = finalized.session;
           activeScore = finalized.score;
         }
+      } else if (
+        activeSession &&
+        !activeSession.completedAt &&
+        activeSession.stage === 'STAGE_1_READY' &&
+        activeSession.stage1Attempts === 0 &&
+        activeSession.stage2Answers.length === 0
+      ) {
+        const startResponse = await fetch('/api/game/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ puzzleId: activePuzzle.id }),
+        });
+        if (startResponse.ok) {
+          const started: StartResponse = await startResponse.json();
+          activeSession = started.session;
+        }
       }
+
+      const hasIncompleteStage1 = Boolean(activeSession && !activeSession.stage1Correct);
 
       setState((prev) => ({
         ...prev,
@@ -108,7 +127,7 @@ export const useGame = () => {
         totalCompleted: data.totalCompleted,
         flairTier: data.flairTier,
         username: data.username ?? null,
-        selectedPostIds: activeSession?.selectedPostIds ?? [],
+        selectedPostIds: hasIncompleteStage1 ? [] : (activeSession?.selectedPostIds ?? []),
         loading: false,
         error: null,
       }));
@@ -180,9 +199,9 @@ export const useGame = () => {
     setState((prev) => ({ ...prev, selectedPostIds: [] }));
   }, []);
 
-  const submitStage1 = useCallback(async () => {
+  const submitStage1 = useCallback(async (): Promise<Stage1Response | null> => {
     const puzzle = state.puzzle;
-    if (!puzzle || state.selectedPostIds.length !== 3) return;
+    if (!puzzle || state.selectedPostIds.length !== 3) return null;
 
     setState((prev) => ({ ...prev, submitting: true, error: null }));
     try {
@@ -206,6 +225,7 @@ export const useGame = () => {
         stage1Feedback: data.feedback,
         submitting: false,
       }));
+      return data;
     } catch (error) {
       console.error('Stage 1 submit failed:', error);
       setState((prev) => ({
@@ -213,12 +233,13 @@ export const useGame = () => {
         submitting: false,
         error: error instanceof Error ? error.message : 'Failed to submit selection.',
       }));
+      return null;
     }
   }, [state.puzzle, state.selectedPostIds]);
 
-  const finalizeGame = useCallback(async () => {
+  const finalizeGame = useCallback(async (): Promise<FinalizeResponse | null> => {
     const puzzle = state.puzzle;
-    if (!puzzle) return;
+    if (!puzzle) return null;
 
     setState((prev) => ({ ...prev, submitting: true, error: null }));
     try {
@@ -242,6 +263,7 @@ export const useGame = () => {
         flairTier: data.score.flairTier,
         submitting: false,
       }));
+      return data;
     } catch (error) {
       console.error('Finalize failed:', error);
       setState((prev) => ({
@@ -249,17 +271,18 @@ export const useGame = () => {
         submitting: false,
         error: error instanceof Error ? error.message : 'Failed to show results.',
       }));
+      return null;
     }
   }, [state.puzzle]);
 
   const submitStage2 = useCallback(
-    async (postId: string, selectedSubreddit: string) => {
+    async (postId: string, selectedSubreddit: string): Promise<Stage2Response | null> => {
       const puzzle = state.puzzle;
       const session = state.session;
-      if (!puzzle || !session || !session.stage1Correct) return;
+      if (!puzzle || !session || !session.stage1Correct) return null;
 
       const question = puzzle.subredditQuestions.find((item) => item.postId === postId);
-      if (!question) return;
+      if (!question) return null;
 
       setState((prev) => ({ ...prev, submitting: true, error: null }));
       try {
@@ -282,6 +305,7 @@ export const useGame = () => {
           session: data.session,
           submitting: false,
         }));
+        return data;
       } catch (error) {
         console.error('Stage 2 submit failed:', error);
         setState((prev) => ({
@@ -289,6 +313,7 @@ export const useGame = () => {
           submitting: false,
           error: error instanceof Error ? error.message : 'Failed to submit answer.',
         }));
+        return null;
       }
     },
     [state.puzzle, state.session]

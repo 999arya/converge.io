@@ -12,23 +12,30 @@ Each daily puzzle contains:
 - 2 stages
 - Maximum 3 stars
 
+### Timing and stars
+
+- The timer starts when the expanded game loads and stops when the third Stage 2 answer is saved.
+- The same timer covers both stages: under 1:30 earns 3 stars, 1:30 to 3:00 earns 2 stars, and anything over 3:00 earns 1 star.
+- Stars are based only on completion time; subreddit correctness is still tracked separately in the reveal and share text.
+
 ### Stage 1: Find the connection
 
-- The player selects exactly 3 posts.
-- Attempts are unlimited: a wrong submission reveals how many selected posts were connected, and the player can keep changing the selection.
+- The player selects exactly 3 posts. There is no submit button — the answer checks automatically on the third selection.
+- The result appears in a popup for 10 seconds (or until **OK** is tapped), showing how many selected posts were connected.
+- Attempts are unlimited: the popup closes, the selection clears, and the player can try a different combination.
 - Stage 1 ends only when the correct three posts are found.
 
 ### Stage 2: Identify source subreddits
 
 - For each connected post, the player chooses from 3 subreddit options.
-- Answers are editable until the final reveal, so every question has unlimited attempts.
-- Correctness is hidden until results are revealed.
-- Each correct answer earns 1 star.
+- Each tap saves the answer immediately; there is no final reveal button.
+- The first two answers can be changed by tapping another option. The third answer automatically finalizes the quest and opens the results.
+- Correctness stays hidden until results are revealed.
 
 ### Replay and practice
 
-- A yellow **Try Again** button appears after a wrong Stage 1 attempt, and a **Replay Daily Challenge** button appears on the results screen.
-- Replay clears only the current puzzle session. Daily stars, streak, and totals are still awarded at most once per day.
+- Wrong Stage 1 attempts clear the selection after the popup, and a **Replay Daily Challenge** button appears on the results screen.
+- Replay clears only the current puzzle session and restarts the timer. Daily stars, streak, and totals are still awarded at most once per day.
 - `src/shared/gameConfig.ts` keeps replay enabled for playtesting and Stage 1 attempts unlimited. Change `DEV_REPLAY_ENABLED` and `STAGE1_ATTEMPT_CAP` only when shipping the production three-attempt rule.
 
 ## Project Structure
@@ -60,6 +67,7 @@ During seeding, each hand-curated puzzle slot is replaced with a real Reddit pos
 ## API Endpoints
 
 - `GET /api/game/puzzle` - Load the public puzzle and session.
+- `POST /api/game/start` - Start the scoring timer when the expanded game opens.
 - `POST /api/game/stage1` - Submit the 3-post selection.
 - `POST /api/game/stage2` - Save or replace one subreddit answer.
 - `POST /api/game/replay` - Clears the current puzzle session for a replay.

@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { navigateTo, showToast } from '@devvit/web/client';
-import { DEV_REPLAY_ENABLED } from '../../shared/gameConfig';
-import { formatSubreddit } from '../../shared/gameTypes';
+import type { Stage1Feedback } from '../../shared/api';
+import { DEV_REPLAY_ENABLED, FEEDBACK_POPUP_SECONDS } from '../../shared/gameConfig';
+import {
+  formatDuration,
+  formatSubreddit,
+  getStarsForElapsedMs,
+} from '../../shared/gameTypes';
 import type {
   GameScore,
   PublicGameSession,
@@ -67,6 +72,104 @@ const QuestSteps = ({ current }: { current: 1 | 2 | 3 }) => {
           </span>
         );
       })}
+    </div>
+  );
+};
+
+const LiveTimer = ({
+  startedAt,
+  completedAt,
+}: {
+  startedAt: number;
+  completedAt: number | undefined;
+}) => {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (completedAt) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [completedAt]);
+
+  const elapsedMs = Math.max(0, (completedAt ?? now) - startedAt);
+  const projectedStars = getStarsForElapsedMs(elapsedMs);
+
+  return (
+    <span
+      className="mc-badge bg-zinc-950 text-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold"
+      title="Under 1:30 = 3 stars · 1:30 to 3:00 = 2 stars · over 3:00 = 1 star"
+    >
+      ⏱ {formatDuration(elapsedMs)} · {projectedStars}★
+    </span>
+  );
+};
+
+type Stage1FeedbackPopupProps = {
+  feedback: Stage1Feedback;
+  secondsLeft: number;
+  onClose: () => void;
+};
+
+const Stage1FeedbackPopup = ({
+  feedback,
+  secondsLeft,
+  onClose,
+}: Stage1FeedbackPopupProps) => {
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  const title = feedback.correct ? 'Connection found!' : 'Not quite — try again';
+  const message = feedback.correct
+    ? 'Nice work. The community hunt is next.'
+    : feedback.correctCount === 2
+      ? 'So close — 2 of 3 posts belong together. Swap out the odd post.'
+      : `${feedback.correctCount} of 3 selected posts belong together. Change your picks and retry.`;
+  const progressPercent = Math.max(0, Math.min(100, (secondsLeft / FEEDBACK_POPUP_SECONDS) * 100));
+
+  return (
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="stage1-feedback-title"
+        className="mc-card w-full max-w-sm bg-white p-5 text-center"
+      >
+        <div className="text-3xl mb-2" aria-hidden="true">
+          {feedback.correct ? '🎉' : '⚡'}
+        </div>
+        <h2
+          id="stage1-feedback-title"
+          className={`font-pixel text-sm uppercase ${
+            feedback.correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'
+          }`}
+        >
+          {title}
+        </h2>
+        <p className="mt-3 text-[13px] font-mono font-semibold leading-relaxed text-zinc-900 dark:text-slate-100">
+          {message}
+        </p>
+        <p className="mt-2 text-[11px] font-mono font-bold text-zinc-700 dark:text-slate-300">
+          Closes in {secondsLeft}s
+        </p>
+        <div className="mc-xp-container mt-2" aria-hidden="true">
+          <div className="mc-xp-fill" style={{ width: `${progressPercent}%` }} />
+        </div>
+        <button
+          type="button"
+          autoFocus
+          onClick={onClose}
+          className="mc-btn mc-btn-gold mt-4 min-h-[44px] w-full py-2.5 font-mono text-[12px] font-bold uppercase"
+        >
+          OK — {feedback.correct ? 'Continue' : 'Try Again'}
+        </button>
+      </div>
     </div>
   );
 };
@@ -137,6 +240,7 @@ export const GameBoard = () => {
     selectedPostIds,
     stage1Feedback,
     togglePostSelection,
+    clearSelection,
     submitStage1,
     submitStage2,
     finalizeGame,
@@ -146,11 +250,71 @@ export const GameBoard = () => {
 
   const [hintOpen, setHintOpen] = useState(false);
   const [booting, setBooting] = useState(true);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackSecondsLeft, setFeedbackSecondsLeft] = useState(FEEDBACK_POPUP_SECONDS);
+  const submittedSelectionRef = useRef<string | null>(null);
+  const finalizingRef = useRef(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setBooting(false), 550);
     return () => window.clearTimeout(timer);
   }, []);
+
+  const closeFeedback = useCallback(() => {
+    sounds.playClick();
+    setFeedbackOpen(false);
+    setFeedbackSecondsLeft(FEEDBACK_POPUP_SECONDS);
+    submittedSelectionRef.current = null;
+    clearSelection();
+  }, [clearSelection]);
+
+  useEffect(() => {
+    if (!feedbackOpen) return;
+
+    const interval = window.setInterval(() => {
+      setFeedbackSecondsLeft((seconds) => Math.max(0, seconds - 1));
+    }, 1000);
+    const timeout = window.setTimeout(closeFeedback, FEEDBACK_POPUP_SECONDS * 1000);
+
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(timeout);
+    };
+  }, [feedbackOpen, closeFeedback]);
+
+  useEffect(() => {
+    if (
+      selectedPostIds.length !== 3 ||
+      submitting ||
+      feedbackOpen ||
+      !session ||
+      session.stage1Correct ||
+      session.completedAt ||
+      session.stage === 'COMPLETED'
+    ) {
+      return;
+    }
+
+    const selectionKey = `${session.stage1Attempts}:${[...selectedPostIds].sort().join(',')}`;
+    if (submittedSelectionRef.current === selectionKey) return;
+    submittedSelectionRef.current = selectionKey;
+
+    void (async () => {
+      const result = await submitStage1();
+      if (!result) {
+        submittedSelectionRef.current = null;
+        return;
+      }
+
+      setFeedbackOpen(true);
+      setFeedbackSecondsLeft(FEEDBACK_POPUP_SECONDS);
+      if (result.correct) {
+        sounds.playSuccess();
+      } else {
+        sounds.playError();
+      }
+    })();
+  }, [selectedPostIds, submitting, feedbackOpen, session, submitStage1]);
 
   useEffect(() => {
     sounds.startBackgroundSound();
@@ -199,12 +363,15 @@ export const GameBoard = () => {
         puzzle={puzzle}
         session={session}
         score={score}
-        onReplay={() => void (DEV_REPLAY_ENABLED ? replayGame() : reloadGame())}
+        onReplay={() => {
+          finalizingRef.current = false;
+          void (DEV_REPLAY_ENABLED ? replayGame() : reloadGame());
+        }}
       />
     );
   }
 
-  if (session?.stage1Correct) {
+  if (session?.stage1Correct && !feedbackOpen) {
     return (
       <StageTwo
         puzzle={puzzle}
@@ -213,12 +380,13 @@ export const GameBoard = () => {
         error={error}
         onSubmit={async (postId, subreddit) => {
           sounds.playSelect();
-          await submitStage2(postId, subreddit);
-        }}
-        onFinalize={() => {
-          sounds.playClick();
-          sounds.playWinFanfare();
-          void finalizeGame();
+          const result = await submitStage2(postId, subreddit);
+          if (result?.complete && !finalizingRef.current) {
+            finalizingRef.current = true;
+            sounds.playWinFanfare();
+            const finalized = await finalizeGame();
+            if (!finalized) finalizingRef.current = false;
+          }
         }}
       />
     );
@@ -226,130 +394,101 @@ export const GameBoard = () => {
 
   const attemptsUsed = session?.stage1Attempts ?? 0;
 
-  const handleSubmit = async () => {
-    if (selectedPostIds.length !== 3 || submitting) return;
-    sounds.playClick();
-    await submitStage1();
-  };
-
   const handleToggleHint = () => {
     sounds.playClick();
     setHintOpen((prev) => !prev);
   };
 
   return (
-    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:pb-40 flex flex-col touch-pan-y">
-      <QuestSteps current={1} />
+    <>
+      <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-28 flex flex-col touch-pan-y">
+        <QuestSteps current={1} />
 
-      <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="mc-badge bg-amber-400 text-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">
-              STAGE 1 OF 2
-            </span>
-            <span className="mc-badge bg-zinc-950 text-emerald-300 px-1.5 py-0.5 font-mono text-[10px] font-bold">
-              Attempt #{attemptsUsed + 1} — unlimited tries
-            </span>
+        <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <span className="mc-badge bg-amber-400 text-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">
+                STAGE 1 OF 2
+              </span>
+              <span className="mc-badge bg-zinc-950 text-emerald-300 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                Attempt #{attemptsUsed + 1} — unlimited tries
+              </span>
+              {session && (
+                <LiveTimer startedAt={session.startedAt} completedAt={session.completedAt} />
+              )}
+            </div>
+            <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
+              FIND THE CONNECTION
+            </h2>
+            <p className="mc-readable-on-color text-xs font-mono mt-0.5">
+              Select the 3 connected posts sharing a secret theme. 2 posts are distractors.
+            </p>
+            <p className="mc-readable-on-color text-[11px] font-mono mt-1 font-bold">
+              {submitting
+                ? 'Checking your connection...'
+                : `${selectedPostIds.length}/3 selected — your answer checks automatically at 3.`}
+            </p>
           </div>
-          <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
-            FIND THE CONNECTION
-          </h2>
-          <p className="mc-readable-on-color text-xs font-mono mt-0.5">
-            Select the 3 connected posts sharing a secret theme. 2 posts are distractors.
-          </p>
-        </div>
 
-        {puzzle.connection.hint && (
-          <button
-            type="button"
-            onClick={handleToggleHint}
-            className="mc-btn mc-btn-gold min-h-[40px] py-2 px-3 text-[11px] font-mono font-bold uppercase self-start sm:self-center sm:text-xs"
-            title="Unlock thematic clue"
-          >
-            <span>📜</span>
-            <span>{hintOpen ? 'Hide Scroll' : 'Scroll of Clues'}</span>
-          </button>
-        )}
-      </div>
-
-      <PixelPalmBanner
-        className="mc-card mb-4 aspect-[200/48] max-h-20 w-full"
-        dark={theme === 'dark'}
-      />
-
-      {hintOpen && puzzle.connection.hint && (
-        <div className="mc-card bg-amber-100 border-amber-600 p-3.5 mb-4 animate-drawer-drop">
-          <div className="flex items-center gap-2 mb-1 text-amber-900 dark:text-amber-100">
-            <span className="text-base">📜</span>
-            <span className="font-mono text-[11px] font-bold uppercase">
-              The Alchemist&apos;s Clue
-            </span>
-          </div>
-          <p className="text-[13px] sm:text-sm font-mono text-amber-950 dark:text-amber-100 italic">
-            “{puzzle.connection.hint}”
-          </p>
-        </div>
-      )}
-
-      {stage1Feedback && (
-        <div className="mc-card bg-amber-100 text-amber-900 dark:text-amber-100 border-amber-600 p-3.5 mb-4 text-[13px] font-mono font-semibold flex flex-col sm:flex-row items-start sm:items-center gap-2.5">
-          <span className="text-base">⚡</span>
-          <p className="flex-1">
-            {stage1Feedback.correctCount === 2
-              ? 'So close — 2 of 3 posts are connected. Swap out the odd post and try again.'
-              : `Not quite: ${stage1Feedback.correctCount} of 3 selected posts are connected. Change your selection and try again — unlimited attempts!`}
-          </p>
-          {DEV_REPLAY_ENABLED && (
+          {puzzle.connection.hint && (
             <button
               type="button"
-              disabled={submitting}
-              onClick={() => {
-                sounds.playClick();
-                void replayGame();
-              }}
-              className="mc-btn mc-btn-gold min-h-[40px] py-2 px-3 text-[11px] font-mono font-bold uppercase whitespace-nowrap"
+              onClick={handleToggleHint}
+              className="mc-btn mc-btn-gold min-h-[40px] py-2 px-3 text-[11px] font-mono font-bold uppercase self-start sm:self-center sm:text-xs"
+              title="Unlock thematic clue"
             >
-              ↻ Try Again
+              <span>📜</span>
+              <span>{hintOpen ? 'Hide Scroll' : 'Scroll of Clues'}</span>
             </button>
           )}
         </div>
+
+        <PixelPalmBanner
+          className="mc-card mb-4 aspect-[200/48] max-h-20 w-full"
+          dark={theme === 'dark'}
+        />
+
+        {hintOpen && puzzle.connection.hint && (
+          <div className="mc-card bg-amber-100 border-amber-600 p-3.5 mb-4 animate-drawer-drop">
+            <div className="flex items-center gap-2 mb-1 text-amber-900 dark:text-amber-100">
+              <span className="text-base">📜</span>
+              <span className="font-mono text-[11px] font-bold uppercase">
+                The Alchemist&apos;s Clue
+              </span>
+            </div>
+            <p className="text-[13px] sm:text-sm font-mono text-amber-950 dark:text-amber-100 italic">
+              “{puzzle.connection.hint}”
+            </p>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 xl:gap-5 mb-6">
+          {puzzle.posts.map((post) => {
+            const selectionIndex = selectedPostIds.indexOf(post.id);
+            const isSelected = selectionIndex >= 0;
+
+            return (
+              <PostCard
+                key={post.id}
+                post={post}
+                selected={isSelected}
+                selectionNumber={isSelected ? selectionIndex + 1 : undefined}
+                disabled={submitting || feedbackOpen}
+                onSelect={() => togglePostSelection(post.id)}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {feedbackOpen && stage1Feedback && (
+        <Stage1FeedbackPopup
+          feedback={stage1Feedback}
+          secondsLeft={feedbackSecondsLeft}
+          onClose={closeFeedback}
+        />
       )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 xl:gap-5 mb-6">
-        {puzzle.posts.map((post) => {
-          const selectionIndex = selectedPostIds.indexOf(post.id);
-          const isSelected = selectionIndex >= 0;
-
-          return (
-            <PostCard
-              key={post.id}
-              post={post}
-              selected={isSelected}
-              selectionNumber={isSelected ? selectionIndex + 1 : undefined}
-              disabled={submitting}
-              onSelect={() => togglePostSelection(post.id)}
-            />
-          );
-        })}
-      </div>
-
-      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center pt-3 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pt-4 sm:px-4 sm:pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          disabled={selectedPostIds.length !== 3 || submitting}
-          onClick={handleSubmit}
-          className={`pointer-events-auto mc-btn min-h-[52px] py-3 px-6 text-[11px] font-mono font-bold uppercase tracking-wide sm:min-h-[56px] sm:text-xs ${
-            selectedPostIds.length === 3 ? 'mc-btn-gold animate-pulse-gold' : 'mc-btn-slate'
-          }`}
-        >
-          {submitting
-            ? 'Crafting...'
-            : selectedPostIds.length === 3
-              ? 'Submit Connection ➔'
-              : `Select 3 Posts (${selectedPostIds.length}/3)`}
-        </button>
-      </div>
-    </div>
+    </>
   );
 };
 
@@ -401,43 +540,39 @@ type StageTwoProps = {
   submitting: boolean;
   error: string | null;
   onSubmit: (postId: string, selectedSubreddit: string) => Promise<void>;
-  onFinalize: () => void;
 };
 
-const StageTwo = ({
-  puzzle,
-  session,
-  submitting,
-  error,
-  onSubmit,
-  onFinalize,
-}: StageTwoProps) => {
+const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProps) => {
   const theme = useTheme();
   const answers = session.stage2Answers;
   const questions = puzzle.subredditQuestions;
   const answeredCount = answers.length;
   const progressPercent = Math.round((answeredCount / questions.length) * 100);
-  const allAnswered = answeredCount === questions.length;
+  const locked = submitting || session.stage === 'RESULTS';
 
   return (
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:pb-40 flex flex-col touch-pan-y">
       <QuestSteps current={2} />
 
       <div className="mc-card bg-sky-700 text-white p-3.5 sm:p-4 mb-4">
-        <div className="flex items-center justify-between mb-1">
-          <span className="mc-badge bg-amber-400 text-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">
-            STAGE 2 OF 2
-          </span>
-          <span className="mc-readable-on-color font-mono text-[11px] font-bold uppercase">
-            Biomes answered: {answeredCount}/{questions.length}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mc-badge bg-amber-400 text-zinc-950 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">
+              STAGE 2 OF 2
+            </span>
+            <span className="mc-readable-on-color font-mono text-[11px] font-bold uppercase">
+              Biomes answered: {answeredCount}/{questions.length}
+            </span>
+          </div>
+          <LiveTimer startedAt={session.startedAt} completedAt={session.completedAt} />
         </div>
 
         <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
           NAME THE SUBREDDIT
         </h2>
         <p className="mc-readable-on-color text-[13px] font-mono mt-0.5 sm:text-sm">
-          Pick a home community for each post. You can change any answer until you reveal results.
+          Pick a home community for each post. The quest finishes automatically after the third
+          answer.
         </p>
 
         <div className="mt-3 mc-xp-container">
@@ -487,7 +622,7 @@ const StageTwo = ({
                     <button
                       key={option}
                       type="button"
-                      disabled={submitting}
+                      disabled={locked}
                       aria-pressed={isSelected}
                       onClick={() => void onSubmit(question.postId, option)}
                       className={`mc-btn min-h-[48px] py-3.5 px-3 text-center font-mono text-[11px] font-bold uppercase tracking-wide transition-colors select-none touch-manipulation active:scale-[0.98] sm:text-xs ${
@@ -504,31 +639,12 @@ const StageTwo = ({
 
               {answer && (
                 <p className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 mt-3 text-center font-bold select-none">
-                  Saved: {formatSubreddit(answer.selectedSubreddit)} — tap another option to change
+                  Saved: {formatSubreddit(answer.selectedSubreddit)}
                 </p>
               )}
             </div>
           );
         })}
-      </div>
-
-      <div className="mc-card bg-emerald-50 border-emerald-600 p-5 text-center mt-5 mb-8">
-        <h3 className="font-pixel text-xs text-emerald-800 dark:text-emerald-300 uppercase mb-2">
-          {allAnswered ? 'All Biomes Explored!' : 'Finish Your Expedition'}
-        </h3>
-        <p className="text-[13px] font-mono text-zinc-900 dark:text-slate-100 mb-4 sm:text-sm">
-          {allAnswered
-            ? 'Your answers are saved. Reveal results when you are ready — correct communities stay hidden until then.'
-            : `Answer all ${questions.length} questions to unlock the final reveal.`}
-        </p>
-        <button
-          type="button"
-          onClick={onFinalize}
-          disabled={!allAnswered || submitting}
-          className="mc-btn mc-btn-gold min-h-[48px] py-3 px-8 font-mono text-[11px] font-bold uppercase select-none touch-manipulation active:scale-[0.98] sm:text-xs"
-        >
-          Reveal Final Stars & Lore ➔
-        </button>
       </div>
     </div>
   );
@@ -573,6 +689,7 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
       `🧩 CONVERGE #${puzzle.date}`,
       `Connection: ${connStatus}`,
       `Stars: ${starEmoji} (${score.starsEarned}/3)`,
+      `Time: ⏱ ${formatDuration(score.elapsedMs ?? 0)}`,
       `Streak: 🔥 ${score.streak} days`,
       `Tier: ${score.flairTier}`,
       `Play on Reddit!`,
@@ -625,6 +742,11 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
             ? `Discovered the connection & identified ${score.correctSubredditGuesses} of 3 subreddits.`
             : `Connection missed, but your daily streak has been preserved!`}
         </p>
+        {score.elapsedMs !== undefined && (
+          <p className="mt-2 text-[12px] font-mono font-bold text-zinc-900 dark:text-slate-100">
+            ⏱ Completion time: {formatDuration(score.elapsedMs)} · stars based on speed
+          </p>
+        )}
 
         <div className="mt-4 flex items-center justify-center gap-2">
           <button

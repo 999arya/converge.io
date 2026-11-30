@@ -4,6 +4,7 @@ import {
   formatSubreddit,
   getDailyPuzzleIndex,
   getFlairTier,
+  getStarsForElapsedMs,
   getTodayPuzzleId,
   shuffleWithSeed,
 } from '../../shared/gameTypes';
@@ -1041,6 +1042,7 @@ function normalizeSession(stored: Partial<GameSession>, puzzleId: string): GameS
         ? stored.stage2CurrentQuestion
         : stage2Answers.length,
     startedAt,
+    timerStarted: stored.timerStarted === true,
     completedAt: storedCompletedAt,
     score: stored.score,
     streak: stored.streak,
@@ -1135,6 +1137,7 @@ export async function getSession(
     stage2Answers: [],
     stage2CurrentQuestion: 0,
     startedAt: Date.now(),
+    timerStarted: false,
   };
   await saveSession(userId, session);
   return { session, isNew: true };
@@ -1150,8 +1153,26 @@ export async function resetSession(userId: string, puzzleId: string): Promise<Ga
     stage2Answers: [],
     stage2CurrentQuestion: 0,
     startedAt: Date.now(),
+    timerStarted: false,
   };
   await saveSession(userId, session);
+  return session;
+}
+
+export async function startGameTimer(userId: string, puzzleId: string): Promise<GameSession> {
+  const session = await readSession(userId, puzzleId);
+  if (
+    !session.timerStarted &&
+    !session.completedAt &&
+    session.stage === 'STAGE_1_READY' &&
+    session.stage1Attempts === 0 &&
+    session.stage1Correct === false &&
+    session.stage2Answers.length === 0
+  ) {
+    session.startedAt = Date.now();
+    session.timerStarted = true;
+    await saveSession(userId, session);
+  }
   return session;
 }
 
@@ -1174,6 +1195,7 @@ export async function submitStage1(
   attempts: number;
   correctCount: number;
   feedback: {
+    correct: boolean;
     correctCount: number;
     attempts: number;
     canRetry: boolean;
@@ -1193,7 +1215,13 @@ export async function submitStage1(
       correct: true,
       attempts: session.stage1Attempts,
       correctCount: 3,
-      feedback: { correctCount: 3, attempts: session.stage1Attempts, canRetry: false, failed: false },
+      feedback: {
+        correct: true,
+        correctCount: 3,
+        attempts: session.stage1Attempts,
+        canRetry: false,
+        failed: false,
+      },
       session,
     };
   }
@@ -1205,6 +1233,7 @@ export async function submitStage1(
       attempts: session.stage1Attempts,
       correctCount: 0,
       feedback: {
+        correct: false,
         correctCount: 0,
         attempts: session.stage1Attempts,
         canRetry: false,
@@ -1228,7 +1257,13 @@ export async function submitStage1(
       correct: true,
       attempts: session.stage1Attempts,
       correctCount,
-      feedback: { correctCount, attempts: session.stage1Attempts, canRetry: false, failed: false },
+      feedback: {
+        correct: true,
+        correctCount,
+        attempts: session.stage1Attempts,
+        canRetry: false,
+        failed: false,
+      },
       session,
     };
   }
@@ -1240,7 +1275,13 @@ export async function submitStage1(
     correct: false,
     attempts: session.stage1Attempts,
     correctCount,
-    feedback: { correctCount, attempts: session.stage1Attempts, canRetry: true, failed: false },
+    feedback: {
+      correct: false,
+      correctCount,
+      attempts: session.stage1Attempts,
+      canRetry: true,
+      failed: false,
+    },
     session,
   };
 }
@@ -1261,7 +1302,11 @@ export async function submitStage2(
   if (!puzzle) throw new Error('Puzzle not found');
 
   const session = await readSession(userId, puzzleId);
-  if (session.completedAt || session.stage === 'COMPLETED') {
+  if (
+    session.completedAt ||
+    session.stage === 'COMPLETED' ||
+    session.stage === 'RESULTS'
+  ) {
     throw new Error('This daily puzzle is already complete');
   }
   if (!session.stage1Correct) throw new Error('Stage 1 is not complete');
@@ -1395,13 +1440,16 @@ export async function calculateScore(userId: string, puzzleId: string): Promise<
   const correctGuesses = session.stage1Correct
     ? session.stage2Answers.filter((answer) => answer.isCorrect).length
     : 0;
-  const starsEarned = session.stage1Correct ? correctGuesses : 0;
+  const completedAt = Date.now();
+  const elapsedMs = Math.max(0, completedAt - session.startedAt);
+  const starsEarned = getStarsForElapsedMs(elapsedMs);
   const progress = await completeDailyAttempt(userId, starsEarned);
 
   const score: GameScore = {
     connectionSolved: session.stage1Correct,
     correctSubredditGuesses: correctGuesses,
     starsEarned,
+    elapsedMs,
     streak: progress.streak,
     totalCompleted: progress.totalCompleted,
     lifetimeStars: progress.lifetimeStars,
@@ -1410,7 +1458,7 @@ export async function calculateScore(userId: string, puzzleId: string): Promise<
 
   session.score = score;
   session.streak = progress.streak;
-  session.completedAt = Date.now();
+  session.completedAt = completedAt;
   session.stage = 'COMPLETED';
   await saveSession(userId, session);
 

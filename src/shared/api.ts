@@ -46,6 +46,7 @@ export type Stage1Request = {
 };
 
 export type Stage1Feedback = {
+  correct: boolean;
   correctCount: number;
   attempts: number;
   canRetry: boolean;
@@ -70,6 +71,14 @@ export type Stage2Response = {
   questionIndex: number;
   totalAnswers: number;
   complete: boolean;
+  session: PublicGameSession;
+};
+
+export type StartRequest = {
+  puzzleId: string;
+};
+
+export type StartResponse = {
   session: PublicGameSession;
 };
 

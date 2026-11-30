@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  formatDuration,
   formatSubreddit,
   getDailyPuzzleIndex,
   getFlairTier,
+  getStarsForElapsedMs,
   getTodayPuzzleId,
   shuffleWithSeed,
 } from './gameTypes.ts';
@@ -54,4 +56,19 @@ test('shuffleWithSeed is deterministic and preserves all items', () => {
 
   assert.deepEqual(first, second);
   assert.deepEqual([...first].sort(), [...items].sort());
+});
+
+test('getStarsForElapsedMs uses the 90s and 180s scoring bands', () => {
+  assert.equal(getStarsForElapsedMs(0), 3);
+  assert.equal(getStarsForElapsedMs(89_999), 3);
+  assert.equal(getStarsForElapsedMs(90_000), 2);
+  assert.equal(getStarsForElapsedMs(180_000), 2);
+  assert.equal(getStarsForElapsedMs(180_001), 1);
+});
+
+test('formatDuration renders whole seconds as minutes and seconds', () => {
+  assert.equal(formatDuration(0), '0:00');
+  assert.equal(formatDuration(89_000), '1:29');
+  assert.equal(formatDuration(90_000), '1:30');
+  assert.equal(formatDuration(185_000), '3:05');
 });

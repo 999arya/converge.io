@@ -8,6 +8,8 @@ import type {
   GetStreakResponse,
   ReplayRequest,
   ReplayResponse,
+  StartRequest,
+  StartResponse,
   Stage1Request,
   Stage1Response,
   Stage2Request,
@@ -28,6 +30,7 @@ import {
   getTodayPuzzleId,
   resetSession,
   seedPuzzles,
+  startGameTimer,
   submitStage1,
   submitStage2,
   toPublicSession,
@@ -244,6 +247,36 @@ gameApi.post('/stage2', async (c) => {
     console.error('Stage 2 submit error:', error);
     return c.json<ErrorResponse>(
       { status: 'error', message: 'Failed to submit Stage 2' },
+      500
+    );
+  }
+});
+
+gameApi.post('/start', async (c) => {
+  const auth = requireContext();
+  if (!auth) {
+    return c.json<ErrorResponse>(
+      { status: 'error', message: 'Authentication required' },
+      401
+    );
+  }
+
+  try {
+    const body = await c.req.json<StartRequest>();
+    const { puzzleId } = body;
+    if (!puzzleId) {
+      return c.json<ErrorResponse>(
+        { status: 'error', message: 'puzzleId required' },
+        400
+      );
+    }
+
+    const session = await startGameTimer(auth.userId, puzzleId);
+    return c.json<StartResponse>({ session: toPublicSession(session) });
+  } catch (error) {
+    console.error('Start game error:', error);
+    return c.json<ErrorResponse>(
+      { status: 'error', message: 'Failed to start game' },
       500
     );
   }
