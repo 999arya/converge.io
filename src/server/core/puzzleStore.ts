@@ -110,23 +110,23 @@ const DEFAULT_PUZZLES: Puzzle[] = [
     id: '2026-11-27',
     date: '2026-11-27',
     posts: [
-      { id: 'p1', title: 'Hand-cut through dovetails - 3rd attempt with gent saw', author: 'JoineryJourney', subreddit: 'woodworking', score: 3200, content: 'Third attempt at hand-cut dovetails. The pins are tighter, but the shoulders still show small gaps.', permalink: '/r/woodworking/comments/mmm' },
-      { id: 'p2', title: 'My first hand-forged knife shaped on the anvil', author: 'SmithyStart', subreddit: 'Blacksmith', score: 2800, content: 'First blade forged from scratch. Lots of filing and sanding, but the tang and edge finally came together.', permalink: '/r/Blacksmith/comments/nnn' },
-      { id: 'p3', title: 'Fountain pen nib smoothing and brass flossing results', author: 'NibMeister', subreddit: 'fountainpens', score: 1800, content: 'Smoothed a stubborn nib with mylar and brass sheets. It now writes wet without catching on the paper.', permalink: '/r/fountainpens/comments/ooo' },
-      { id: 'p4', title: 'Learning finger tricks for 3x3 speedcubing', author: 'CubeDrills', subreddit: 'Cubing', score: 1500, content: 'Practicing trigger sequences and lookahead drills to cut my average down below 20 seconds.', permalink: '/r/Cubing/comments/ppp' },
-      { id: 'p5', title: 'Render farm queue optimization for an animation studio', author: 'QueueTuner', subreddit: 'sysadmin', score: 4200, content: 'Reordered the render queue and added priority tags so the nightly batch finishes before morning.', permalink: '/r/sysadmin/comments/qqq' },
+      { id: 'p1', title: 'First knife forged from a leaf spring - quench and temper done', author: 'SmithyStart', subreddit: 'Blacksmith', score: 2800, content: 'Forged a small hunting knife from an old leaf spring, normalized it twice, then quenched in warm oil and tempered it in the oven.', permalink: '/r/Blacksmith/comments/nnn' },
+      { id: 'p2', title: 'Damascus billet: 1084 and 15N20 stacked and forge welded', author: 'LayerSmith', subreddit: 'Bladesmith', score: 3400, content: 'Stacked twelve layers of 1084 and 15N20, fluxed each heat, and drew the billet out by hand under the power hammer.', permalink: '/r/Bladesmith/comments/ooo' },
+      { id: 'p3', title: 'Hand-forged axe head hung on a hickory handle', author: 'AnvilAcres', subreddit: 'Axecraft', score: 1900, content: 'Forged the eye with a drift, filed the cheeks, and hung the head with a wooden wedge and steel cross wedge.', permalink: '/r/Axecraft/comments/ppp' },
+      { id: 'p4', title: 'Fountain pen nib smoothing and brass flossing results', author: 'NibMeister', subreddit: 'fountainpens', score: 1800, content: 'Smoothed a stubborn nib with mylar and brass sheets. It now writes wet without catching on the paper.', permalink: '/r/fountainpens/comments/qqq' },
+      { id: 'p5', title: 'Learning finger tricks for 3x3 speedcubing', author: 'CubeDrills', subreddit: 'Cubing', score: 1500, content: 'Practicing trigger sequences and lookahead drills to cut my average down below 20 seconds.', permalink: '/r/Cubing/comments/rrr' },
     ],
     connection: {
-      theme: 'Patient Hand Craftsmanship',
-      explanation: 'Traditional manual shaping with specialized hand tools: sawing dovetail pins in timber, forging red-hot iron on an anvil, and microscopic tuning of gold pen nibs.',
-      hint: 'Look for patience and specialized manual shaping using historic artisanal hand tools.',
+      theme: 'Hammer, Anvil & Quench',
+      explanation: 'All three posts shape glowing steel by hand: forging a knife from spring steel, forge-welding a layered Damascus billet, and drifting the eye of an axe head before heat treatment.',
+      hint: 'Look for glowing steel, hammer marks, an anvil, and a final quench.',
       connectedPostIds: ['p1', 'p2', 'p3'],
       distractorPostIds: ['p4', 'p5'],
     },
     subredditQuestions: [
-      { postId: 'p1', correctSubreddit: 'r/woodworking', options: ['r/woodworking', 'r/carpentry', 'r/Joinery'], description: 'Fine woodworkers creating furniture, hand-cut dovetails, and heirloom pieces.' },
-      { postId: 'p2', correctSubreddit: 'r/Blacksmith', options: ['r/Blacksmith', 'r/Bladesmith', 'r/metalworking'], description: 'Bladesmiths and blacksmiths shaping glowing steel with hammer and anvil.' },
-      { postId: 'p3', correctSubreddit: 'r/fountainpens', options: ['r/fountainpens', 'r/PenAddicts', 'r/Calligraphy'], description: 'Lovers of analog ink, nib grinds, and vintage writing instruments.' },
+      { postId: 'p1', correctSubreddit: 'r/Blacksmith', options: ['r/Blacksmith', 'r/Bladesmith', 'r/metalworking'], description: 'Blacksmiths forging tools, hardware, and blades by hammer and anvil.' },
+      { postId: 'p2', correctSubreddit: 'r/Bladesmith', options: ['r/Bladesmith', 'r/Blacksmith', 'r/knifemaking'], description: 'Bladesmiths forging Damascus billets, knife profiles, and heat treatments.' },
+      { postId: 'p3', correctSubreddit: 'r/Axecraft', options: ['r/Axecraft', 'r/Bushcraft', 'r/Blacksmith'], description: 'Axe makers and users hanging heads, tuning edges, and restoring handles.' },
     ],
   },
   {
@@ -135,21 +135,21 @@ const DEFAULT_PUZZLES: Puzzle[] = [
     posts: [
       { id: 'p1', title: 'Snowflake under microscope - stellar dendrite at 40x', author: 'SnowCrystals', subreddit: 'microscopy', score: 5200, content: 'Stellar dendrite snowflake captured under a microscope before it melted. The branching is almost perfect.', permalink: '/r/microscopy/comments/sss' },
       { id: 'p2', title: 'Butterfly iridescent wing scales at 500x magnification', author: 'WingWatcher', subreddit: 'Entomology', score: 3100, content: 'Butterfly wing scales at 500x. The ridges create the color even though the scales themselves are clear.', permalink: '/r/Entomology/comments/ttt' },
-      { id: 'p3', title: 'High-density PCB traces - 0.1mm micro-spacing', author: 'HardwareHacker', subreddit: 'PrintedCircuitBoard', score: 1800, content: 'PCB traces spaced at 0.1mm. Routing is tight but the manufacturer says it is within spec.', permalink: '/r/PrintedCircuitBoard/comments/uuu' },
+      { id: 'p3', title: 'Pollen grains under the scanning electron microscope', author: 'PollenCounter', subreddit: 'botany', score: 1800, content: 'A sample of wildflower pollen coated in gold and imaged at 2,000x. The spiky outer shells are species-specific.', permalink: '/r/botany/comments/uuu' },
       { id: 'p4', title: 'Aurora bands over a frozen lake', author: 'NorthSky', subreddit: 'EarthPorn', score: 7200, content: 'Green aurora ribbons reflected across the ice on a calm, clear night.', permalink: '/r/EarthPorn/comments/www' },
       { id: 'p5', title: 'Large format film scan of a city street', author: 'FilmScanner', subreddit: 'analog', score: 2100, content: 'A high-resolution scan of a 4x5 negative with tiny storefront lettering still readable.', permalink: '/r/analog/comments/vvv' },
     ],
     connection: {
-      theme: 'Intricate Microscopic Geometries',
-      explanation: 'Revealing the tiny ordered structures invisible to the naked eye: branching snowflake crystals, photonic butterfly wing scales, and sub-millimeter copper circuit traces.',
-      hint: 'Structures unseen by the naked eye until magnified under optical lenses.',
+      theme: 'Natural Patterns Under the Microscope',
+      explanation: 'Magnification reveals repeating natural geometry that is invisible to the naked eye: branching snowflake dendrites, ridged butterfly wing scales, and sculpted pollen grain shells.',
+      hint: 'All three are natural subjects photographed under high magnification.',
       connectedPostIds: ['p1', 'p2', 'p3'],
       distractorPostIds: ['p4', 'p5'],
     },
     subredditQuestions: [
       { postId: 'p1', correctSubreddit: 'r/microscopy', options: ['r/microscopy', 'r/MicroPorn', 'r/MacroPhotography'], description: 'Exploring the microscopic universe through light and electron lenses.' },
       { postId: 'p2', correctSubreddit: 'r/Entomology', options: ['r/Entomology', 'r/BiologyPorn', 'r/insects'], description: 'Scientists and insect enthusiasts studying micro-structures of arthropods.' },
-      { postId: 'p3', correctSubreddit: 'r/PrintedCircuitBoard', options: ['r/PrintedCircuitBoard', 'r/electronics', 'r/hardware'], description: 'Electrical engineers routing traces and micro-vias on dense circuit boards.' },
+      { postId: 'p3', correctSubreddit: 'r/botany', options: ['r/botany', 'r/microscopy', 'r/gardening'], description: 'Plant enthusiasts identifying species, pollen, and microscopic plant structures.' },
     ],
   },
   {
@@ -158,21 +158,21 @@ const DEFAULT_PUZZLES: Puzzle[] = [
     posts: [
       { id: 'p1', title: 'Milky Way core over abandoned desert gas station', author: 'AstroNomad', subreddit: 'astrophotography', score: 6200, content: 'Milky Way over an abandoned gas station on a moonless night. 20-second exposure at f/2.8.', permalink: '/r/astrophotography/comments/yyy' },
       { id: 'p2', title: 'Light painting - orbital tool stencil in the dark', author: 'LightPainter', subreddit: 'lightpainting', score: 2800, content: 'Orbital light painting trial. Spinning a glowing tool while walking around the camera.', permalink: '/r/lightpainting/comments/zzz' },
-      { id: 'p3', title: 'High-power thrower beam cutting through mountain fog', author: 'GearTester', subreddit: 'flashlight', score: 3400, content: 'Headlamp and thrower beam comparison across four models. Flood versus throw matters more than raw lumens.', permalink: '/r/flashlight/comments/aaaa' },
+      { id: 'p3', title: 'Star trail spiral over a desert arch - 3 hour exposure', author: 'StarTrails', subreddit: 'LandscapeAstro', score: 3400, content: 'Stacked 300 frames to build a clean star trail spiral around the north celestial pole while moonlight lit the arch.', permalink: '/r/LandscapeAstro/comments/aaaa' },
       { id: 'p4', title: 'Sunrise over a mountain ridge', author: 'TrailDawn', subreddit: 'EarthPorn', score: 8500, content: 'Golden light spilling over the ridge before the crowds arrived.', permalink: '/r/EarthPorn/comments/cccc' },
       { id: 'p5', title: 'Product photo lighting setup in a small studio', author: 'StudioLight', subreddit: 'photography', score: 2100, content: 'Softboxes and a reflector taped to a stand for a clean catalog shot.', permalink: '/r/photography/comments/dddd' },
     ],
     connection: {
-      theme: 'Illuminating the Night',
-      explanation: 'Mastering and capturing intentional light after dark: deep-space long exposures of the Milky Way, choreographed light-painting stencils, and ultra-high-candela flashlight beams.',
-      hint: 'Harnessing and capturing rays of light piercing through pitch black night.',
+      theme: 'Long Exposures After Dark',
+      explanation: 'All three posts use long camera exposures to collect light after sunset: the Milky Way core, choreographed light painting, and stacked star trails.',
+      hint: 'Every shot needs a long exposure to capture light after dark.',
       connectedPostIds: ['p1', 'p2', 'p3'],
       distractorPostIds: ['p4', 'p5'],
     },
     subredditQuestions: [
       { postId: 'p1', correctSubreddit: 'r/astrophotography', options: ['r/astrophotography', 'r/EarthPorn', 'r/SpacePorn'], description: 'Photographers capturing distant nebulae, galaxies, and celestial star fields.' },
       { postId: 'p2', correctSubreddit: 'r/lightpainting', options: ['r/lightpainting', 'r/ExposurePorn', 'r/nightphotography'], description: 'Long-exposure artists painting dazzling trails of light against night skies.' },
-      { postId: 'p3', correctSubreddit: 'r/flashlight', options: ['r/flashlight', 'r/EDC', 'r/CampingGear'], description: 'Illumination enthusiasts testing emitters, color temperature, and beam throw.' },
+      { postId: 'p3', correctSubreddit: 'r/LandscapeAstro', options: ['r/LandscapeAstro', 'r/astrophotography', 'r/nightphotography'], description: 'Night-sky photographers pairing landscapes with stars and long exposures.' },
     ],
   },
   {
@@ -221,10 +221,10 @@ type ThemeSeed = {
 const EXTRA_THEME_SEEDS: ThemeSeed[] = [
   {
     slug: 'miniature-worlds',
-    theme: 'Miniature Worlds in Macro',
+    theme: 'Miniature Model Worlds',
     explanation:
-      'Tiny handcrafted scenes and extreme close-ups make ordinary objects feel like entire miniature worlds.',
-    hint: 'Look for tiny crafted scenes, scale models, and extreme close-up photography.',
+      'Hand-built scenes at tiny scale: a rain-soaked diorama alley, a lit dollhouse study, and a detailed model railway depot.',
+    hint: 'Look for tiny hand-built scenes, scale models, and miniature details.',
     connected: [
       {
         title: 'Macro shot of a tiny rainy street diorama',
@@ -245,13 +245,13 @@ const EXTRA_THEME_SEEDS: ThemeSeed[] = [
         description: 'Dollhouse hobbyists detailing rooms at miniature scale.',
       },
       {
-        title: 'Extreme close-up makes a miniature garden look full size',
-        author: 'MacroLens',
-        subreddit: 'macroPhotography',
+        title: 'N-scale railway depot with hand-laid track and ballast',
+        author: 'TinyTracks',
+        subreddit: 'modeltrains',
         score: 2600,
         content:
-          'Using a 5x magnification lens, a pocket-sized moss garden looks like a full forest floor.',
-        description: 'Photographers capturing tiny subjects at extreme magnification.',
+          'Scratch-built a depot, laid the turnouts by hand, and weathered the ballast to match an old branch line.',
+        description: 'Model railroaders building layouts, scenery, and scale rolling stock.',
       },
     ],
     distractors: [
@@ -570,11 +570,12 @@ const EXTRA_THEME_SEEDS: ThemeSeed[] = [
         content: 'French cleat walls and rolling cabinets for a large garage shop.',
       },
       {
-        title: 'Backyard shed turned into a studio',
-        author: 'ShedStudio',
-        subreddit: 'DIY',
-        score: 1900,
-        content: 'Insulation, a small heater, and a new door made the shed usable in winter.',
+        title: 'Open-plan loft renovation with a double-height ceiling',
+        author: 'BigRoomStudio',
+        subreddit: 'InteriorDesign',
+        score: 2400,
+        content:
+          'Removed interior walls to open up 1,200 square feet of living space beneath the original timber beams.',
       },
     ],
   },
@@ -650,23 +651,23 @@ const POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
     p5: 'library wallpaper restoration',
   },
   '2026-11-27': {
-    p1: 'hand cut dovetails',
-    p2: 'hand forged knife',
-    p3: 'fountain pen nib smoothing',
-    p4: 'speedcubing finger tricks',
-    p5: 'render farm queue optimization',
+    p1: 'hand forged knife leaf spring',
+    p2: 'damascus billet forge welded',
+    p3: 'hand forged axe head',
+    p4: 'fountain pen nib smoothing',
+    p5: 'speedcubing finger tricks',
   },
   '2026-11-28': {
     p1: 'snowflake microscope',
     p2: 'butterfly wing scales microscope',
-    p3: 'pcb traces',
+    p3: 'pollen grains electron microscope',
     p4: 'aurora frozen lake',
     p5: 'large format film scan city street',
   },
   '2026-11-29': {
     p1: 'astrophotography milky way',
     p2: 'light painting photography',
-    p3: 'flashlight headlamp comparison',
+    p3: 'star trails landscape astro',
     p4: 'sunrise mountain ridge',
     p5: 'product photo lighting studio',
   },
@@ -680,10 +681,10 @@ const POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
 };
 
 const EXTRA_POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
-  'Miniature Worlds in Macro': {
+  'Miniature Model Worlds': {
     p1: 'miniature rainy street diorama',
     p2: 'dollhouse miniature room lighting',
-    p3: 'miniature garden macro lens',
+    p3: 'n scale model railway depot',
     p4: '35mm film roll home developing',
     p5: 'macro water droplets spider web',
   },
@@ -727,7 +728,7 @@ const EXTRA_POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
     p2: '190 square foot tiny house loft',
     p3: 'minimalist apartment hidden storage',
     p4: 'workshop french cleat organization',
-    p5: 'backyard shed studio',
+    p5: 'open plan loft renovation',
   },
 };
 
@@ -735,11 +736,11 @@ const THEME_SIGNAL_TERMS: Record<string, string[]> = {
   'Fermentation & Temperature Control': ['ferment', 'sourdough', 'starter', 'yeast', 'kveik', 'lacto', 'cold retard'],
   'The Art of the Razor Edge': ['sharpen', 'edge', 'bevel', 'burr', 'whetstone', 'waterstone', 'hones', 'hair'],
   'Urban Decay & Nature Reclaiming': ['abandoned', 'overgrown', 'vines', 'moss', 'decay', 'ruin', 'factory', 'theater', 'sidewalk'],
-  'Patient Hand Craftsmanship': ['hand-cut', 'hand forged', 'forged', 'dovetail', 'nib', 'chisel', 'anvil', 'saddle', 'hand tool'],
-  'Intricate Microscopic Geometries': ['microscope', 'magnification', '500x', '40x', 'traces', 'pcb', 'micro', 'crystal', 'wing scales', 'snowflake'],
-  'Illuminating the Night': ['night', 'light painting', 'milky way', 'flashlight', 'beam', 'long exposure', 'bioluminescent', 'illumination'],
+  'Hammer, Anvil & Quench': ['forge', 'forged', 'anvil', 'quench', 'damascus', 'blade', 'hammer', 'steel', 'axe', 'temper'],
+  'Natural Patterns Under the Microscope': ['microscope', 'magnification', '500x', '40x', 'micro', 'crystal', 'wing scales', 'snowflake', 'pollen', 'electron'],
+  'Long Exposures After Dark': ['long exposure', 'night', 'milky way', 'light painting', 'star trail', 'astro', 'exposure'],
   'Bringing Antiques Back to Life': ['restor', 'vintage', 'antique', 'century', 'rebinding', 'tube amp', 'cast iron', 'watch'],
-  'Miniature Worlds in Macro': ['miniature', 'diorama', 'scale', 'mini', 'macro', 'tiny', 'close-up'],
+  'Miniature Model Worlds': ['miniature', 'diorama', 'scale', 'dollhouse', 'model railway', 'model train', 'n-scale', 'tiny'],
   'Bringing Vintage Cameras Back': ['camera', 'rangefinder', 'lens', 'film', 'shutter', 'folding camera', 'light seals'],
   'Neon Nights After Dark': ['neon', 'night', 'long exposure', 'wet pavement', 'street signs', 'glowing', 'midnight'],
   'Backyard Bird Engineering': ['bird', 'feeder', 'nesting', 'wren', 'chickadee', 'nest box', 'window'],
@@ -811,28 +812,35 @@ async function findThumbnailUrl(post: Post): Promise<string | undefined> {
   return directUrl;
 }
 
-function hasThemeSignal(post: Post, signalTerms: string[]): boolean {
-  if (signalTerms.length === 0) return true;
+function countThemeSignals(post: Post, signalTerms: string[]): number {
+  if (signalTerms.length === 0) return 0;
 
   const haystack = `${post.title} ${post.body ?? ''}`.toLowerCase();
-  return signalTerms.some((term) => haystack.includes(term.toLowerCase()));
+  return signalTerms.filter((term) => haystack.includes(term.toLowerCase())).length;
 }
+
+type RealPostSearch = {
+  query: string;
+  subredditName?: string;
+  minimumMatches: number;
+};
 
 async function findRealPostMatch(
   query: string,
   subredditName: string,
   signalTerms: string[]
 ): Promise<RealPostMatch | null> {
-  const searches = [
-    { query, subredditName },
-    { query },
+  const searches: RealPostSearch[] = [
+    { query, subredditName, minimumMatches: signalTerms.length > 0 ? 1 : 0 },
+    { query, minimumMatches: signalTerms.length > 0 ? 2 : 0 },
   ];
 
   for (const search of searches) {
     try {
       const posts = await reddit
         .searchPosts({
-          ...search,
+          query: search.query,
+          ...(search.subredditName ? { subredditName: search.subredditName } : {}),
           sort: 'top',
           timeframe: 'all',
           limit: 8,
@@ -842,7 +850,7 @@ async function findRealPostMatch(
 
       for (const post of posts) {
         if (!isSafePost(post)) continue;
-        if (!hasThemeSignal(post, signalTerms)) continue;
+        if (countThemeSignals(post, signalTerms) < search.minimumMatches) continue;
         const thumbnailUrl = await findThumbnailUrl(post);
         if (thumbnailUrl) return { post, thumbnailUrl };
       }
@@ -887,6 +895,7 @@ async function enrichPuzzleWithRealPosts(puzzle: Puzzle): Promise<Puzzle> {
   const queries = POST_SEARCH_QUERIES[puzzle.id] ?? {};
   const extraQueries = EXTRA_POST_SEARCH_QUERIES[puzzle.connection.theme] ?? {};
   const signalTerms = THEME_SIGNAL_TERMS[puzzle.connection.theme] ?? [];
+  const distractorPostIds = new Set(puzzle.connection.distractorPostIds);
   const posts: PuzzlePost[] = [];
 
   for (const seedPost of puzzle.posts) {
@@ -894,7 +903,7 @@ async function enrichPuzzleWithRealPosts(puzzle: Puzzle): Promise<Puzzle> {
     const match = await findRealPostMatch(
       query,
       stripSubredditPrefix(seedPost.subreddit),
-      signalTerms
+      distractorPostIds.has(seedPost.id) ? [] : signalTerms
     );
     posts.push(
       match
@@ -930,7 +939,7 @@ export type UserProgress = {
   flairTier: FlairTier;
 };
 
-const PUZZLE_VERSION = '8';
+const PUZZLE_VERSION = '9';
 const THUMBNAIL_RETRY_MS = 10 * 60 * 1000;
 
 export async function seedPuzzles(): Promise<void> {
@@ -958,9 +967,18 @@ export async function ensurePuzzlesSeeded(): Promise<void> {
   const lastAttempt = lastAttemptValue ? Number(lastAttemptValue) : 0;
   const retryDue =
     !Number.isFinite(lastAttempt) || Date.now() - lastAttempt >= THUMBNAIL_RETRY_MS;
+  const versionChanged = currentVersion !== PUZZLE_VERSION;
 
-  if (currentVersion !== PUZZLE_VERSION || (hasThumbnails !== '1' && retryDue)) {
+  if (versionChanged || (hasThumbnails !== '1' && retryDue)) {
     await seedPuzzles();
+  }
+
+  if (versionChanged) {
+    // Extra theme puzzles are enriched lazily, so drop their cached copies to
+    // pick up rewritten content after a puzzle-version bump.
+    await Promise.all(
+      EXTRA_THEME_SEEDS.map((seed) => redis.del(`${KEYS.PUZZLE}${seed.slug}`))
+    );
   }
 }
 
