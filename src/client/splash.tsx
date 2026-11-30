@@ -113,7 +113,7 @@ export const Splash = ({ onStart }: SplashProps) => {
               <h1 className="font-pixel text-xs sm:text-sm tracking-wider uppercase text-amber-300 drop-shadow-[1px_1px_0_#000]">
                 CONVERGE
               </h1>
-              <p className="mc-readable-on-color text-[9px] font-mono uppercase">
+              <p className="mc-readable-on-color font-mono text-[11px] font-bold uppercase">
                 DAILY REDDIT DISCOVERY QUEST
               </p>
             </div>
@@ -138,22 +138,22 @@ export const Splash = ({ onStart }: SplashProps) => {
 
         <div className="grid grid-cols-4 gap-1.5 text-center">
           <div className="mc-card bg-white p-1.5">
-            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
-            <p className="font-pixel text-[11px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥{streak}</p>
+            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Streak</p>
+            <p className="font-mono text-[12px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥{streak}</p>
           </div>
           <div className="mc-card bg-white p-1.5">
-            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Stars</p>
-            <p className="font-pixel text-[11px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐{lifetimeStars}</p>
+            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Stars</p>
+            <p className="font-mono text-[12px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐{lifetimeStars}</p>
           </div>
           <div className="mc-card bg-white p-1.5">
-            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
-            <p className="font-pixel text-[11px] text-emerald-700 font-bold mt-0.5">
+            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Solved</p>
+            <p className="font-mono text-[12px] text-emerald-700 font-bold mt-0.5">
               {totalCompleted}
             </p>
           </div>
           <div className="mc-card bg-white p-1.5">
-            <p className="text-[9px] font-mono text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
-            <p className="font-pixel text-[8px] text-purple-800 dark:text-purple-300 font-bold mt-1 truncate">
+            <p className="text-[10px] font-mono font-bold text-zinc-900 dark:text-slate-100 uppercase">Tier</p>
+            <p className="font-mono text-[10px] sm:text-[11px] text-purple-800 dark:text-purple-300 font-bold mt-1 truncate">
               {flairTier}
             </p>
           </div>
@@ -194,21 +194,21 @@ export const Splash = ({ onStart }: SplashProps) => {
         </div>
       </div>
 
-      <footer className="mt-auto shrink-0 flex flex-col gap-2 pb-1">
+      <footer className="mt-auto shrink-0 flex flex-col gap-2 pb-[calc(0.25rem+env(safe-area-inset-bottom))]">
         <button
           type="button"
           onClick={handleStart}
-          className="w-full mc-btn mc-btn-gold py-3 px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[48px]"
+          className="w-full mc-btn mc-btn-gold py-3 px-4 font-mono text-[12px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider animate-pulse-gold select-none touch-manipulation active:translate-y-1 relative z-10 shadow-[0_4px_0_#090d16] min-h-[48px]"
         >
           <span>⚔️</span>
           <span>{isCompleted ? "VIEW TODAY'S RESULT" : 'START GAME'}</span>
           <span>➔</span>
         </button>
 
-        <div className="flex items-center justify-center gap-3 text-[10px] font-mono text-zinc-900 dark:text-slate-100">
+        <div className="flex items-center justify-center gap-3 font-mono text-[11px] font-bold text-zinc-900 dark:text-slate-100">
           <button
             type="button"
-            className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
+            className="inline-flex min-h-[40px] items-center hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
             onClick={() => {
               sounds.playClick();
               navigateTo('https://developers.reddit.com/docs');
@@ -219,7 +219,7 @@ export const Splash = ({ onStart }: SplashProps) => {
           <span>·</span>
           <button
             type="button"
-            className="hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
+            className="inline-flex min-h-[40px] items-center hover:text-amber-800 dark:hover:text-amber-300 underline cursor-pointer"
             onClick={() => {
               sounds.playClick();
               navigateTo('https://www.reddit.com/r/Devvit');

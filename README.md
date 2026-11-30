@@ -25,11 +25,11 @@ Each daily puzzle contains:
 - Correctness is hidden until results are revealed.
 - Each correct answer earns 1 star.
 
-### Development replay
+### Replay and practice
 
-- A yellow **Replay (Dev)** button appears after a wrong Stage 1 attempt, and a **Replay Daily Challenge (Dev)** button appears on the results screen.
+- A yellow **Try Again** button appears after a wrong Stage 1 attempt, and a **Replay Daily Challenge** button appears on the results screen.
 - Replay clears only the current puzzle session. Daily stars, streak, and totals are still awarded at most once per day.
-- `src/shared/gameConfig.ts` contains the temporary controls: set `DEV_REPLAY_ENABLED` to `false` and `STAGE1_ATTEMPT_CAP` to `3` when the production three-attempt rule is enabled.
+- `src/shared/gameConfig.ts` keeps replay enabled for playtesting and Stage 1 attempts unlimited. Change `DEV_REPLAY_ENABLED` and `STAGE1_ATTEMPT_CAP` only when shipping the production three-attempt rule.
 
 ## Project Structure
 
@@ -62,7 +62,7 @@ During seeding, each hand-curated puzzle slot is replaced with a real Reddit pos
 - `GET /api/game/puzzle` - Load the public puzzle and session.
 - `POST /api/game/stage1` - Submit the 3-post selection.
 - `POST /api/game/stage2` - Save or replace one subreddit answer.
-- `POST /api/game/replay` - Development-only session reset.
+- `POST /api/game/replay` - Clears the current puzzle session for a replay.
 - `POST /api/game/finalize` - Finalize score and return the reveal.
 - `GET /api/game/streak` - Load streak, completed count, and flair.
 - `POST /api/game/seed` - Re-seed puzzles manually if needed.
@@ -86,9 +86,10 @@ A completed attempt counts even with wrong answers. Missing a day resets the str
 ```bash
 npm install
 npm run dev
-npm run test:types
-npx eslint src --ext .ts,.tsx
+npm run type-check
+npm run lint
 npm run build
+npm run test:unit
 ```
 
 Playtest URL:

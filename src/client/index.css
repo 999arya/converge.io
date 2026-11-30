@@ -79,12 +79,12 @@ body {
 
 /* 3D Extruded Buttons */
 .mc-btn {
-  font-family: 'Press Start 2P', monospace;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 40px;
   border-width: 2px;
   border-style: solid;
   border-color: #090d16;
@@ -250,7 +250,6 @@ body {
 
 /* Minecraft Badge */
 .mc-badge {
-  font-family: 'Press Start 2P', monospace;
   border: 2px solid #090d16;
   box-shadow: 2px 2px 0 #090d16;
   display: inline-flex;
@@ -778,7 +777,11 @@ html.dark body {
 /* Focus styles */
 *:focus-visible {
   outline: 3px solid #f59e0b;
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -786,6 +789,7 @@ html.dark body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

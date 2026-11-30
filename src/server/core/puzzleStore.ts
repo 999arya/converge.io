@@ -5,6 +5,7 @@ import {
   getDailyPuzzleIndex,
   getFlairTier,
   getTodayPuzzleId,
+  shuffleWithSeed,
 } from '../../shared/gameTypes';
 import type {
   FlairTier,
@@ -41,7 +42,7 @@ const DEFAULT_PUZZLES: Puzzle[] = [
       { id: 'p2', title: 'Crumb shot & tangy funk: 75% hydration, cold retard 18h', author: 'FermentLover', subreddit: 'fermentation', score: 1800, content: 'Sharing the crumb from an overnight bake. 75% hydration, an 18-hour cold retard, and great sour tang from wild yeast.', permalink: '/r/fermentation/comments/def456' },
       { id: 'p3', title: 'Kveik yeast fermentation kicked off at 90°F in 3 hours', author: 'GrainBrewer', subreddit: 'Homebrewing', score: 2100, content: 'High-temp fermentation with Voss Kveik. Pitched at 90°F and krausen is already touching the airlock.', permalink: '/r/Homebrewing/comments/ghi789' },
       { id: 'p4', title: 'My Ender 3 prints perfect benchys now', author: 'PrintMaster', subreddit: '3Dprinting', score: 3200, content: 'After a week of calibration, the benchys finally came out clean. No stringing and the corners look sharp.', permalink: '/r/3Dprinting/comments/jkl012' },
-      { id: 'p5', title: 'Sourdough starter smells like acetone - normal?', author: 'WorriedBaker', subreddit: 'AskBaking', score: 500, content: 'Troubleshooting question: starter smells like acetone after a missed feeding. Is it safe to keep using it?', permalink: '/r/AskBaking/comments/pqr678' },
+      { id: 'p5', title: 'Bench power supply thermal cutoff after a long render', author: 'BenchTinkerer', subreddit: 'electronics', score: 900, content: 'Heatsink and fan curve checks after the supply shut down during an overnight render. The thermal cutoff tripped at 72°C.', permalink: '/r/electronics/comments/pqr678' },
     ],
     connection: {
       theme: 'Fermentation & Temperature Control',
@@ -86,8 +87,8 @@ const DEFAULT_PUZZLES: Puzzle[] = [
       { id: 'p1', title: 'Abandoned theater - nature taking over the stage', author: 'UrbexPhoto', subreddit: 'AbandonedPorn', score: 4500, content: 'Found this theater completely overtaken by vines. The stage is now a moss carpet and the balcony is unsafe.', permalink: '/r/AbandonedPorn/comments/ggg' },
       { id: 'p2', title: 'Vines consuming an old 19th-century factory', author: 'DecayHunter', subreddit: 'UrbanExploration', score: 2800, content: 'Old factory walls are disappearing under creepers. These were taken during an allowed urban exploration walk.', permalink: '/r/UrbanExploration/comments/hhh' },
       { id: 'p3', title: 'Moss carpet colonized a cracked city sidewalk', author: 'SidewalkBotanist', subreddit: 'moss', score: 1200, content: 'Moss colonized the cracks in a city sidewalk after weeks of rain. It looks like a tiny green map.', permalink: '/r/moss/comments/iii' },
-      { id: 'p4', title: 'Ferns in brick mortar - identification help?', author: 'PlantID', subreddit: 'whatsthisplant', score: 400, content: 'Can anyone identify this fern growing out of a brick wall? It appears every spring in the same spot.', permalink: '/r/whatsthisplant/comments/kkk' },
-      { id: 'p5', title: 'Lichen patterns on historic gravestones', author: 'LichenLover', subreddit: 'lichens', score: 300, content: 'Lichen patterns on old gravestones are surprisingly colorful. Sharing a macro shot and the general location.', permalink: '/r/lichens/comments/lll' },
+      { id: 'p4', title: 'New bike lane markings downtown after repaving', author: 'CityMapper', subreddit: 'urbanplanning', score: 1200, content: 'Fresh green lanes and protected intersections appeared after the repaving project finished this week.', permalink: '/r/urbanplanning/comments/kkk' },
+      { id: 'p5', title: 'Library restoration reveals original 1890s wallpaper', author: 'HistoricRooms', subreddit: 'Architecture', score: 900, content: 'Crews uncovered layered wallpaper behind a late-century bookshelf during an interior restoration.', permalink: '/r/Architecture/comments/lll' },
     ],
     connection: {
       theme: 'Urban Decay & Nature Reclaiming',
@@ -109,8 +110,8 @@ const DEFAULT_PUZZLES: Puzzle[] = [
       { id: 'p1', title: 'Hand-cut through dovetails - 3rd attempt with gent saw', author: 'JoineryJourney', subreddit: 'woodworking', score: 3200, content: 'Third attempt at hand-cut dovetails. The pins are tighter, but the shoulders still show small gaps.', permalink: '/r/woodworking/comments/mmm' },
       { id: 'p2', title: 'My first hand-forged knife shaped on the anvil', author: 'SmithyStart', subreddit: 'Blacksmith', score: 2800, content: 'First blade forged from scratch. Lots of filing and sanding, but the tang and edge finally came together.', permalink: '/r/Blacksmith/comments/nnn' },
       { id: 'p3', title: 'Fountain pen nib smoothing and brass flossing results', author: 'NibMeister', subreddit: 'fountainpens', score: 1800, content: 'Smoothed a stubborn nib with mylar and brass sheets. It now writes wet without catching on the paper.', permalink: '/r/fountainpens/comments/ooo' },
-      { id: 'p4', title: 'Leather wallet - saddle stitching with waxed thread', author: 'LeatherCrafter', subreddit: 'Leathercraft', score: 1500, content: 'Saddle-stitched a leather wallet with waxed thread. Learning to keep the stitch tension even.', permalink: '/r/Leathercraft/comments/ppp' },
-      { id: 'p5', title: 'Mechanical keyboard switch lubing & spring swapping', author: 'SwitchScientist', subreddit: 'MechanicalKeyboards', score: 4200, content: 'Switch lubing guide with before-and-after video. Linear switches feel completely different afterward.', permalink: '/r/MechanicalKeyboards/comments/qqq' },
+      { id: 'p4', title: 'Learning finger tricks for 3x3 speedcubing', author: 'CubeDrills', subreddit: 'Cubing', score: 1500, content: 'Practicing trigger sequences and lookahead drills to cut my average down below 20 seconds.', permalink: '/r/Cubing/comments/ppp' },
+      { id: 'p5', title: 'Render farm queue optimization for an animation studio', author: 'QueueTuner', subreddit: 'sysadmin', score: 4200, content: 'Reordered the render queue and added priority tags so the nightly batch finishes before morning.', permalink: '/r/sysadmin/comments/qqq' },
     ],
     connection: {
       theme: 'Patient Hand Craftsmanship',
@@ -132,8 +133,8 @@ const DEFAULT_PUZZLES: Puzzle[] = [
       { id: 'p1', title: 'Snowflake under microscope - stellar dendrite at 40x', author: 'SnowCrystals', subreddit: 'microscopy', score: 5200, content: 'Stellar dendrite snowflake captured under a microscope before it melted. The branching is almost perfect.', permalink: '/r/microscopy/comments/sss' },
       { id: 'p2', title: 'Butterfly iridescent wing scales at 500x magnification', author: 'WingWatcher', subreddit: 'Entomology', score: 3100, content: 'Butterfly wing scales at 500x. The ridges create the color even though the scales themselves are clear.', permalink: '/r/Entomology/comments/ttt' },
       { id: 'p3', title: 'High-density PCB traces - 0.1mm micro-spacing', author: 'HardwareHacker', subreddit: 'PrintedCircuitBoard', score: 1800, content: 'PCB traces spaced at 0.1mm. Routing is tight but the manufacturer says it is within spec.', permalink: '/r/PrintedCircuitBoard/comments/uuu' },
-      { id: 'p4', title: 'Salt crystal formation time-lapse', author: 'CrystalGrower', subreddit: 'crystals', score: 2200, content: 'Time lapse of salt crystals forming as water evaporates. The geometry changes every frame.', permalink: '/r/crystals/comments/www' },
-      { id: 'p5', title: 'CPU die shot - Ryzen 7000 delidded package', author: 'SiliconSleuth', subreddit: 'hardware', score: 4500, content: 'Die shot with the heat spreader removed. The chiplets and IO die are clearly visible.', permalink: '/r/hardware/comments/vvv' },
+      { id: 'p4', title: 'Aurora bands over a frozen lake', author: 'NorthSky', subreddit: 'EarthPorn', score: 7200, content: 'Green aurora ribbons reflected across the ice on a calm, clear night.', permalink: '/r/EarthPorn/comments/www' },
+      { id: 'p5', title: 'Large format film scan of a city street', author: 'FilmScanner', subreddit: 'analog', score: 2100, content: 'A high-resolution scan of a 4x5 negative with tiny storefront lettering still readable.', permalink: '/r/analog/comments/vvv' },
     ],
     connection: {
       theme: 'Intricate Microscopic Geometries',
@@ -155,8 +156,8 @@ const DEFAULT_PUZZLES: Puzzle[] = [
       { id: 'p1', title: 'Milky Way core over abandoned desert gas station', author: 'AstroNomad', subreddit: 'astrophotography', score: 6200, content: 'Milky Way over an abandoned gas station on a moonless night. 20-second exposure at f/2.8.', permalink: '/r/astrophotography/comments/yyy' },
       { id: 'p2', title: 'Light painting - orbital tool stencil in the dark', author: 'LightPainter', subreddit: 'lightpainting', score: 2800, content: 'Orbital light painting trial. Spinning a glowing tool while walking around the camera.', permalink: '/r/lightpainting/comments/zzz' },
       { id: 'p3', title: 'High-power thrower beam cutting through mountain fog', author: 'GearTester', subreddit: 'flashlight', score: 3400, content: 'Headlamp and thrower beam comparison across four models. Flood versus throw matters more than raw lumens.', permalink: '/r/flashlight/comments/aaaa' },
-      { id: 'p4', title: 'Bioluminescent waves glowing blue at midnight', author: 'OceanGlow', subreddit: 'natureismetal', score: 8500, content: 'Bioluminescent waves lit up the shoreline last night. The blue glow only shows in long exposures.', permalink: '/r/natureismetal/comments/cccc' },
-      { id: 'p5', title: 'City traffic light streak long exposure', author: 'CityShooter', subreddit: 'photography', score: 2100, content: 'Long exposure of rush hour traffic streaks from the pedestrian overpass.', permalink: '/r/photography/comments/dddd' },
+      { id: 'p4', title: 'Sunrise over a mountain ridge', author: 'TrailDawn', subreddit: 'EarthPorn', score: 8500, content: 'Golden light spilling over the ridge before the crowds arrived.', permalink: '/r/EarthPorn/comments/cccc' },
+      { id: 'p5', title: 'Product photo lighting setup in a small studio', author: 'StudioLight', subreddit: 'photography', score: 2100, content: 'Softboxes and a reflector taped to a stand for a clean catalog shot.', permalink: '/r/photography/comments/dddd' },
     ],
     connection: {
       theme: 'Illuminating the Night',
@@ -178,8 +179,8 @@ const DEFAULT_PUZZLES: Puzzle[] = [
       { id: 'p1', title: '1920s Griswold waffle iron restoration & seasoning', author: 'CastIronChef', subreddit: 'castiron', score: 3800, content: 'Restored a 1920s waffle iron. Rebuilt the cord, stripped the rust, and reseasoned the plates.', permalink: '/r/castiron/comments/eeee' },
       { id: 'p2', title: 'Vintage tube stereo receiver brought back to life', author: 'AudiophileFix', subreddit: 'vintageaudio', score: 2200, content: 'Tube amp is alive again after replacing capacitors and cleaning the volume pots.', permalink: '/r/vintageaudio/comments/ffff' },
       { id: 'p3', title: 'Rebinding an 1850s family bible with archival linen', author: 'BookBinder', subreddit: 'bookbinding', score: 1500, content: 'Rebound an 1850s family bible with new linen hinges. The original boards survived nicely.', permalink: '/r/bookbinding/comments/gggg' },
-      { id: 'p4', title: 'Restored 1960s mechanical pocket watch', author: 'WatchRestorer', subreddit: 'WatchRepair', score: 1800, content: 'Mechanical watch cleaned and regulated. It is running at about +3 seconds per day now.', permalink: '/r/WatchRepair/comments/hhhh' },
-      { id: 'p5', title: 'Grandmother’s cast iron Singer sewing machine', author: 'SewingHeirloom', subreddit: 'sewing', score: 1200, content: 'Grandmother’s sewing machine cleaned, oiled, and back to stitching straight lines.', permalink: '/r/sewing/comments/jjjj' },
+      { id: 'p4', title: 'Calibrating a modern espresso machine', author: 'PressureTuner', subreddit: 'espresso', score: 1800, content: 'Dialed in the grinder and checked brew pressure on a machine that is less than a year old.', permalink: '/r/espresso/comments/hhhh' },
+      { id: 'p5', title: 'Building a custom gaming PC with liquid cooling', author: 'NewBuild', subreddit: 'buildapc', score: 1200, content: 'Cable management and a first boot after assembling brand new parts.', permalink: '/r/buildapc/comments/jjjj' },
     ],
     connection: {
       theme: 'Bringing Antiques Back to Life',
@@ -259,11 +260,11 @@ const EXTRA_THEME_SEEDS: ThemeSeed[] = [
         content: 'Developer temp, agitation timing, and my first ever negatives.',
       },
       {
-        title: 'Large scale model railway layout in the attic',
-        author: ' atticRail ',
-        subreddit: 'modeltrains',
+        title: 'Macro photo of water droplets on a spider web',
+        author: 'DewDropLens',
+        subreddit: 'macroPhotography',
         score: 2300,
-        content: 'A full attic layout with multiple loops and a tiny station.',
+        content: 'A close-focus shot of dew beads lining a web after a cool morning.',
       },
     ],
   },
@@ -629,7 +630,7 @@ const POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
     p2: 'lacto fermentation',
     p3: 'homebrew fermentation yeast',
     p4: '3d print benchy',
-    p5: 'baking chocolate cookies',
+    p5: 'bench power supply thermal cutoff',
   },
   '2026-11-25': {
     p1: 'waterstone sharpening',
@@ -642,37 +643,106 @@ const POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
     p1: 'abandoned theater',
     p2: 'factory nature reclaiming',
     p3: 'moss sidewalk',
-    p4: 'fern brick wall identification',
-    p5: 'lichen gravestone',
+    p4: 'bike lane markings repaving',
+    p5: 'library wallpaper restoration',
   },
   '2026-11-27': {
     p1: 'hand cut dovetails',
     p2: 'hand forged knife',
     p3: 'fountain pen nib smoothing',
-    p4: 'leather saddle stitching',
-    p5: 'mechanical keyboard switch lubing',
+    p4: 'speedcubing finger tricks',
+    p5: 'render farm queue optimization',
   },
   '2026-11-28': {
     p1: 'snowflake microscope',
     p2: 'butterfly wing scales microscope',
     p3: 'pcb traces',
-    p4: 'salt crystal formation',
-    p5: 'cpu die shot',
+    p4: 'aurora frozen lake',
+    p5: 'large format film scan city street',
   },
   '2026-11-29': {
     p1: 'astrophotography milky way',
     p2: 'light painting photography',
     p3: 'flashlight headlamp comparison',
-    p4: 'bioluminescent waves',
-    p5: 'traffic long exposure',
+    p4: 'sunrise mountain ridge',
+    p5: 'product photo lighting studio',
   },
   '2026-11-30': {
     p1: 'cast iron waffle iron restoration',
     p2: 'vintage tube amp restoration',
     p3: 'book binding restoration',
-    p4: 'mechanical watch restoration',
-    p5: 'sewing machine restoration',
+    p4: 'espresso machine calibration',
+    p5: 'custom gaming pc build',
   },
+};
+
+const EXTRA_POST_SEARCH_QUERIES: Record<string, Record<string, string>> = {
+  'Miniature Worlds in Macro': {
+    p1: 'miniature rainy street diorama',
+    p2: 'dollhouse miniature room lighting',
+    p3: 'miniature garden macro lens',
+    p4: '35mm film roll home developing',
+    p5: 'macro water droplets spider web',
+  },
+  'Bringing Vintage Cameras Back': {
+    p1: 'restored rangefinder light seals',
+    p2: 'cleaning fungus vintage lens',
+    p3: 'folding camera restoration film',
+    p4: 'custom mechanical keyboard build',
+    p5: 'darkroom digital negative print',
+  },
+  'Neon Nights After Dark': {
+    p1: 'rain soaked neon alley long exposure',
+    p2: 'vintage motel neon sign restoration',
+    p3: 'tokyo neon street signs night',
+    p4: 'sunrise mountain ridge',
+    p5: 'noon street photography',
+  },
+  'Backyard Bird Engineering': {
+    p1: 'squirrel proof bird feeder',
+    p2: 'wren nesting box cedar',
+    p3: 'window bird feeder camera',
+    p4: 'rainwater barrel garden',
+    p5: 'bat house pole',
+  },
+  'Analog Sound Rituals': {
+    p1: 'cassette deck cleaning demagnetizing',
+    p2: 'lathe cut vinyl record',
+    p3: 'reel to reel azimuth alignment',
+    p4: 'portable bluetooth speaker build',
+    p5: 'midi controller live set',
+  },
+  'Volcanic Landscapes': {
+    p1: 'basalt columns lava flow',
+    p2: 'hiking lava field steam vents',
+    p3: 'obsidian pumice eruption',
+    p4: 'glacier retreat timelapse',
+    p5: 'sandstone arches flash flood',
+  },
+  'Tiny Spaces, Clever Living': {
+    p1: 'converted cargo van fold out kitchen',
+    p2: '190 square foot tiny house loft',
+    p3: 'minimalist apartment hidden storage',
+    p4: 'workshop french cleat organization',
+    p5: 'backyard shed studio',
+  },
+};
+
+const THEME_SIGNAL_TERMS: Record<string, string[]> = {
+  'Fermentation & Temperature Control': ['ferment', 'sourdough', 'starter', 'yeast', 'kveik', 'lacto', 'cold retard'],
+  'The Art of the Razor Edge': ['sharpen', 'edge', 'bevel', 'burr', 'whetstone', 'waterstone', 'hones', 'hair'],
+  'Urban Decay & Nature Reclaiming': ['abandoned', 'overgrown', 'vines', 'moss', 'decay', 'ruin', 'factory', 'theater', 'sidewalk'],
+  'Patient Hand Craftsmanship': ['hand-cut', 'hand forged', 'forged', 'dovetail', 'nib', 'chisel', 'anvil', 'saddle', 'hand tool'],
+  'Intricate Microscopic Geometries': ['microscope', 'magnification', '500x', '40x', 'traces', 'pcb', 'micro', 'crystal', 'wing scales', 'snowflake'],
+  'Illuminating the Night': ['night', 'light painting', 'milky way', 'flashlight', 'beam', 'long exposure', 'bioluminescent', 'illumination'],
+  'Bringing Antiques Back to Life': ['restor', 'vintage', 'antique', 'century', 'rebinding', 'tube amp', 'cast iron', 'watch'],
+  'Miniature Worlds in Macro': ['miniature', 'diorama', 'scale', 'mini', 'macro', 'tiny', 'close-up'],
+  'Bringing Vintage Cameras Back': ['camera', 'rangefinder', 'lens', 'film', 'shutter', 'folding camera', 'light seals'],
+  'Neon Nights After Dark': ['neon', 'night', 'long exposure', 'wet pavement', 'street signs', 'glowing', 'midnight'],
+  'Backyard Bird Engineering': ['bird', 'feeder', 'nesting', 'wren', 'chickadee', 'nest box', 'window'],
+  'Analog Sound Rituals': ['cassette', 'vinyl', 'lathe', 'reel', 'tape', 'azimuth', 'analog'],
+  'Volcanic Landscapes': ['lava', 'basalt', 'volcan', 'obsidian', 'pumice', 'eruption'],
+  'Tiny Spaces, Clever Living': ['tiny', 'vanlife', 'van', 'loft', 'minimalist', 'small', 'compact', 'storage'],
 };
 
 type RealPostMatch = {
@@ -738,7 +808,18 @@ async function findThumbnailUrl(post: Post): Promise<string | undefined> {
   return directUrl;
 }
 
-async function findRealPostMatch(query: string, subredditName: string): Promise<RealPostMatch | null> {
+function hasThemeSignal(post: Post, signalTerms: string[]): boolean {
+  if (signalTerms.length === 0) return true;
+
+  const haystack = `${post.title} ${post.body ?? ''}`.toLowerCase();
+  return signalTerms.some((term) => haystack.includes(term.toLowerCase()));
+}
+
+async function findRealPostMatch(
+  query: string,
+  subredditName: string,
+  signalTerms: string[]
+): Promise<RealPostMatch | null> {
   const searches = [
     { query, subredditName },
     { query },
@@ -758,6 +839,7 @@ async function findRealPostMatch(query: string, subredditName: string): Promise<
 
       for (const post of posts) {
         if (!isSafePost(post)) continue;
+        if (!hasThemeSignal(post, signalTerms)) continue;
         const thumbnailUrl = await findThumbnailUrl(post);
         if (thumbnailUrl) return { post, thumbnailUrl };
       }
@@ -800,11 +882,17 @@ function buildSubredditOptions(correctSubreddit: string, candidates: string[]): 
 
 async function enrichPuzzleWithRealPosts(puzzle: Puzzle): Promise<Puzzle> {
   const queries = POST_SEARCH_QUERIES[puzzle.id] ?? {};
+  const extraQueries = EXTRA_POST_SEARCH_QUERIES[puzzle.connection.theme] ?? {};
+  const signalTerms = THEME_SIGNAL_TERMS[puzzle.connection.theme] ?? [];
   const posts: PuzzlePost[] = [];
 
   for (const seedPost of puzzle.posts) {
-    const query = queries[seedPost.id] ?? seedPost.title;
-    const match = await findRealPostMatch(query, stripSubredditPrefix(seedPost.subreddit));
+    const query = queries[seedPost.id] ?? extraQueries[seedPost.id] ?? seedPost.title;
+    const match = await findRealPostMatch(
+      query,
+      stripSubredditPrefix(seedPost.subreddit),
+      signalTerms
+    );
     posts.push(
       match
         ? toPuzzlePost(seedPost.id, match)
@@ -839,7 +927,7 @@ export type UserProgress = {
   flairTier: FlairTier;
 };
 
-const PUZZLE_VERSION = '7';
+const PUZZLE_VERSION = '8';
 const THUMBNAIL_RETRY_MS = 10 * 60 * 1000;
 
 export async function seedPuzzles(): Promise<void> {
@@ -847,8 +935,12 @@ export async function seedPuzzles(): Promise<void> {
 
   for (const puzzle of DEFAULT_PUZZLES) {
     const enrichedPuzzle = await enrichPuzzleWithRealPosts(puzzle);
-    thumbnailCount += enrichedPuzzle.posts.filter((post) => post.thumbnailUrl).length;
-    await redis.set(`${KEYS.PUZZLE}${puzzle.id}`, JSON.stringify(enrichedPuzzle));
+    const shuffledPuzzle: Puzzle = {
+      ...enrichedPuzzle,
+      posts: shuffleWithSeed(enrichedPuzzle.posts, puzzle.id),
+    };
+    thumbnailCount += shuffledPuzzle.posts.filter((post) => post.thumbnailUrl).length;
+    await redis.set(`${KEYS.PUZZLE}${puzzle.id}`, JSON.stringify(shuffledPuzzle));
   }
 
   await redis.set(KEYS.PUZZLE_VERSION, PUZZLE_VERSION);
@@ -1008,11 +1100,18 @@ export async function getPuzzle(puzzleId?: string): Promise<Puzzle | null> {
 
   try {
     const enrichedPuzzle = await enrichPuzzleWithRealPosts(dailyPuzzle);
-    await redis.set(`${KEYS.PUZZLE}${requestedId}`, JSON.stringify(enrichedPuzzle));
-    return enrichedPuzzle;
+    const shuffledPuzzle: Puzzle = {
+      ...enrichedPuzzle,
+      posts: shuffleWithSeed(enrichedPuzzle.posts, requestedId),
+    };
+    await redis.set(`${KEYS.PUZZLE}${requestedId}`, JSON.stringify(shuffledPuzzle));
+    return shuffledPuzzle;
   } catch (error) {
     console.warn(`Could not enrich puzzle ${requestedId}:`, error);
-    return dailyPuzzle;
+    return {
+      ...dailyPuzzle,
+      posts: shuffleWithSeed(dailyPuzzle.posts, requestedId),
+    };
   }
 }
 

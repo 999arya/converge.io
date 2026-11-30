@@ -29,6 +29,7 @@ export const Header = () => {
   const closeInstructions = () => {
     sounds.playClick();
     setInstructionsOpen(false);
+    instructionsTriggerRef.current?.focus();
   };
 
   const handleToggleSound = () => {
@@ -73,7 +74,7 @@ export const Header = () => {
         </div>
 
         <div className="hidden md:flex flex-col items-center min-w-[200px] max-w-[260px] flex-1 px-4">
-          <div className="w-full flex items-center justify-between text-[9px] font-mono mb-1 text-zinc-900 dark:text-slate-100 font-bold uppercase">
+          <div className="w-full flex items-center justify-between text-[10px] font-mono mb-1 text-zinc-900 dark:text-slate-100 font-bold uppercase">
             <span>Tier: {flairTier}</span>
             <span>
               {xp.current}/{xp.max} XP
@@ -92,12 +93,12 @@ export const Header = () => {
               sounds.playClick();
               setInstructionsOpen(true);
             }}
-            className="mc-btn mc-btn-dark h-8 px-2 text-[10px] flex items-center gap-1 uppercase"
+            className="mc-btn mc-btn-dark min-h-[40px] min-w-[40px] px-2.5 font-mono text-[11px] font-bold uppercase flex items-center gap-1.5"
             title="How to play"
             aria-label="How to play"
           >
             <span>ℹ️</span>
-            <span className="hidden sm:inline">How to Play</span>
+            <span>Help</span>
           </button>
 
           <div
@@ -147,7 +148,7 @@ export const Header = () => {
                 ref={instructionsCloseRef}
                 type="button"
                 onClick={closeInstructions}
-                className="mc-btn mc-btn-slate w-7 h-7 text-xs p-0"
+                className="mc-btn mc-btn-slate min-h-[40px] min-w-[40px] font-mono text-sm font-bold p-0"
                 aria-label="Close instructions"
               >
                 ✕
@@ -171,7 +172,7 @@ export const Header = () => {
             <button
               type="button"
               onClick={closeInstructions}
-              className="mc-btn mc-btn-gold w-full mt-4 py-2.5 text-xs uppercase"
+              className="mc-btn mc-btn-gold w-full mt-4 min-h-[44px] py-2.5 font-mono text-[12px] font-bold uppercase"
             >
               Got it
             </button>

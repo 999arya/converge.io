@@ -158,3 +158,28 @@ export function getDailyPuzzleIndex(dateString: string, bankLength: number): num
   return Math.abs(hash) % bankLength;
 }
 
+export function shuffleWithSeed<T>(items: readonly T[], seed: string): T[] {
+  const result = [...items];
+  let state = getDailyPuzzleIndex(seed, Number.MAX_SAFE_INTEGER) || 1;
+
+  const nextRandom = (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(nextRandom() * (index + 1));
+    const current = result[index];
+    const swap = result[swapIndex];
+    if (current !== undefined && swap !== undefined) {
+      result[index] = swap;
+      result[swapIndex] = current;
+    }
+  }
+
+  return result;
+}
+
