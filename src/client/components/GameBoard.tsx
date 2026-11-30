@@ -728,11 +728,13 @@ const TreasureChestReveal = ({ starsEarned }: { starsEarned: number }) => (
     className="relative mx-auto -mt-1 mb-1 aspect-[5/3] w-[320px] max-w-full"
   >
     <div className="treasure-glow absolute bottom-10 left-1/2 h-24 w-56 -translate-x-1/2 rounded-full bg-[#E8AB72] blur-2xl" />
-    {TREASURE_STAR_CLASSES.slice(0, Math.max(0, Math.min(starsEarned, 3))).map((className) => (
-      <span key={className} className={className} aria-hidden="true">
-        ★
-      </span>
-    ))}
+    <div className="absolute left-1/2 top-0 z-10 flex -translate-x-1/2 items-end gap-2" aria-hidden="true">
+      {TREASURE_STAR_CLASSES.slice(0, Math.max(0, Math.min(starsEarned, 3))).map((className) => (
+        <span key={className} className={className}>
+          ★
+        </span>
+      ))}
+    </div>
     <div className="treasure-chest absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2">
       <div className="absolute left-1/2 top-[34%] h-[11%] w-[85%] -translate-x-1/2 rounded-sm border-[3px] border-zinc-950 bg-gradient-to-b from-[#ffd7a8] via-[#E8AB72] to-[#130b05] shadow-[inset_0_4px_0_#ffd7a8]" />
 

@@ -503,20 +503,6 @@ html.dark body {
   }
 }
 
-@keyframes treasure-star-burst {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 8px) scale(0.2) rotate(0deg);
-  }
-  18% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--star-x)), var(--star-y)) scale(1.15)
-      rotate(var(--star-rot));
-  }
-}
 
 .treasure-chest {
   perspective: 420px;
@@ -536,40 +522,24 @@ html.dark body {
 }
 
 .treasure-star {
-  position: absolute;
-  bottom: 80px;
-  left: 50%;
   color: #fde047;
   font-weight: 900;
   line-height: 1;
   text-shadow: 0 0 12px rgb(253 224 71 / 90%), 2px 2px 0 #090d16;
-  opacity: 0;
-  transform: translate(-50%, 8px) scale(0.2);
-  animation: treasure-star-burst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .treasure-star-1 {
-  --star-x: -88px;
-  --star-y: -70px;
-  --star-rot: -35deg;
-  animation-delay: 0.72s;
   font-size: 34px;
+  transform: translateY(6px) rotate(-8deg);
 }
 
 .treasure-star-2 {
-  --star-x: 0px;
-  --star-y: -92px;
-  --star-rot: 20deg;
-  animation-delay: 1.02s;
-  font-size: 40px;
+  font-size: 44px;
 }
 
 .treasure-star-3 {
-  --star-x: 88px;
-  --star-y: -70px;
-  --star-rot: -15deg;
-  animation-delay: 1.32s;
   font-size: 34px;
+  transform: translateY(6px) rotate(8deg);
 }
 
 @keyframes block-float {
