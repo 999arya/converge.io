@@ -549,51 +549,27 @@ html.dark body {
 }
 
 .treasure-star-1 {
-  --star-x: -110px;
-  --star-y: -58px;
+  --star-x: -88px;
+  --star-y: -70px;
   --star-rot: -35deg;
-  animation-delay: 0.5s;
-  font-size: 32px;
+  animation-delay: 0.72s;
+  font-size: 34px;
 }
 
 .treasure-star-2 {
-  --star-x: -58px;
-  --star-y: -74px;
+  --star-x: 0px;
+  --star-y: -92px;
   --star-rot: 20deg;
-  animation-delay: 0.62s;
-  font-size: 26px;
+  animation-delay: 1.02s;
+  font-size: 40px;
 }
 
 .treasure-star-3 {
-  --star-x: 4px;
-  --star-y: -84px;
-  --star-rot: -15deg;
-  animation-delay: 0.7s;
-  font-size: 36px;
-}
-
-.treasure-star-4 {
-  --star-x: 66px;
+  --star-x: 88px;
   --star-y: -70px;
-  --star-rot: 32deg;
-  animation-delay: 0.78s;
-  font-size: 26px;
-}
-
-.treasure-star-5 {
-  --star-x: 118px;
-  --star-y: -54px;
-  --star-rot: -25deg;
-  animation-delay: 0.86s;
-  font-size: 30px;
-}
-
-.treasure-star-6 {
-  --star-x: 24px;
-  --star-y: -48px;
-  --star-rot: 45deg;
-  animation-delay: 0.94s;
-  font-size: 22px;
+  --star-rot: -15deg;
+  animation-delay: 1.32s;
+  font-size: 34px;
 }
 
 @keyframes block-float {

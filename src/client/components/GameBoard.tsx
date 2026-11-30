@@ -637,8 +637,7 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
           NAME THE SUBREDDIT
         </h2>
         <p className="mc-readable-on-color text-[13px] font-mono mt-0.5 sm:text-sm">
-          Pick a home community for each post. The quest finishes automatically after the third
-          answer.
+          Pick a home community for each post. Results unlock once all three answers are correct.
         </p>
 
         <div className="mt-3 mc-xp-container">
@@ -720,9 +719,6 @@ const TREASURE_STAR_CLASSES = [
   'treasure-star treasure-star-1',
   'treasure-star treasure-star-2',
   'treasure-star treasure-star-3',
-  'treasure-star treasure-star-4',
-  'treasure-star treasure-star-5',
-  'treasure-star treasure-star-6',
 ] as const;
 
 const TreasureChestReveal = ({ starsEarned }: { starsEarned: number }) => (
@@ -732,7 +728,7 @@ const TreasureChestReveal = ({ starsEarned }: { starsEarned: number }) => (
     className="relative mx-auto -mt-1 mb-1 aspect-[5/3] w-[320px] max-w-full"
   >
     <div className="treasure-glow absolute bottom-10 left-1/2 h-24 w-56 -translate-x-1/2 rounded-full bg-[#E8AB72] blur-2xl" />
-    {TREASURE_STAR_CLASSES.map((className) => (
+    {TREASURE_STAR_CLASSES.slice(0, Math.max(0, Math.min(starsEarned, 3))).map((className) => (
       <span key={className} className={className} aria-hidden="true">
         ★
       </span>
@@ -831,25 +827,6 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
 
       <div className="mc-card bg-amber-400 text-zinc-950 p-6 text-center mb-4">
         <TreasureChestReveal starsEarned={score.starsEarned} />
-
-        <div className="flex items-center justify-center gap-3 my-3">
-          {[0, 1, 2].map((starIdx) => {
-            const isEarned = starIdx < score.starsEarned;
-            return (
-              <div
-                key={starIdx}
-                className={`w-12 h-12 sm:w-16 sm:h-16 mc-card flex items-center justify-center text-2xl sm:text-3xl font-black animate-star-pop ${
-                  isEarned
-                    ? 'bg-amber-300 text-zinc-950 border-zinc-950'
-                    : 'bg-zinc-200 text-zinc-900 dark:text-slate-100 border-zinc-500'
-                }`}
-                style={{ animationDelay: `${starIdx * 150}ms` }}
-              >
-                {isEarned ? '★' : '☆'}
-              </div>
-            );
-          })}
-        </div>
 
         <h2 className="font-pixel text-base sm:text-lg uppercase tracking-wider text-zinc-950">
           {score.connectionSolved ? 'QUEST COMPLETED!' : 'CHALLENGE FINISHED'}

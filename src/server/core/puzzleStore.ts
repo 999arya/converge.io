@@ -1185,6 +1185,15 @@ function countCorrectSelectedPosts(puzzle: Puzzle, selectedPostIds: string[]): n
   return count;
 }
 
+function hasClearedStage2(puzzle: Puzzle, answers: Stage2Answer[]): boolean {
+  return (
+    answers.length === puzzle.subredditQuestions.length &&
+    puzzle.subredditQuestions.every((question) =>
+      answers.some((answer) => answer.postId === question.postId && answer.isCorrect)
+    )
+  );
+}
+
 export async function submitStage1(
   userId: string,
   puzzleId: string,
@@ -1339,7 +1348,7 @@ export async function submitStage2(
   );
 
   session.stage2CurrentQuestion = questionIndex;
-  const complete = session.stage2Answers.length === puzzle.subredditQuestions.length;
+  const complete = hasClearedStage2(puzzle, session.stage2Answers);
   session.stage = complete ? 'RESULTS' : 'STAGE_2_READY';
 
   await saveSession(userId, session);
@@ -1430,11 +1439,8 @@ export async function calculateScore(userId: string, puzzleId: string): Promise<
   if (!session.stage1Correct) {
     throw new Error('Stage 1 is still in progress');
   }
-  if (
-    session.stage1Correct &&
-    session.stage2Answers.length < puzzle.subredditQuestions.length
-  ) {
-    throw new Error('Stage 2 is still in progress');
+  if (!hasClearedStage2(puzzle, session.stage2Answers)) {
+    throw new Error('Stage 2 must be cleared correctly');
   }
 
   const correctGuesses = session.stage1Correct

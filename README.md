@@ -14,7 +14,7 @@ Each daily puzzle contains:
 
 ### Timing and stars
 
-- The timer starts when the expanded game loads and stops when the third Stage 2 answer is saved.
+- The timer starts when the expanded game loads and stops when all three Stage 2 answers are correct.
 - A large HUD above both stages shows the running clock, the current star estimate, and how long is left before the next tier.
 - The same timer covers both stages: under 1:30 earns 3 stars, 1:30 to 3:00 earns 2 stars, and anything over 3:00 earns 1 star.
 - Stars are based only on completion time; subreddit correctness is still tracked separately in the reveal and share text.
@@ -30,7 +30,7 @@ Each daily puzzle contains:
 
 - For each connected post, the player chooses from 3 subreddit options.
 - Each tap saves the answer immediately; there is no final reveal button.
-- The first two answers can be changed by tapping another option. The third answer automatically finalizes the quest and opens the results.
+- Answers stay editable; results unlock automatically only when all three are correct.
 - Results open with a treasure chest reveal and golden stars before the score breakdown.
 - Correctness stays hidden until results are revealed.
 
