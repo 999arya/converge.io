@@ -1067,6 +1067,32 @@ html[data-theme='dark'] .mc-btn-blue {
   background-color: #0369a1 !important;
 }
 
+/* Ensure Gold Buttons ALWAYS have high-contrast black text in all themes */
+.mc-btn-gold,
+.mc-btn-gold *,
+html[data-theme='dark'] .mc-btn-gold,
+html[data-theme='dark'] .mc-btn-gold * {
+  background-color: #f59e0b;
+  color: #090d16 !important;
+  font-weight: 800 !important;
+}
+.mc-btn-gold:hover:not(:disabled),
+html[data-theme='dark'] .mc-btn-gold:hover:not(:disabled) {
+  background-color: #fbbf24 !important;
+}
+
+/* Ensure Amber badges always have solid black text */
+.mc-badge.bg-amber-400,
+.mc-badge[class*="bg-amber-400"],
+.mc-badge.bg-amber-300,
+.mc-badge[class*="bg-amber-300"],
+html[data-theme='dark'] .mc-badge.bg-amber-400,
+html[data-theme='dark'] .mc-badge[class*="bg-amber-400"] {
+  background-color: #fbbf24 !important;
+  color: #090d16 !important;
+  font-weight: 800 !important;
+}
+
 html[data-theme='dark'] .mc-slot {
   background-color: #0f172a !important;
   border-top-color: #334155 !important;
@@ -1093,50 +1119,31 @@ html[data-theme='dark'] .mc-xp-container {
   border-color: #020617 !important;
 }
 
-html[data-theme='dark'] [class*="bg-amber-100"] {
-  background-color: #422006 !important;
+/* High contrast dark mode text tokens */
+html[data-theme='dark'] .text-zinc-700,
+html[data-theme='dark'] .text-zinc-800 {
+  color: #cbd5e1 !important;
 }
-html[data-theme='dark'] [class*="bg-amber-300"] {
-  background-color: #a16207 !important;
-}
-html[data-theme='dark'] [class*="bg-amber-400"] {
-  background-color: #b45309 !important;
-}
-html[data-theme='dark'] [class*="bg-emerald-50"] {
-  background-color: #052e16 !important;
-}
-html[data-theme='dark'] [class*="bg-emerald-100"] {
-  background-color: #064e3b !important;
-}
-html[data-theme='dark'] [class*="bg-zinc-200"] {
-  background-color: #334155 !important;
-}
-html[data-theme='dark'] [class*="bg-zinc-800"] {
-  background-color: #0f172a !important;
+html[data-theme='dark'] .text-zinc-900,
+html[data-theme='dark'] .text-zinc-950 {
+  color: #f8fafc !important;
 }
 
-html[data-theme='dark'] [class*="border-zinc-200"] {
-  border-color: #334155 !important;
+/* Maintain rich, vibrant colored text accents in dark mode */
+html[data-theme='dark'] .text-amber-300,
+html[data-theme='dark'] .text-amber-400,
+html[data-theme='dark'] .dark\:text-amber-300 {
+  color: #fde047 !important;
 }
-html[data-theme='dark'] [class*="border-emerald-600"] {
-  border-color: #16a34a !important;
+html[data-theme='dark'] .text-emerald-300,
+html[data-theme='dark'] .text-emerald-400,
+html[data-theme='dark'] .dark\:text-emerald-300,
+html[data-theme='dark'] .dark\:text-emerald-400 {
+  color: #4ade80 !important;
 }
-html[data-theme='dark'] [class*="border-amber-600"] {
-  border-color: #d97706 !important;
-}
-
-html[data-theme='dark'] [class*="text-zinc-700"],
-html[data-theme='dark'] [class*="text-zinc-800"],
-html[data-theme='dark'] [class*="text-zinc-900"],
-html[data-theme='dark'] [class*="text-zinc-950"],
-html[data-theme='dark'] [class*="text-amber-700"],
-html[data-theme='dark'] [class*="text-amber-800"],
-html[data-theme='dark'] [class*="text-amber-900"],
-html[data-theme='dark'] [class*="text-emerald-700"],
-html[data-theme='dark'] [class*="text-emerald-800"],
-html[data-theme='dark'] [class*="text-purple-700"],
-html[data-theme='dark'] [class*="text-red-600"] {
-  color: #e2e8f0 !important;
+html[data-theme='dark'] .text-purple-300,
+html[data-theme='dark'] .dark\:text-purple-300 {
+  color: #d8b4fe !important;
 }
 
 html[data-theme='dark'] .night-scenery {

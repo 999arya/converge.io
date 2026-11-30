@@ -55,7 +55,7 @@ export const Header = () => {
   const xpPercent = Math.min(100, Math.round((xp.current / xp.max) * 100));
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b-2 border-zinc-950 shadow-[0_3px_0_#090d16] px-3 sm:px-6 py-2.5">
+    <header className="sticky top-0 z-40 bg-white dark:bg-[#101927] border-b-2 border-zinc-950 shadow-[0_3px_0_#090d16] px-3 sm:px-6 py-2.5">
       <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 sm:w-9 sm:h-9 bg-amber-400 text-zinc-950 border-2 border-zinc-950 shadow-[2px_2px_0_#090d16] flex items-center justify-center font-pixel text-xs sm:text-sm font-black select-none transform hover:-rotate-3 transition-transform">

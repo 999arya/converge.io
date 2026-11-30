@@ -139,29 +139,24 @@ export const Splash = ({ onStart }: SplashProps) => {
             className="mc-card aspect-[200/48] max-h-20 w-full cursor-pointer group-hover:brightness-105 group-active:scale-[0.99] transition-all"
             dark={theme === 'dark'}
           />
-          <div className="absolute bottom-2 right-2.5 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity">
-            <span className="mc-badge bg-zinc-950/85 text-amber-300 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-bold border border-amber-400/50 shadow-sm backdrop-blur-xs">
-              ⚔️ TAP TO PLAY
-            </span>
-          </div>
         </button>
 
         <div className="grid grid-cols-4 gap-1.5 text-center">
-          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+          <div className="mc-card bg-white dark:bg-[#16233a] p-1.5 hover:translate-y-[-1px] transition-transform">
             <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Streak</p>
             <p className="font-mono text-[12px] text-amber-800 dark:text-amber-300 font-bold mt-0.5">🔥 {streak}</p>
           </div>
-          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+          <div className="mc-card bg-white dark:bg-[#16233a] p-1.5 hover:translate-y-[-1px] transition-transform">
             <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Stars</p>
             <p className="font-mono text-[12px] text-amber-700 dark:text-amber-300 font-bold mt-0.5">⭐ {lifetimeStars}</p>
           </div>
-          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+          <div className="mc-card bg-white dark:bg-[#16233a] p-1.5 hover:translate-y-[-1px] transition-transform">
             <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Solved</p>
             <p className="font-mono text-[12px] text-emerald-700 dark:text-emerald-300 font-bold mt-0.5">
               🏆 {totalCompleted}
             </p>
           </div>
-          <div className="mc-card bg-white p-1.5 hover:translate-y-[-1px] transition-transform">
+          <div className="mc-card bg-white dark:bg-[#16233a] p-1.5 hover:translate-y-[-1px] transition-transform">
             <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Tier</p>
             <p className="font-mono text-[10px] sm:text-[11px] text-purple-700 dark:text-purple-300 font-bold mt-0.5 truncate">
               🛡️ {flairTier}

@@ -598,7 +598,7 @@ const StageTwoArtifact = ({
   const showImage = Boolean(post?.thumbnailUrl) && !imageFailed;
 
   return (
-    <div className="mc-card bg-amber-50/50 p-3 sm:p-4 mb-5 border-2 border-zinc-950 flex flex-col sm:flex-row gap-3 select-none touch-pan-y">
+    <div className="mc-card bg-amber-50/50 dark:bg-[#16233a] p-3 sm:p-4 mb-5 border-2 border-zinc-950 flex flex-col sm:flex-row gap-3 select-none touch-pan-y">
       <div className="mc-slot relative h-28 w-full shrink-0 overflow-hidden bg-zinc-900 sm:w-40 select-none">
         {showImage ? (
           <img
@@ -852,21 +852,21 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
       />
 
       <div className="grid grid-cols-4 gap-2 mb-4 text-center">
-        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+        <div className="mc-card bg-white dark:bg-[#16233a] p-2.5 hover:translate-y-[-1px] transition-transform">
           <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Streak</p>
           <p className="font-mono text-[12px] text-amber-800 dark:text-amber-300 font-bold mt-1">🔥 {score.streak}</p>
         </div>
-        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+        <div className="mc-card bg-white dark:bg-[#16233a] p-2.5 hover:translate-y-[-1px] transition-transform">
           <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Total Stars</p>
           <p className="font-mono text-[12px] text-amber-700 dark:text-amber-300 font-bold mt-1">⭐ {score.lifetimeStars}</p>
         </div>
-        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+        <div className="mc-card bg-white dark:bg-[#16233a] p-2.5 hover:translate-y-[-1px] transition-transform">
           <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Solved</p>
           <p className="font-mono text-[12px] text-emerald-700 dark:text-emerald-300 font-bold mt-1">
             🏆 {score.totalCompleted}
           </p>
         </div>
-        <div className="mc-card bg-white p-2.5 hover:translate-y-[-1px] transition-transform">
+        <div className="mc-card bg-white dark:bg-[#16233a] p-2.5 hover:translate-y-[-1px] transition-transform">
           <p className="text-[10px] font-mono font-bold text-zinc-700 dark:text-slate-300 uppercase">Tier</p>
           <p className="font-mono text-[10px] sm:text-[11px] text-purple-700 dark:text-purple-300 font-bold mt-1 truncate">
             🛡️ {score.flairTier}
@@ -984,19 +984,19 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
                     </p>
                   </div>
 
-                  <div className="mc-slot p-3 bg-zinc-50 text-xs font-mono space-y-1.5">
+                  <div className="mc-slot p-3 bg-zinc-50 dark:bg-slate-900/60 text-xs font-mono space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-zinc-900">Correct Subreddit:</span>
-                      <span className="text-emerald-700 font-bold">
+                      <span className="text-zinc-900 dark:text-slate-300">Correct Subreddit:</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                         {formatSubreddit(correctSubreddit)}
                       </span>
                     </div>
 
                     {answer && (
                       <div className="flex items-center justify-between">
-                        <span className="text-zinc-900">Your Answer:</span>
+                        <span className="text-zinc-900 dark:text-slate-300">Your Answer:</span>
                         <span
-                          className={`font-bold ${wasCorrect ? 'text-emerald-700' : 'text-red-600'}`}
+                          className={`font-bold ${wasCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}
                         >
                           {formatSubreddit(answer.selectedSubreddit)} {wasCorrect ? '✓' : '✗'}
                         </span>

@@ -1265,12 +1265,12 @@ export const PixelEmptyStarGlyph = ({ className }: { className?: string }) => (
   >
     <polygon
       points="32,4 39.5,23 59,24 42,37 49,56 32,45 15,56 22,37 5,24 24.5,23"
-      fill="#5c2606"
-      fillOpacity="0.22"
-      stroke="#5c2606"
+      fill="#3d1805"
+      fillOpacity="0.4"
+      stroke="#090d16"
       strokeWidth="4"
       strokeLinejoin="round"
-      strokeOpacity="0.45"
+      strokeOpacity="0.85"
     />
   </svg>
 );
@@ -1299,7 +1299,7 @@ export const PixelTreasureChestReveal = ({
       role="img"
       aria-label={`Treasure chest opens, revealing ${starsEarned} earned stars`}
       className={`relative mx-auto my-2 w-[320px] h-[192px] max-w-full rounded-sm border-[3px] border-[#090d16] shadow-[4px_4px_0_#090d16] overflow-hidden select-none bg-[#E8AB72] ${className ?? ''}`}
-      style={{ width: '320px', height: '192px', background: '#E8AB72' }}
+      style={{ width: '320px', maxWidth: '100%', height: '192px', background: '#E8AB72' }}
     >
       {/* Background radial soft aura */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_70%,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.08)_45%,transparent_70%)] pointer-events-none" />
@@ -1319,11 +1319,11 @@ export const PixelTreasureChestReveal = ({
         <polygon points="160,136 0,120 0,165" fill="#ffffff" />
       </svg>
 
-      {/* Ground platform floor */}
-      <div className="absolute bottom-0 inset-x-0 h-4 bg-[#d8975b] border-t-2 border-[#b8763a]" />
+      {/* Ground platform floor with rich wooden contrast */}
+      <div className="absolute bottom-0 inset-x-0 h-4 bg-[#78350f] border-t-2 border-[#451a03]" />
 
       {/* Ground contact shadow under chest */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-2.5 rounded-full bg-[#57270b]/35 blur-[1px] pointer-events-none" />
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-2.5 rounded-full bg-[#1c0802]/45 blur-[1px] pointer-events-none" />
 
       {/* Radiant conical light beam from open chest interior */}
       <div className="treasure-light-beam absolute bottom-[38px] left-1/2 w-48 h-36 pointer-events-none z-15 overflow-hidden">
