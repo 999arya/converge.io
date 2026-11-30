@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { context, reddit } from '@devvit/web/server';
+import { context, reddit, redis } from '@devvit/web/server';
 import type {
   ErrorResponse,
   FinalizeRequest,
@@ -44,6 +44,50 @@ async function resolveCurrentUsername(): Promise<string | null> {
   }
 }
 
+const AVATAR_CACHE_PREFIX = 'avatar:';
+
+function safeAvatarUrl(value: string | undefined | null): string | null {
+  if (!value) return null;
+
+  try {
+    const { hostname } = new URL(value);
+    const host = hostname.toLowerCase();
+    const isRedditHost =
+      host === 'reddit.com' ||
+      host.endsWith('.reddit.com') ||
+      host === 'redd.it' ||
+      host.endsWith('.redd.it') ||
+      host === 'redditmedia.com' ||
+      host.endsWith('.redditmedia.com');
+
+    return isRedditHost ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+async function resolveAvatarUrl(username: string | null): Promise<string | null> {
+  const fromContext = safeAvatarUrl(context.snoovatar);
+  if (fromContext) return fromContext;
+  if (!username) return null;
+
+  const cacheKey = `${AVATAR_CACHE_PREFIX}${username}`;
+  const cached = await redis.get(cacheKey);
+  const safeCached = safeAvatarUrl(cached);
+  if (safeCached) return safeCached;
+
+  try {
+    const avatarUrl = safeAvatarUrl(await reddit.getSnoovatarUrl(username));
+    if (!avatarUrl) return null;
+
+    await redis.set(cacheKey, avatarUrl);
+    return avatarUrl;
+  } catch (error) {
+    console.warn('Could not load Reddit avatar:', error);
+    return null;
+  }
+}
+
 function requireContext(): { userId: string; postId: string } | null {
   const { postId, userId } = context;
   if (!postId || !userId) return null;
@@ -75,6 +119,7 @@ gameApi.get('/puzzle', async (c) => {
       getStreak(auth.userId),
       resolveCurrentUsername(),
     ]);
+    const avatarUrl = await resolveAvatarUrl(username);
 
     const safePosts: PublicPuzzlePost[] = puzzle.posts.map((post) => ({
       ...post,
@@ -111,6 +156,7 @@ gameApi.get('/puzzle', async (c) => {
       lifetimeStars: progress.lifetimeStars,
       flairTier: progress.flairTier,
       username,
+      avatarUrl,
     });
   } catch (error) {
     console.error('Get puzzle error:', error);

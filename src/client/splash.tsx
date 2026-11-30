@@ -32,6 +32,8 @@ export const Splash = ({ onStart }: SplashProps) => {
   const [lifetimeStars, setLifetimeStars] = useState(0);
   const [flairTier, setFlairTier] = useState('Novice');
   const [username, setUsername] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -48,6 +50,7 @@ export const Splash = ({ onStart }: SplashProps) => {
           setLifetimeStars(data.lifetimeStars);
           setFlairTier(data.flairTier);
           setUsername(data.username ?? null);
+          setAvatarUrl(data.avatarUrl ?? null);
         }
       } catch {
         // Stats stay at their defaults if the feed preview cannot load.
@@ -158,7 +161,26 @@ export const Splash = ({ onStart }: SplashProps) => {
       </div>
 
       <div className="flex min-h-0 flex-1 items-center justify-center px-1 py-2">
-        <div className="mc-card w-full bg-white px-3 py-2 text-center">
+        <div className="mc-card flex w-full items-center justify-center gap-2.5 bg-white px-3 py-2 text-center">
+          {avatarUrl && !avatarFailed ? (
+            <img
+              src={avatarUrl}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              draggable={false}
+              onError={() => setAvatarFailed(true)}
+              className="h-8 w-8 shrink-0 rounded-full border-2 border-zinc-950 bg-amber-100 object-cover shadow-[2px_2px_0_#090d16] sm:h-9 sm:w-9"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-100 font-pixel text-[11px] text-zinc-950 shadow-[2px_2px_0_#090d16] sm:h-9 sm:w-9"
+            >
+              👤
+            </span>
+          )}
+
           <p
             className="font-mono text-[12px] font-semibold leading-snug text-zinc-800 dark:text-slate-200 sm:text-[13px]"
             title={getWelcomeMessage(username)}
