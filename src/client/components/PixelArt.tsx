@@ -1199,35 +1199,79 @@ const PixelPalmTreeShape = ({
 
 export const PixelStarGlyph = ({ className }: { className?: string }) => (
   <svg
-    viewBox="0 0 16 16"
-    shapeRendering="crispEdges"
-    className={className ?? 'w-8 h-8 drop-shadow-[2px_2px_0_#090d16]'}
+    viewBox="0 0 64 64"
+    className={className ?? 'w-10 h-10 drop-shadow-[2px_3px_0_#090d16]'}
   >
-    <rect x="7" y="0" width="2" height="1" fill="#090d16" />
-    <rect x="6" y="1" width="4" height="1" fill="#090d16" />
-    <rect x="5" y="2" width="6" height="2" fill="#090d16" />
-    <rect x="0" y="4" width="16" height="2" fill="#090d16" />
-    <rect x="1" y="6" width="14" height="2" fill="#090d16" />
-    <rect x="2" y="8" width="12" height="2" fill="#090d16" />
-    <rect x="3" y="10" width="10" height="2" fill="#090d16" />
-    <rect x="1" y="12" width="5" height="2" fill="#090d16" />
-    <rect x="10" y="12" width="5" height="2" fill="#090d16" />
-    <rect x="0" y="14" width="4" height="2" fill="#090d16" />
-    <rect x="12" y="14" width="4" height="2" fill="#090d16" />
+    <defs>
+      <linearGradient id="facet-light" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#fffde7" />
+        <stop offset="100%" stopColor="#fff59d" />
+      </linearGradient>
+      <linearGradient id="facet-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#fef08a" />
+        <stop offset="100%" stopColor="#facc15" />
+      </linearGradient>
+      <linearGradient id="facet-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#f59e0b" />
+        <stop offset="100%" stopColor="#d97706" />
+      </linearGradient>
+      <linearGradient id="facet-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#d97706" />
+        <stop offset="100%" stopColor="#b45309" />
+      </linearGradient>
+    </defs>
 
-    <rect x="7" y="1" width="2" height="3" fill="#fef08a" />
-    <rect x="6" y="2" width="1" height="2" fill="#fef08a" />
-    <rect x="2" y="5" width="12" height="1" fill="#fde047" />
-    <rect x="3" y="6" width="10" height="2" fill="#facc15" />
-    <rect x="4" y="8" width="8" height="2" fill="#eab308" />
-    <rect x="4" y="10" width="8" height="1" fill="#ca8a04" />
-    <rect x="2" y="12" width="3" height="2" fill="#ca8a04" />
-    <rect x="11" y="12" width="3" height="2" fill="#a16207" />
-    <rect x="1" y="14" width="2" height="1" fill="#a16207" />
-    <rect x="13" y="14" width="2" height="1" fill="#78350f" />
+    {/* Outer bold outline matching game pixel theme */}
+    <polygon
+      points="32,4 39.5,23 59,24 42,37 49,56 32,45 15,56 22,37 5,24 24.5,23"
+      fill="#090d16"
+      stroke="#090d16"
+      strokeWidth="5"
+      strokeLinejoin="round"
+    />
 
-    <rect x="7" y="2" width="1" height="1" fill="#ffffff" />
-    <rect x="4" y="5" width="2" height="1" fill="#ffffff" />
+    {/* Facets for authentic 3D gold trophy depth */}
+    {/* Top point left facet (brightest light) */}
+    <polygon points="32,33 32,5 24.5,23" fill="url(#facet-light)" />
+    {/* Top point right facet */}
+    <polygon points="32,33 32,5 39.5,23" fill="url(#facet-gold)" />
+    {/* Top-right point upper facet */}
+    <polygon points="32,33 39.5,23 58,24" fill="url(#facet-gold)" />
+    {/* Top-right point lower facet (shade) */}
+    <polygon points="32,33 58,24 42,37" fill="url(#facet-amber)" />
+    {/* Bottom-right point upper facet */}
+    <polygon points="32,33 42,37 48,55" fill="url(#facet-amber)" />
+    {/* Bottom-right point lower facet (deep shade) */}
+    <polygon points="32,33 48,55 32,45" fill="url(#facet-dark)" />
+    {/* Bottom-left point lower facet (deep shade) */}
+    <polygon points="32,33 32,45 16,55" fill="url(#facet-dark)" />
+    {/* Bottom-left point upper facet */}
+    <polygon points="32,33 16,55 22,37" fill="url(#facet-amber)" />
+    {/* Top-left point lower facet */}
+    <polygon points="32,33 22,37 6,24" fill="url(#facet-amber)" />
+    {/* Top-left point upper facet (light) */}
+    <polygon points="32,33 6,24 24.5,23" fill="url(#facet-light)" />
+
+    {/* Specular sparkle gleam */}
+    <circle cx="28" cy="18" r="2.5" fill="#ffffff" />
+    <circle cx="34" cy="22" r="1.5" fill="#ffffff" opacity="0.85" />
+  </svg>
+);
+
+export const PixelEmptyStarGlyph = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 64 64"
+    className={className ?? 'w-10 h-10'}
+  >
+    <polygon
+      points="32,4 39.5,23 59,24 42,37 49,56 32,45 15,56 22,37 5,24 24.5,23"
+      fill="#5c2606"
+      fillOpacity="0.22"
+      stroke="#5c2606"
+      strokeWidth="4"
+      strokeLinejoin="round"
+      strokeOpacity="0.45"
+    />
   </svg>
 );
 
@@ -1254,143 +1298,208 @@ export const PixelTreasureChestReveal = ({
     <div
       role="img"
       aria-label={`Treasure chest opens, revealing ${starsEarned} earned stars`}
-      className={`relative mx-auto my-2 aspect-[16/11] w-[300px] sm:w-[340px] max-w-full select-none ${className ?? ''}`}
+      className={`relative mx-auto my-2 w-[320px] h-[192px] max-w-full rounded-sm border-[3px] border-[#090d16] shadow-[4px_4px_0_#090d16] overflow-hidden select-none bg-[#E8AB72] ${className ?? ''}`}
+      style={{ width: '320px', height: '192px', background: '#E8AB72' }}
     >
-      <div className="treasure-glow absolute bottom-8 left-1/2 h-28 w-64 -translate-x-1/2 rounded-full bg-amber-400 blur-2xl pointer-events-none" />
+      {/* Background radial soft aura */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_70%,rgba(255,255,255,0.25)_0%,rgba(255,255,255,0.08)_45%,transparent_70%)] pointer-events-none" />
 
-      <div className="absolute inset-x-0 bottom-14 top-2 pointer-events-none overflow-hidden z-10">
-        <div className="absolute inset-x-1/4 bottom-0 h-40 bg-gradient-to-t from-amber-400/35 via-yellow-300/20 to-transparent blur-sm" />
+      {/* Retro fanfare sunburst rays */}
+      <svg
+        viewBox="0 0 320 192"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-20"
+        aria-hidden="true"
+      >
+        <polygon points="160,136 0,0 50,0" fill="#ffffff" />
+        <polygon points="160,136 110,0 180,0" fill="#ffffff" />
+        <polygon points="160,136 240,0 300,0" fill="#ffffff" />
+        <polygon points="160,136 320,30 320,80" fill="#ffffff" />
+        <polygon points="160,136 320,120 320,165" fill="#ffffff" />
+        <polygon points="160,136 0,30 0,80" fill="#ffffff" />
+        <polygon points="160,136 0,120 0,165" fill="#ffffff" />
+      </svg>
+
+      {/* Ground platform floor */}
+      <div className="absolute bottom-0 inset-x-0 h-4 bg-[#d8975b] border-t-2 border-[#b8763a]" />
+
+      {/* Ground contact shadow under chest */}
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-2.5 rounded-full bg-[#57270b]/35 blur-[1px] pointer-events-none" />
+
+      {/* Radiant conical light beam from open chest interior */}
+      <div className="treasure-light-beam absolute bottom-[38px] left-1/2 w-48 h-36 pointer-events-none z-15 overflow-hidden">
+        <div className="w-full h-full bg-gradient-to-t from-amber-300/75 via-yellow-200/35 to-transparent [clip-path:polygon(32%_100%,68%_100%,100%_0%,0%_0%)]" />
       </div>
 
-      <div className="absolute left-1/2 top-1 z-20 flex -translate-x-1/2 items-center justify-center gap-3 sm:gap-4 pointer-events-none" aria-hidden="true">
+      {/* Star Slots / Popping Stars */}
+      {/* Slot 1: Left Star */}
+      <div
+        className="absolute left-[calc(50%-66px)] top-[36px] -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center z-20 pointer-events-none"
+        aria-hidden="true"
+      >
+        <PixelEmptyStarGlyph className="w-11 h-11 rotate-[-8deg]" />
         {earned >= 1 && (
-          <div className="treasure-star-pop-1 flex flex-col items-center">
-            <PixelStarGlyph className="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-[0_4px_8px_rgba(234,179,8,0.6)]" />
-            <PixelSparkleGlyph className="absolute -top-1 -left-2 w-3.5 h-3.5 animate-pulse" />
-          </div>
-        )}
-        {earned >= 2 && (
-          <div className="treasure-star-pop-2 flex flex-col items-center -mt-3">
-            <PixelStarGlyph className="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-[0_6px_12px_rgba(250,204,21,0.8)]" />
-            <PixelSparkleGlyph className="absolute -top-2.5 right-0 w-4 h-4 animate-bounce" />
-          </div>
-        )}
-        {earned >= 3 && (
-          <div className="treasure-star-pop-3 flex flex-col items-center">
-            <PixelStarGlyph className="w-10 h-10 sm:w-12 sm:h-12 drop-shadow-[0_4px_8px_rgba(234,179,8,0.6)]" />
-            <PixelSparkleGlyph className="absolute -top-1 -right-2 w-3.5 h-3.5 animate-pulse" />
+          <div className="absolute inset-0 flex items-center justify-center treasure-star-burst-1">
+            <div className="treasure-star-float-1 flex items-center justify-center">
+              <PixelStarGlyph className="w-11 h-11 drop-shadow-[0_4px_10px_rgba(234,179,8,0.85)]" />
+              <PixelSparkleGlyph className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 treasure-sparkle-1" />
+              <PixelSparkleGlyph className="absolute -bottom-1 -right-1 w-3 h-3 treasure-sparkle-2" />
+            </div>
           </div>
         )}
       </div>
 
-      <div className="treasure-chest absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2">
-        <div className="absolute bottom-2 left-1/2 h-3 w-[78%] -translate-x-1/2 rounded-full bg-zinc-950/40 blur-xs" />
+      {/* Slot 2: Center Star (Grand King Star) */}
+      <div
+        className="absolute left-1/2 top-[22px] -translate-x-1/2 -translate-y-1/2 w-14 h-14 flex items-center justify-center z-20 pointer-events-none"
+        aria-hidden="true"
+      >
+        <PixelEmptyStarGlyph className="w-14 h-14" />
+        {earned >= 2 && (
+          <div className="absolute inset-0 flex items-center justify-center treasure-star-burst-2">
+            <div className="treasure-star-float-2 flex items-center justify-center">
+              <PixelStarGlyph className="w-14 h-14 drop-shadow-[0_6px_14px_rgba(250,204,21,0.95)]" />
+              <PixelSparkleGlyph className="absolute -top-2 -right-1.5 w-4 h-4 treasure-sparkle-2" />
+              <PixelSparkleGlyph className="absolute -top-1 -left-2 w-3.5 h-3.5 treasure-sparkle-3" />
+            </div>
+          </div>
+        )}
+      </div>
 
-        <div className="absolute bottom-2 left-1/2 w-[76%] -translate-x-1/2 z-0">
+      {/* Slot 3: Right Star */}
+      <div
+        className="absolute left-[calc(50%+66px)] top-[36px] -translate-x-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center z-20 pointer-events-none"
+        aria-hidden="true"
+      >
+        <PixelEmptyStarGlyph className="w-11 h-11 rotate-[8deg]" />
+        {earned >= 3 && (
+          <div className="absolute inset-0 flex items-center justify-center treasure-star-burst-3">
+            <div className="treasure-star-float-3 flex items-center justify-center">
+              <PixelStarGlyph className="w-11 h-11 drop-shadow-[0_4px_10px_rgba(234,179,8,0.85)]" />
+              <PixelSparkleGlyph className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 treasure-sparkle-3" />
+              <PixelSparkleGlyph className="absolute -bottom-1 -left-1 w-3 h-3 treasure-sparkle-1" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Treasure Chest */}
+      <div className="absolute bottom-[10px] left-1/2 -translate-x-1/2 w-[140px] z-10">
+        <div className="treasure-chest-shake w-full">
+          {/* Chest Base Body */}
           <svg
-            viewBox="0 0 88 48"
+            viewBox="0 0 72 26"
             shapeRendering="crispEdges"
-            className="w-full h-auto drop-shadow-[4px_4px_0_#090d16]"
+            className="w-full h-auto drop-shadow-[3px_3px_0_#090d16]"
           >
-            <rect x="2" y="2" width="84" height="44" fill="#090d16" />
+            {/* Base outline */}
+            <rect x="1" y="1" width="70" height="24" fill="#090d16" />
 
-            <rect x="4" y="4" width="80" height="12" fill="#1c0702" />
-            <rect x="6" y="8" width="76" height="7" fill="#2d0f04" />
+            {/* Inside cavity background (visible when open) */}
+            <rect x="3" y="2" width="66" height="7" fill="#1e0903" />
 
-            <rect x="8" y="11" width="10" height="3" fill="#fbbf24" />
-            <rect x="20" y="10" width="8" height="4" fill="#f59e0b" />
-            <rect x="30" y="12" width="12" height="3" fill="#fde047" />
-            <rect x="44" y="10" width="10" height="4" fill="#fbbf24" />
-            <rect x="56" y="11" width="8" height="3" fill="#f59e0b" />
-            <rect x="66" y="10" width="12" height="4" fill="#fde047" />
+            {/* Treasure mound inside: gold coins */}
+            <rect x="5" y="4" width="62" height="4" fill="#f59e0b" />
+            <rect x="7" y="3" width="10" height="3" fill="#fbbf24" />
+            <rect x="19" y="3" width="12" height="3" fill="#fde047" />
+            <rect x="33" y="2" width="8" height="4" fill="#fef08a" />
+            <rect x="43" y="3" width="12" height="3" fill="#fde047" />
+            <rect x="57" y="3" width="8" height="3" fill="#fbbf24" />
 
-            <rect x="14" y="9" width="3" height="3" fill="#ef4444" />
-            <rect x="26" y="9" width="3" height="3" fill="#10b981" />
-            <rect x="40" y="8" width="3" height="3" fill="#38bdf8" />
-            <rect x="52" y="9" width="3" height="3" fill="#a855f7" />
-            <rect x="62" y="9" width="3" height="3" fill="#ec4899" />
+            {/* Jeweled gems in the treasure */}
+            <rect x="11" y="2" width="3" height="3" fill="#ef4444" />
+            <rect x="12" y="3" width="1" height="1" fill="#ffffff" />
+            <rect x="23" y="2" width="3" height="3" fill="#10b981" />
+            <rect x="24" y="3" width="1" height="1" fill="#ffffff" />
+            <rect x="36" y="2" width="3" height="3" fill="#38bdf8" />
+            <rect x="37" y="3" width="1" height="1" fill="#ffffff" />
+            <rect x="50" y="2" width="3" height="3" fill="#c084fc" />
 
-            <rect x="4" y="16" width="80" height="28" fill="#92400e" />
+            {/* Wooden body planks */}
+            <rect x="3" y="8" width="66" height="16" fill="#92400e" />
+            <rect x="3" y="9" width="66" height="4" fill="#b45309" />
+            <rect x="3" y="14" width="66" height="4" fill="#a16207" />
+            <rect x="3" y="19" width="66" height="4" fill="#78350f" />
+            <rect x="3" y="13" width="66" height="1" fill="#451a03" />
+            <rect x="3" y="18" width="66" height="1" fill="#451a03" />
 
-            <rect x="4" y="17" width="80" height="7" fill="#b45309" />
-            <rect x="4" y="25" width="80" height="8" fill="#a16207" />
-            <rect x="4" y="34" width="80" height="9" fill="#78350f" />
+            {/* Wood grain accents */}
+            <rect x="15" y="10" width="6" height="1" fill="#d97706" />
+            <rect x="38" y="11" width="8" height="1" fill="#d97706" />
+            <rect x="54" y="10" width="5" height="1" fill="#d97706" />
+            <rect x="24" y="15" width="8" height="1" fill="#d97706" />
+            <rect x="46" y="16" width="7" height="1" fill="#d97706" />
 
-            <rect x="4" y="24" width="80" height="1" fill="#451a03" />
-            <rect x="4" y="33" width="80" height="1" fill="#451a03" />
+            {/* Left iron strap & rivets */}
+            <rect x="3" y="8" width="8" height="16" fill="#18181b" />
+            <rect x="4" y="9" width="6" height="14" fill="#3f3f46" />
+            <rect x="6" y="10" width="2" height="2" fill="#e4e4e7" />
+            <rect x="6" y="15" width="2" height="2" fill="#e4e4e7" />
+            <rect x="6" y="20" width="2" height="2" fill="#e4e4e7" />
 
-            <rect x="14" y="19" width="6" height="1" fill="#d97706" />
-            <rect x="28" y="27" width="12" height="1" fill="#d97706" />
-            <rect x="50" y="20" width="8" height="1" fill="#d97706" />
-            <rect x="64" y="28" width="8" height="1" fill="#d97706" />
+            {/* Right iron strap & rivets */}
+            <rect x="61" y="8" width="8" height="16" fill="#18181b" />
+            <rect x="62" y="9" width="6" height="14" fill="#3f3f46" />
+            <rect x="64" y="10" width="2" height="2" fill="#e4e4e7" />
+            <rect x="64" y="15" width="2" height="2" fill="#e4e4e7" />
+            <rect x="64" y="20" width="2" height="2" fill="#e4e4e7" />
 
-            <rect x="4" y="16" width="10" height="28" fill="#27272a" />
-            <rect x="5" y="17" width="8" height="26" fill="#3f3f46" />
-            <rect x="7" y="19" width="2" height="2" fill="#a1a1aa" />
-            <rect x="7" y="27" width="2" height="2" fill="#a1a1aa" />
-            <rect x="7" y="36" width="2" height="2" fill="#a1a1aa" />
+            {/* Bottom iron rim */}
+            <rect x="3" y="22" width="66" height="2" fill="#18181b" />
+            <rect x="3" y="23" width="66" height="1" fill="#27272a" />
 
-            <rect x="74" y="16" width="10" height="28" fill="#27272a" />
-            <rect x="75" y="17" width="8" height="26" fill="#3f3f46" />
-            <rect x="77" y="19" width="2" height="2" fill="#a1a1aa" />
-            <rect x="77" y="27" width="2" height="2" fill="#a1a1aa" />
-            <rect x="77" y="36" width="2" height="2" fill="#a1a1aa" />
-
-            <rect x="4" y="40" width="80" height="4" fill="#18181b" />
-            <rect x="4" y="41" width="80" height="2" fill="#27272a" />
-
-            <rect x="6" y="45" width="12" height="3" fill="#090d16" />
-            <rect x="70" y="45" width="12" height="3" fill="#090d16" />
-            <rect x="7" y="45" width="10" height="2" fill="#27272a" />
-            <rect x="71" y="45" width="10" height="2" fill="#27272a" />
-
-            <rect x="38" y="18" width="12" height="14" fill="#090d16" />
-            <rect x="39" y="19" width="10" height="12" fill="#eab308" />
-            <rect x="40" y="20" width="8" height="3" fill="#fde047" />
-            <rect x="40" y="24" width="8" height="6" fill="#ca8a04" />
-            <rect x="42" y="25" width="4" height="4" fill="#090d16" />
-            <rect x="43" y="29" width="2" height="2" fill="#090d16" />
+            {/* Golden lock plate in center */}
+            <rect x="32" y="9" width="8" height="10" fill="#090d16" />
+            <rect x="33" y="10" width="6" height="8" fill="#eab308" />
+            <rect x="34" y="11" width="4" height="2" fill="#fef08a" />
+            <rect x="34" y="14" width="4" height="4" fill="#ca8a04" />
+            <rect x="35" y="14" width="2" height="2" fill="#090d16" />
+            <rect x="35" y="16" width="2" height="1" fill="#090d16" />
           </svg>
         </div>
+      </div>
 
-        <div className="treasure-chest-lid absolute bottom-[38px] left-1/2 w-[76%] -translate-x-1/2 z-10 origin-bottom">
+      {/* Chest Lid */}
+      <div className="absolute bottom-[32px] left-1/2 -translate-x-1/2 w-[140px] z-20 pointer-events-none">
+        <div className="treasure-chest-lid w-full">
           <svg
-            viewBox="0 0 88 28"
+            viewBox="0 0 72 16"
             shapeRendering="crispEdges"
-            className="w-full h-auto drop-shadow-[4px_4px_0_#090d16]"
+            className="w-full h-auto drop-shadow-[3px_3px_0_#090d16]"
           >
-            <rect x="10" y="2" width="68" height="2" fill="#090d16" />
-            <rect x="6" y="4" width="76" height="3" fill="#090d16" />
-            <rect x="3" y="7" width="82" height="4" fill="#090d16" />
-            <rect x="2" y="11" width="84" height="15" fill="#090d16" />
+            {/* Arched lid outline */}
+            <rect x="8" y="1" width="56" height="1" fill="#090d16" />
+            <rect x="4" y="2" width="64" height="2" fill="#090d16" />
+            <rect x="2" y="4" width="68" height="2" fill="#090d16" />
+            <rect x="1" y="6" width="70" height="9" fill="#090d16" />
 
-            <rect x="11" y="3" width="66" height="1" fill="#f59e0b" />
-            <rect x="7" y="5" width="74" height="2" fill="#d97706" />
-            <rect x="4" y="8" width="80" height="3" fill="#b45309" />
-            <rect x="4" y="11" width="80" height="14" fill="#92400e" />
+            {/* Wooden lid arched planks */}
+            <rect x="8" y="2" width="56" height="1" fill="#f59e0b" />
+            <rect x="5" y="3" width="62" height="2" fill="#d97706" />
+            <rect x="3" y="5" width="66" height="2" fill="#b45309" />
+            <rect x="3" y="7" width="66" height="7" fill="#92400e" />
 
-            <rect x="4" y="12" width="80" height="4" fill="#b45309" />
-            <rect x="4" y="17" width="80" height="4" fill="#a16207" />
-            <rect x="4" y="22" width="80" height="3" fill="#78350f" />
+            {/* Plank shading */}
+            <rect x="3" y="8" width="66" height="2" fill="#b45309" />
+            <rect x="3" y="11" width="66" height="2" fill="#78350f" />
+            <rect x="3" y="13" width="66" height="1" fill="#451a03" />
 
-            <rect x="4" y="4" width="10" height="22" fill="#27272a" />
-            <rect x="5" y="5" width="8" height="20" fill="#3f3f46" />
-            <rect x="7" y="8" width="2" height="2" fill="#a1a1aa" />
-            <rect x="7" y="16" width="2" height="2" fill="#a1a1aa" />
+            {/* Left iron band */}
+            <rect x="3" y="3" width="8" height="11" fill="#18181b" />
+            <rect x="4" y="4" width="6" height="9" fill="#3f3f46" />
+            <rect x="6" y="5" width="2" height="2" fill="#e4e4e7" />
+            <rect x="6" y="10" width="2" height="2" fill="#e4e4e7" />
 
-            <rect x="74" y="4" width="10" height="22" fill="#27272a" />
-            <rect x="75" y="5" width="8" height="20" fill="#3f3f46" />
-            <rect x="77" y="8" width="2" height="2" fill="#a1a1aa" />
-            <rect x="77" y="16" width="2" height="2" fill="#a1a1aa" />
+            {/* Right iron band */}
+            <rect x="61" y="3" width="8" height="11" fill="#18181b" />
+            <rect x="62" y="4" width="6" height="9" fill="#3f3f46" />
+            <rect x="64" y="5" width="2" height="2" fill="#e4e4e7" />
+            <rect x="64" y="10" width="2" height="2" fill="#e4e4e7" />
 
-            <rect x="10" y="3" width="68" height="2" fill="#1e293b" />
-            <rect x="12" y="3" width="64" height="1" fill="#475569" />
-
-            <rect x="39" y="15" width="10" height="12" fill="#090d16" />
-            <rect x="40" y="16" width="8" height="10" fill="#fde047" />
-            <rect x="41" y="17" width="6" height="2" fill="#ffffff" />
-            <rect x="40" y="21" width="8" height="4" fill="#ca8a04" />
-            <rect x="42" y="22" width="4" height="2" fill="#090d16" />
+            {/* Center golden hasp / latch */}
+            <rect x="32" y="7" width="8" height="8" fill="#090d16" />
+            <rect x="33" y="8" width="6" height="6" fill="#fde047" />
+            <rect x="34" y="9" width="4" height="2" fill="#ffffff" />
+            <rect x="34" y="12" width="4" height="2" fill="#ca8a04" />
           </svg>
         </div>
       </div>

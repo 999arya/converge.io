@@ -780,20 +780,20 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pb-24 flex flex-col">
       <QuestSteps current={3} />
 
-      <div className="mc-card bg-amber-400 text-zinc-950 p-6 text-center mb-4">
+      <div className="mc-card bg-[#fffaf3] dark:bg-[#1a1c24] text-zinc-950 dark:text-zinc-100 p-4 sm:p-6 text-center mb-4 border-2 sm:border-3 border-[#090d16] shadow-[4px_4px_0_#090d16]">
         <PixelTreasureChestReveal starsEarned={score.starsEarned} />
 
-        <h2 className="font-pixel text-base sm:text-lg uppercase tracking-wider text-zinc-950">
+        <h2 className="font-pixel text-base sm:text-lg uppercase tracking-wider text-zinc-950 dark:text-amber-300 mt-3">
           {score.connectionSolved ? 'QUEST COMPLETED!' : 'CHALLENGE FINISHED'}
         </h2>
 
-        <p className="text-[13px] sm:text-sm font-mono text-zinc-800 dark:text-slate-200 mt-1">
+        <p className="text-[13px] sm:text-sm font-mono text-zinc-700 dark:text-zinc-300 mt-1">
           {score.connectionSolved
             ? `Discovered the connection & identified ${score.correctSubredditGuesses} of 3 subreddits.`
             : `Connection missed, but your daily streak has been preserved!`}
         </p>
         {score.elapsedMs !== undefined && (
-          <p className="mt-2 text-[12px] font-mono font-bold text-zinc-900 dark:text-slate-100">
+          <p className="mt-2 text-[12px] font-mono font-bold text-amber-900 dark:text-amber-300">
             ⏱ Completion time: {formatDuration(score.elapsedMs)} · stars based on speed
           </p>
         )}
