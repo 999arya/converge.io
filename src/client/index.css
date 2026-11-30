@@ -466,6 +466,134 @@ html.dark body {
   animation: star-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+/* Treasure chest result reveal */
+@keyframes treasure-chest-shake {
+  0%, 100% {
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -3px) rotate(-2deg);
+  }
+  55% {
+    transform: translate(-50%, -2px) rotate(2deg);
+  }
+}
+
+@keyframes treasure-lid-open {
+  0% {
+    transform: translate(-50%, 0) rotate(0deg) scaleY(1);
+  }
+  100% {
+    transform: translate(-50%, -22px) rotate(-16deg) scaleY(0.4);
+  }
+}
+
+@keyframes treasure-glow {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.15);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes treasure-star-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.2) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--star-x)), var(--star-y)) scale(1.15)
+      rotate(var(--star-rot));
+  }
+}
+
+.treasure-chest {
+  animation: treasure-chest-shake 0.6s steps(3) 0.05s both;
+}
+
+.treasure-chest-lid {
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+  animation: treasure-lid-open 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+}
+
+.treasure-glow {
+  opacity: 0;
+  animation: treasure-glow 1.6s ease-out 0.3s forwards;
+}
+
+.treasure-star {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  color: #fde047;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 12px rgb(253 224 71 / 90%), 2px 2px 0 #090d16;
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.2);
+  animation: treasure-star-burst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.treasure-star-1 {
+  --star-x: -58px;
+  --star-y: -78px;
+  --star-rot: -35deg;
+  animation-delay: 0.5s;
+  font-size: 26px;
+}
+
+.treasure-star-2 {
+  --star-x: -30px;
+  --star-y: -96px;
+  --star-rot: 20deg;
+  animation-delay: 0.62s;
+  font-size: 22px;
+}
+
+.treasure-star-3 {
+  --star-x: 2px;
+  --star-y: -108px;
+  --star-rot: -15deg;
+  animation-delay: 0.7s;
+  font-size: 30px;
+}
+
+.treasure-star-4 {
+  --star-x: 34px;
+  --star-y: -92px;
+  --star-rot: 32deg;
+  animation-delay: 0.78s;
+  font-size: 22px;
+}
+
+.treasure-star-5 {
+  --star-x: 60px;
+  --star-y: -72px;
+  --star-rot: -25deg;
+  animation-delay: 0.86s;
+  font-size: 26px;
+}
+
+.treasure-star-6 {
+  --star-x: 12px;
+  --star-y: -64px;
+  --star-rot: 45deg;
+  animation-delay: 0.94s;
+  font-size: 18px;
+}
+
 @keyframes block-float {
   0%, 100% {
     transform: translateY(0);

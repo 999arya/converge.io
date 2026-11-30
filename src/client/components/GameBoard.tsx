@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { navigateTo, showToast } from '@devvit/web/client';
 import type { Stage1Feedback } from '../../shared/api';
-import { DEV_REPLAY_ENABLED, FEEDBACK_POPUP_SECONDS } from '../../shared/gameConfig';
+import {
+  DEV_REPLAY_ENABLED,
+  FEEDBACK_POPUP_SECONDS,
+  THREE_STAR_SECONDS,
+  TWO_STAR_SECONDS,
+} from '../../shared/gameConfig';
 import {
   formatDuration,
   formatSubreddit,
@@ -76,6 +81,12 @@ const QuestSteps = ({ current }: { current: 1 | 2 | 3 }) => {
   );
 };
 
+const formatCountdown = (ms: number): string => {
+  const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  return `${minutes}:${padTime(totalSeconds % 60)}`;
+};
+
 const LiveTimer = ({
   startedAt,
   completedAt,
@@ -93,14 +104,59 @@ const LiveTimer = ({
 
   const elapsedMs = Math.max(0, (completedAt ?? now) - startedAt);
   const projectedStars = getStarsForElapsedMs(elapsedMs);
+  const bandStartMs =
+    projectedStars === 3
+      ? 0
+      : projectedStars === 2
+        ? THREE_STAR_SECONDS * 1000
+        : TWO_STAR_SECONDS * 1000;
+  const bandEndMs =
+    projectedStars === 3 ? THREE_STAR_SECONDS * 1000 : projectedStars === 2 ? TWO_STAR_SECONDS * 1000 : 0;
+  const remainingMs = Math.max(0, bandEndMs - elapsedMs);
+  const bandProgress =
+    bandEndMs > bandStartMs
+      ? Math.max(0, Math.min(100, ((elapsedMs - bandStartMs) / (bandEndMs - bandStartMs)) * 100))
+      : 100;
+  const bandNote =
+    projectedStars === 3
+      ? `${formatCountdown(remainingMs)} until 2★`
+      : projectedStars === 2
+        ? `${formatCountdown(remainingMs)} until 1★`
+        : 'Top star tiers passed';
 
   return (
-    <span
-      className="mc-badge bg-zinc-950 text-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold"
-      title="Under 1:30 = 3 stars · 1:30 to 3:00 = 2 stars · over 3:00 = 1 star"
+    <div
+      role="timer"
+      aria-label={`Elapsed time ${formatDuration(elapsedMs)}. Currently ${projectedStars} stars.`}
+      className="mc-card relative mb-3 overflow-hidden bg-zinc-950 px-3 py-2.5 text-amber-300"
     >
-      ⏱ {formatDuration(elapsedMs)} · {projectedStars}★
-    </span>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="text-xl leading-none" aria-hidden="true">
+            ⏱
+          </span>
+          <div>
+            <p className="font-pixel text-[9px] uppercase tracking-[0.18em] text-amber-200">
+              Speed bonus clock
+            </p>
+            <p className="font-mono text-xl font-black leading-tight tabular-nums text-amber-300 sm:text-2xl">
+              {formatDuration(elapsedMs)}
+            </p>
+          </div>
+        </div>
+        <div className="text-right">
+          <p className="font-mono text-sm font-black text-amber-300 sm:text-base">
+            {projectedStars}★ right now
+          </p>
+          <p className="font-mono text-[10px] font-bold text-amber-200 sm:text-[11px]">
+            {bandNote}
+          </p>
+        </div>
+      </div>
+      <div className="mc-xp-container mt-2" aria-hidden="true">
+        <div className="mc-xp-fill" style={{ width: `${bandProgress}%` }} />
+      </div>
+    </div>
   );
 };
 
@@ -115,6 +171,18 @@ const Stage1FeedbackPopup = ({
   secondsLeft,
   onClose,
 }: Stage1FeedbackPopupProps) => {
+  const playedSoundRef = useRef(false);
+
+  useEffect(() => {
+    if (playedSoundRef.current) return;
+    playedSoundRef.current = true;
+    if (feedback.correct) {
+      sounds.playSuccess();
+    } else {
+      sounds.playError();
+    }
+  }, [feedback.correct]);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
@@ -308,15 +376,11 @@ export const GameBoard = () => {
 
       setFeedbackOpen(true);
       setFeedbackSecondsLeft(FEEDBACK_POPUP_SECONDS);
-      if (result.correct) {
-        sounds.playSuccess();
-      } else {
-        sounds.playError();
-      }
     })();
   }, [selectedPostIds, submitting, feedbackOpen, session, submitStage1]);
 
   useEffect(() => {
+    sounds.prepareBackgroundSound();
     sounds.startBackgroundSound();
   }, [session?.stage, score]);
 
@@ -404,6 +468,10 @@ export const GameBoard = () => {
       <div className="w-full max-w-5xl xl:max-w-6xl mx-auto p-3 sm:p-5 xl:p-6 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-28 flex flex-col touch-pan-y">
         <QuestSteps current={1} />
 
+        {session && (
+          <LiveTimer startedAt={session.startedAt} completedAt={session.completedAt} />
+        )}
+
         <div className="mc-card bg-emerald-700 text-white p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -413,9 +481,6 @@ export const GameBoard = () => {
               <span className="mc-badge bg-zinc-950 text-emerald-300 px-1.5 py-0.5 font-mono text-[10px] font-bold">
                 Attempt #{attemptsUsed + 1} — unlimited tries
               </span>
-              {session && (
-                <LiveTimer startedAt={session.startedAt} completedAt={session.completedAt} />
-              )}
             </div>
             <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
               FIND THE CONNECTION
@@ -554,6 +619,8 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
     <div className="w-full max-w-4xl mx-auto p-3 sm:p-5 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:pb-40 flex flex-col touch-pan-y">
       <QuestSteps current={2} />
 
+      <LiveTimer startedAt={session.startedAt} completedAt={session.completedAt} />
+
       <div className="mc-card bg-sky-700 text-white p-3.5 sm:p-4 mb-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -564,7 +631,6 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
               Biomes answered: {answeredCount}/{questions.length}
             </span>
           </div>
-          <LiveTimer startedAt={session.startedAt} completedAt={session.completedAt} />
         </div>
 
         <h2 className="font-pixel text-sm sm:text-base text-amber-300 uppercase tracking-wide">
@@ -650,6 +716,39 @@ const StageTwo = ({ puzzle, session, submitting, error, onSubmit }: StageTwoProp
   );
 };
 
+const TREASURE_STAR_CLASSES = [
+  'treasure-star treasure-star-1',
+  'treasure-star treasure-star-2',
+  'treasure-star treasure-star-3',
+  'treasure-star treasure-star-4',
+  'treasure-star treasure-star-5',
+  'treasure-star treasure-star-6',
+] as const;
+
+const TreasureChestReveal = ({ starsEarned }: { starsEarned: number }) => (
+  <div
+    role="img"
+    aria-label={`Treasure chest opens, revealing ${starsEarned} earned stars`}
+    className="relative mx-auto -mt-1 mb-1 h-28 w-48"
+  >
+    <div className="treasure-glow absolute bottom-3 left-1/2 h-16 w-32 -translate-x-1/2 rounded-full bg-amber-300 blur-xl" />
+    {TREASURE_STAR_CLASSES.map((className) => (
+      <span key={className} className={className} aria-hidden="true">
+        ★
+      </span>
+    ))}
+    <div className="treasure-chest absolute bottom-1 left-1/2 h-[68px] w-32">
+      <div className="treasure-chest-lid absolute left-1/2 top-0 h-7 w-28 -translate-x-1/2 border-2 border-zinc-950 bg-amber-500 shadow-[3px_3px_0_#090d16]">
+        <span className="absolute left-1/2 top-1 h-2 w-10 -translate-x-1/2 bg-amber-200" />
+      </div>
+      <div className="treasure-chest-base absolute bottom-0 left-1/2 h-12 w-32 -translate-x-1/2 border-2 border-zinc-950 bg-amber-700 shadow-[3px_3px_0_#090d16]">
+        <span className="absolute left-1/2 top-3 h-5 w-7 -translate-x-1/2 border-2 border-zinc-950 bg-amber-300" />
+        <span className="absolute left-1/2 top-5 h-2 w-4 -translate-x-1/2 bg-zinc-950" />
+      </div>
+    </div>
+  </div>
+);
+
 type ResultsScreenProps = {
   puzzle: PublicPuzzle | Puzzle;
   session: PublicGameSession;
@@ -714,6 +813,8 @@ const ResultsScreen = ({ puzzle, session, score, onReplay }: ResultsScreenProps)
       <QuestSteps current={3} />
 
       <div className="mc-card bg-amber-400 text-zinc-950 p-6 text-center mb-4">
+        <TreasureChestReveal starsEarned={score.starsEarned} />
+
         <div className="flex items-center justify-center gap-3 my-3">
           {[0, 1, 2].map((starIdx) => {
             const isEarned = starIdx < score.starsEarned;

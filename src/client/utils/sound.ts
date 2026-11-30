@@ -89,6 +89,9 @@ class SoundEffects {
     const resume = () => {
       if (this.isMuted || document.hidden) return;
       this.hasUserGesture = true;
+      // Create/resume the WebAudio context inside the trusted gesture so later
+      // success/error cues are not blocked by autoplay restrictions.
+      this.getSoundContext();
       this.tryStartAmbient();
     };
 
